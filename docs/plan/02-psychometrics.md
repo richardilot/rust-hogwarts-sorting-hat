@@ -18,6 +18,10 @@ This document is the **specification**: if code and this file disagree, this fil
 
 Total: **40 scored items**, plus 1 preference item (the Hat's Question).
 
+**Extended mode (adults 18+ who opt in) adds the 27-item Short Dark Triad (SD3)**:
+Machiavellianism (`M`), Narcissism (`N`), Psychopathy (`P`), for 67 scored items. See §11. The Standard
+mode below is unchanged and remains the only mode for anyone under 18.
+
 ### Why these traits
 
 - **E, A, O(Intellect)** are the traits the three studies found linked to Gryffindor,
@@ -40,7 +44,7 @@ Total: **40 scored items**, plus 1 preference item (the Hat's Question).
   Six items per Big Five trait is reliable enough for a for-fun profile (the Mini-IPIP
   gets acceptable reliability with only 4).
 - Dark Triad items ("I like to get revenge on authorities") are unsuitable for 13+ and
-  invite defensive answering.
+  invite defensive answering. They are therefore **only** offered to adults, as an opt-in (§11).
 
 ### Item text provenance & verification
 
@@ -231,6 +235,8 @@ the rest with the house's "you might also recognise…" line instead of negative
 
 ### 8.2 Tone rules (NFR-U1)
 
+- *Standard mode rules below.* Extended mode has its own exceptions (§11.8); they never apply to
+  Standard pages.
 - Every house has **strengths first**, then a gentle "watch-out" line. Example for low H:
   "You know what you want and you go after it — just make sure the people you climb with
   stay on your side." Never use "manipulative", "psychopath", "narcissist", "dark" or
@@ -266,3 +272,168 @@ the rest with the house's "you might also recognise…" line instead of negative
 - Jakob, L., Garcia-Garzon, E., Jarke, H., & Dablander, F. (2019). The science behind the magic? The relation of the Harry Potter "Sorting Hat Quiz" to personality and human values. *Collabra: Psychology, 5*(1), 31. https://doi.org/10.1525/collabra.240
 - Peterson, C., & Seligman, M. E. P. (2004). *Character strengths and virtues*. Oxford University Press. (VIA; IPIP proxy scales at ipip.ori.org)
 - International Personality Item Pool: https://ipip.ori.org/ (public domain)
+- Jonason, P. K., & Webster, G. D. (2010). The dirty dozen: A concise measure of the Dark Triad. *Psychological Assessment, 22*(2), 420–432. (Considered and rejected; see §11.2.)
+- Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. *Assessment, 21*(1), 28–41.
+- Knitter, L. A., Hoffmann, J., Eid, M., & Koch, T. (2025). Measuring the dark triad: A meta-analytical SEM study of two prominent short scales. *Frontiers in Psychology, 15*, 1469970. https://doi.org/10.3389/fpsyg.2024.1469970
+- *A critical review of the Short Dark Triad (SD3)* — University of Birmingham, peer-reviewed article (full citation to be completed in S2): recommends caution in interpreting SD3 scores.
+- Lee, K., & Ashton, M. C. (2005). Psychopathy, Machiavellianism, and narcissism in the Five-Factor Model and the HEXACO model of personality structure. *Personality and Individual Differences, 38*, 1571–1582. (Direction of the provisional H/A–Dark Triad correlations.)
+
+
+## 11. Extended mode — age gate + Short Dark Triad (adults only, opt-in)
+
+Decision record: `STATUS.md` → Decision log, **ADR-001**. Requirements: FR-21 … FR-27.
+
+### 11.1 Age gate (self-declared, neutral)
+
+This is an **age gate, not age verification.** Self-declared age can be falsified, and the docs and
+UI must never claim otherwise. The design follows the FTC's "neutral age screen" guidance:
+
+- The first screen after "Begin" asks **birth month and year only**. Both fields start empty
+  (no default year), and there is no hint that 18 is the threshold or that anything is "unlocked".
+- `adult = (Y_now − Y) > 18  ||  ((Y_now − Y) == 18 && M_now > M)`. Use the server's UTC date. If the
+  user's birth month is the current month, treat them as **not yet 18** (conservative, because the day
+  is unknown).
+- **Under 18 → straight into the Standard quiz, with no message.** That avoids an "access denied"
+  screen that invites a retry with a different year.
+- **18+ → version-choice screen** (FR-22): *Standard* (40 items, ≈ 7 min) or *Extended* (67 items,
+  ≈ 12 min) with the content notice in §11.7. Standard is the visually primary option.
+- Reject implausible input with a 400 re-render: year outside `[Y_now − 120, Y_now]`, or a future
+  month.
+- **Data handling (FR-27):** month and year are used inside the single `POST /start` request to
+  compute `mode ∈ {standard, extended-eligible}` and are then dropped. They are **never** stored,
+  logged, placed in a URL, put in a hidden field or encoded in the result code. Only the mode travels
+  on (hidden field `m`).
+- Legal note (not legal advice): under Indonesian law (UU 35/2014) anyone under 18 is a child, and
+  UU PDP Art. 25 requires parental or guardian consent to process a child's personal data. A birth
+  month and year that is processed in memory for one request, never stored and never linked to an
+  identity is the minimal-risk design. Get this reviewed before a **public** release (release
+  blocker RB-2 in `STATUS.md`).
+
+### 11.2 Instrument: Short Dark Triad (SD3), all 27 items verbatim
+
+- Source: Jones & Paulhus (2014), 9 items per subscale, 5 reverse-keyed (N11, N15, N17, P20, P25).
+- Why SD3 and not the Dirty Dozen: the DD's 4-items-per-construct design has been repeatedly
+  criticised. The SD3 maps better onto the longer standard measures. The SD3 has critics too
+  (Knitter et al. 2025; the Birmingham critical review), so `/about` must say that SD3 scores are
+  **rough, subclinical indicators** and are not validated for any applied use.
+- **All 27 items are kept verbatim**, including P26, which is about casual sex. Dropping items would
+  break comparability with the published scale. This content is disclosed on the consent screen
+  (§11.7).
+- **Licence:** the SD3 is free for research use with attribution, but it is **not** public domain
+  the way IPIP is. Private repo: fine with attribution. **Public release: written permission from the
+  authors is required** (release blocker RB-1).
+- Known overlap: N11 "I hate being the center of attention." (reverse-keyed) nearly duplicates IPIP
+  item E5. Both are kept. This mild redundancy is documented as a limitation.
+- Item texts in `data/items.toml` → `[[dark_items]]` were taken from the PsyToolkit reproduction
+  (2026-11-30). **S2 must verify them against the authors' original** (Paulhus lab measures page).
+
+### 11.3 Administration
+
+- The SD3 block comes **after** the 40 Standard items, as one contiguous block of 27 in the
+  published order. It is preceded by an interlude card (§11.7 copy, 04 §4.2a). Keeping the first 40
+  identical across modes means Standard and Extended trait scores for E…B are directly comparable.
+- The SD3 uses its own **agreement** scale (not the IPIP accuracy scale): 1 Disagree strongly ·
+  2 Disagree · 3 Neither agree nor disagree · 4 Agree · 5 Agree strongly.
+- The Hat's Question stays last. Extended progress runs `n / 68`.
+
+### 11.4 Scoring
+
+The same pipeline as §§3–5, with 10 traits instead of 7. The trait order becomes
+`E, A, C, ES, O, H, B, M, N, P`.
+
+- `mean`, `pomp`, `z`, `pct` per §3, using `scoring.toml [extended.norms]` (**provisional**).
+- Affinity uses the Extended weight matrix `[extended.weights]` (4 × 10, L2-normalised per row) and
+  the Extended offsets `[extended.calibration]`.
+- Extended weights (pre-normalisation). Only the Slytherin row changes. The others get zeros for
+  M/N/P, because no study links them to the other houses:
+
+| House | E | A | C | ES | O | H | B | M | N | P | Evidence |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gryffindor | .6 | 0 | 0 | .3 | 0 | 0 | 1.0 | 0 | 0 | 0 | as §4.1 |
+| Hufflepuff | 0 | 1.0 | .5 | −.2 | 0 | .8 | 0 | 0 | 0 | 0 | as §4.1 |
+| Ravenclaw | 0 | 0 | .2 | 0 | 1.0 | 0 | 0 | 0 | 0 | 0 | as §4.1 |
+| Slytherin | .1 | −.2 | 0 | 0 | 0 | −.6 | .2 | **.9** | **.5** | **.7** | Baran 2025 (sorted readers): Mach d≈.86, narcissistic rivalry d≈.89 / admiration d≈.44, psychopathy d≈.69. Crysel 2015 (Dirty Dozen). H and A are down-weighted because M/N/P now carry that signal. |
+
+- **Planning-phase simulation** (numpy, 1M samples, seed 42, provisional 10×10 correlations):
+  uncalibrated shares were G 17.8 / H 31.1 / R 16.9 / S 34.2 %. After calibration with the offsets
+  committed in `scoring.toml` they are 24.8 / 24.9 / 24.8 / 25.5 %. The Hatstall rate at 0.10 is
+  ≈ 9.2 %, the median top match ≈ 71.5 %, and **86.8 % of simulated people get the same house in
+  Standard and Extended mode**. The Rust calibrator (`--mode extended`) must reproduce these figures.
+
+### 11.5 Result code v2
+
+```
+bytes = [VERSION=2u8, choice u8] ++ std_value.to_le_bytes()  (u128, 40 answers, §6)
+                                 ++ dark_value.to_le_bytes() (u64, Σ (r_j − 1)·5^j, j = 0..27)
+code  = base64url_no_pad(bytes)    // 26 bytes → 35 chars
+```
+
+`5^27 ≈ 7.45e18 < 2^64`. Decoding rejects `dark_value ≥ 5^27`. A v1 code (24 chars) still decodes
+as Standard. The version byte alone decides the mode. **The code does not contain age data**; an
+Extended code only shows that someone *chose* Extended.
+
+Quiz state during Extended: `m=x`, and `a` is a digit string of length 0–67 (`^[1-5]{0,67}$`).
+Standard is `m=s` with length ≤ 40.
+
+### 11.6 Dark Triad panel (FR-25)
+
+Extended result pages add a panel after the trait profile. It shows three bars (M, N, P) with
+approximate percentiles vs provisional norms, a one-line plain-language meaning each, and the label
+**"everyday (subclinical) traits — not a diagnosis"**.
+DT composite: `z_DT = mean(z_M, z_N, z_P)`.
+
+### 11.7 The Shadow Side (FR-26) — lore layer, owner-supplied
+
+**What it is:** a narrative panel that tells an Extended user how *their house's* dark path would
+look, based on the owner's in-world premise: *if a student already had dark ambitions, the Hat would
+sort them by what drives those ambitions.*
+
+**What it is not:** it is **not a measurement and does not affect sorting.** The house is still
+decided by §11.4. The panel must carry a visible **"Lore, not science"** badge. Construct anchors
+are shown separately from the lore, with their evidence level, as the project's psychometric
+standards require.
+
+| Sorted house | Shadow type | Shadow name | Lore driver (owner's notes) | Closest measured anchor | Evidence level |
+|---|---|---|---|---|---|
+| Slytherin | **Dark** | *Dominion* | ambition, self-preservation, cunning, a hunger for power and superiority; the house most dark followers came from | high M + N, low H | Construct link is research-backed (Baran 2025; Crysel 2015). The lore is narrative. |
+| Gryffindor | **Dark** | *Glory & Recklessness* | thrill-seeking, glory through combat, intimidation | high P, high B/E | Design hypothesis. SD3-P includes recklessness items, e.g. reversed P20 "I avoid dangerous situations." |
+| Gryffindor (variant) | **Dark** | *The Borrowed Courage* | seeking protection by standing near the strongest | used when sorted Gryffindor **and** `z_B < 0` | Design hypothesis |
+| Ravenclaw | **Obsession** | *Forbidden Knowledge* | curiosity about the Dark Arts, obsession with secret knowledge, wanting to outsmart death and lesser minds | high O + M | Design hypothesis |
+| Hufflepuff | **Obsession** | *Blind Loyalty* | unwavering loyalty to a charismatic leader, a twisted duty to protect one's circle at any cost | high A + C | Weak support: Jakob 2019 found Hufflepuff linked to conformity/tradition *values*. Otherwise a design hypothesis. |
+
+*Confirmed by owner (2026-11-30):* "Dark side" = shadows driven by dominance or harm (Slytherin,
+Gryffindor). "Obsession side" = shadows driven by fixation (Ravenclaw: knowledge; Hufflepuff:
+loyalty).
+
+**Intensity**, from `z_DT` (planning sim shares in brackets):
+- `faint` (`z_DT < 0`): "Your shadow is faint — the dark would have to work hard for you." (all 43 %; Hufflepuff 90 %)
+- `stirring` (`0 ≤ z_DT < 1`): "Something in you would hear the call — and argue with it."
+- `strong` (`z_DT ≥ 1`): "The Hat would keep a careful eye on you." (all 9.4 %; Slytherin 31 %, Hufflepuff 0 %)
+
+Copy for each house × intensity (4 × 3 + Gryffindor variant × 3 = 15 snippets) goes in
+`data/content.toml [shadow]`, written in S4.
+
+### 11.8 Extended-mode content rules (exceptions to §8.2)
+
+- On **Extended result pages only**, the construct names *Machiavellianism, Narcissism,
+  Psychopathy, Dark Triad* may appear, always with the "everyday, subclinical, not a diagnosis"
+  framing. Words like *evil, monster, sick* never appear.
+- The Shadow Side is always **hypothetical and in-world** ("*If* the dark ever came calling…").
+  It never says "you are a Death Eater". "Death Eater" may be used as an in-world term, as house
+  names are.
+- **Never reproduce blood-purity or supremacy framing** in user copy, even as lore. It mirrors
+  real-world racism. Use "a hunger for superiority" instead.
+- No book or film character names in the UI (keeps the IP footprint small). The owner's notes
+  mention two characters as inspiration; they stay in this design doc only.
+- Consent screen notice (FR-22), shown before Extended starts: *"The Extended Sorting adds 27
+  questions from a research scale of 'dark' personality traits. Some are blunt — about revenge,
+  manipulation, risk-taking, the law and casual sex. Your answers aren't stored. You can choose the
+  Standard Sorting instead."*
+
+### 11.9 Limitations (add to `/about` in Extended context)
+
+- Norms and the 10 × 10 correlation matrix for M/N/P are **provisional estimates**, so percentiles
+  are approximate.
+- SD3 psychometrics are debated. Its Machiavellianism and Psychopathy scales overlap strongly.
+- The Shadow Side is narrative. Its construct anchors, apart from Slytherin's, are hypotheses.
+- Self-declared age can be falsified.

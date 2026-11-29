@@ -4,7 +4,7 @@ Guidance for every Claude session working in this repo. Read this file first.
 
 ## What this is
 A Rust web app (axum + askama + HTMX) that sorts visitors into a Hogwarts house using
-public-domain IPIP personality items, then explains the match with published research.
+public-domain IPIP personality items (plus an adults-only, opt-in Short Dark Triad block), then explains the match with published research.
 It is an unofficial fan project, kept in a private repo.
 
 ## Source of truth
@@ -23,6 +23,11 @@ It is an unofficial fan project, kept in a private repo.
    See `03-architecture.md` §7.
 5. Before finishing: `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
 
+## Co-programming (check STATUS.md → Co-programming)
+When it is ON, modules marked 👤 are written by the owner, who is learning Rust. Never write their function bodies.
+Scaffold signatures, doc comments, `todo!()` bodies and failing tests, then review the owner's code (explain, suggest)
+without rewriting it unless asked. Keep explanations beginner-friendly but precise.
+
 ## Code rules
 - `#![forbid(unsafe_code)]`. No `unwrap()`/`expect()` on request paths. Use `AppError`.
 - `src/domain` must not import axum or askama (pure, testable, benchmarkable).
@@ -33,6 +38,12 @@ It is an unofficial fan project, kept in a private repo.
 ## Content rules (user-facing text)
 - Audience 13+. Warm, witty, second person. Strengths first, gentle watch-outs.
 - Never use: psychopath, narcissist, manipulative, evil, dark triad, neurotic.
+  **Only exception:** Extended-mode (18+) result pages may name the constructs Machiavellianism,
+  Narcissism, Psychopathy and Dark Triad, always framed as "everyday, subclinical, not a
+  diagnosis" (02 §11.8). "Evil" is never allowed.
+- Never reproduce blood-purity or supremacy framing, even as lore.
+- Age gate: birth month and year are never stored, logged or put in URLs, hidden fields or
+  result codes (FR-27).
 - No quotations from the Harry Potter books or films. No official crests, logos or
   franchise fonts. Original art only.
 - Always keep the "for fun, not a diagnosis" disclaimer.

@@ -11,6 +11,7 @@
 | Micro-benchmark | `criterion` | `benches/scoring.rs` | S2, S6 |
 | Load | `oha`, `hyperfine` | `scripts/bench.sh` (owner's Mac) | S6 |
 | Accessibility & UX | manual checklist 04 §5, Lighthouse, keyboard-only and screen-reader pass (VoiceOver) | owner + agent | S5, S7 |
+| Conformance (NFR-Q4) | JSON fixtures + `hurl` (or equivalent) HTTP contract tests, run with `just conformance URL=…` | `conformance/` | S6, S7, any port |
 | Exploratory | owner plays the quiz on phone + desktop as 4 "personas" aiming for each house | owner | S7 |
 
 ## 2. Golden test vectors (define in S2, reuse everywhere)
@@ -25,6 +26,16 @@ benches and HTTP tests via a `test-support` feature or a duplicated const):
 | `BADGER` | A, H, C maximised; others 3 | Hufflepuff ≈ 99.9 % |
 | `EAGLE` | O maximised; others 3 | Ravenclaw ≈ 94 % |
 | `SERPENT` | H, A minimised; B, E slightly high (4/2); others 3 | Slytherin ≈ 99.5 % |
+
+Extended-mode vectors (Standard part as named; SD3 part as stated):
+
+| Name | Construction | Expected |
+|---|---|---|
+| `X_SERPENT` | `SERPENT` (H, A min; B, E slight) + all M/N/P items at the trait-maximising pole | Slytherin, Shadow *Dominion* · `strong` |
+| `X_BADGER` | `BADGER` + all M/N/P items at the trait-minimising pole | Hufflepuff, Shadow *Blind Loyalty* · `faint` |
+| `X_LION_BORROWED` | E and ES items maximised, B items all 3 (z_B ≈ −0.71), M/N/P minimised, others 3 | Gryffindor ≈ 99 %, `borrowed_courage = true`, `faint` |
+
+Planning-sim results for these: `X_SERPENT` Slytherin 100 %, z_DT +2.97; `X_BADGER` Hufflepuff 99.9 %, z_DT −2.67.
 
 The expected percentages come from a planning-phase numpy re-implementation of 02 §§3–4 using
 the committed `data/*.toml`. The Rust implementation should match them to ±0.5 points. A
@@ -56,10 +67,19 @@ bigger difference means a bug in one of the two.
 | FR-18 | HTTP: `/healthz` 200 | | |
 | FR-19 | Manual: OG preview (if implemented) | | |
 | FR-20 | Unit: `NEUTRAL` sets `low_effort`; `LION` does not. HTTP: notice rendered | | |
+| FR-21 | Unit: `is_adult` boundaries. HTTP: under-18 path has no adult wording; empty defaults | | |
+| FR-22 | HTTP: version page only reachable after an adult `POST /start`; consent text present | | |
+| FR-23 | HTTP: interlude after item 40 in `m=x`; SD3 agreement labels; n of 68 | | |
+| FR-24 | Unit/property: v2 round-trip, v1 backward compatibility, extended golden vectors | | |
+| FR-25 | HTTP: Extended result shows 3 DT bars + "not a diagnosis"; Standard result does not | | |
+| FR-26 | Unit: Shadow never changes `sorted`; HTTP: "Lore, not science" badge, correct shadow name per golden vector | | |
+| FR-27 | HTTP + log capture: `bm`/`by` absent from logs, URLs, hidden fields and codes | | |
+| NFR-S4 | HTTP: cross-site POST → 403; same-origin POST → 200 | | |
 | NFR-P1…P9 | `docs/perf-report.md` | | |
 | NFR-Q1 | CI green on `main` | | |
 | NFR-Q2 | `grep -rn "unwrap()\|expect(" src/web` reviewed; `forbid(unsafe_code)` present | | |
 | NFR-Q3 | `src/domain` has no `axum`/`askama` imports (grep in CI) | | |
+| NFR-Q4 | `just conformance URL=http://127.0.0.1:3000` passes 100 % | | |
 | NFR-S1 | HTTP: no `Set-Cookie` on any route; manual: no third-party requests in DevTools | | |
 | NFR-S2 | HTTP: header assertions on `/`, `/quiz`, `/r/..` | | |
 | NFR-S3 | HTTP: invalid inputs, 4 KB body limit | | |

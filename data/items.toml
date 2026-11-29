@@ -362,7 +362,7 @@ verified = false
 
 # Item 41 — not scored; tie-breaker only (02 §5). Values map to code byte `choice`.
 [hat_question]
-order = 41
+order = 41            # Standard mode; in Extended mode it is shown as item 68
 title = "The Hat's Question"
 prompt = "Before the Hat decides… is there a house you are hoping for?"
 note = "Your answer never changes your trait scores. The Hat only listens when it can't make up its mind."
@@ -373,3 +373,272 @@ options = [
   { value = 4, label = "Slytherin" },
   { value = 0, label = "Let the Hat decide" },
 ]
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# EXTENDED MODE ONLY (adults 18+, opt-in) — Short Dark Triad (SD3). Spec: 02 §11.
+# NOT public domain: free for research use with attribution. Public release needs the authors'
+# written permission (STATUS.md release blocker RB-1).
+# Shown as ONE block after the 40 Standard items, in the published SD3 order (orders 41..67).
+# id = subscale letter + original SD3 item number. Texts are from the PsyToolkit reproduction
+# (2026-11-30): S2 must verify them against the authors' original and set verified = true.
+# Note: item 26 ends without a period in the PsyToolkit copy; a period was added here. Check it against the original.
+
+[dark]
+stem = ""   # SD3 items are complete sentences: no stem
+instruction = "Please rate how much you agree or disagree with each statement."
+source = "sd3"
+interlude_title = "The Hat lowers its voice…"
+interlude_text = "You chose the Extended Sorting. The next 27 statements come from a research scale of everyday 'dark' personality traits. Answer honestly — nobody is keeping score but the Hat, and it forgets everything."
+
+[dark.scale]
+labels = ["Disagree strongly", "Disagree", "Neither agree nor disagree", "Agree", "Agree strongly"]
+
+[sources.sd3]
+label = "Short Dark Triad (SD3)"
+citation = "Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. Assessment, 21(1), 28–41."
+url = "https://www2.psych.ubc.ca/~dpaulhus/research/DARK_TRAITS/"
+licence = "research use with attribution; not public domain"
+
+[[dark_items]]
+id = "M1"
+order = 41
+trait = "M"
+key = "+"
+text = "It's not wise to tell your secrets."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M2"
+order = 42
+trait = "M"
+key = "+"
+text = "I like to use clever manipulation to get my way."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M3"
+order = 43
+trait = "M"
+key = "+"
+text = "Whatever it takes, you must get the important people on your side."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M4"
+order = 44
+trait = "M"
+key = "+"
+text = "Avoid direct conflict with others because they may be useful in the future."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M5"
+order = 45
+trait = "M"
+key = "+"
+text = "It's wise to keep track of information that you can use against people later."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M6"
+order = 46
+trait = "M"
+key = "+"
+text = "You should wait for the right time to get back at people."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M7"
+order = 47
+trait = "M"
+key = "+"
+text = "There are things you should hide from other people because they don't need to know."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M8"
+order = 48
+trait = "M"
+key = "+"
+text = "Make sure your plans benefit you, not others."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "M9"
+order = 49
+trait = "M"
+key = "+"
+text = "Most people can be manipulated."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N10"
+order = 50
+trait = "N"
+key = "+"
+text = "People see me as a natural leader."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N11"
+order = 51
+trait = "N"
+key = "-"
+text = "I hate being the center of attention."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N12"
+order = 52
+trait = "N"
+key = "+"
+text = "Many group activities tend to be dull without me."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N13"
+order = 53
+trait = "N"
+key = "+"
+text = "I know that I am special because everyone keeps telling me so."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N14"
+order = 54
+trait = "N"
+key = "+"
+text = "I like to get acquainted with important people."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N15"
+order = 55
+trait = "N"
+key = "-"
+text = "I feel embarrassed if someone compliments me."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N16"
+order = 56
+trait = "N"
+key = "+"
+text = "I have been compared to famous people."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N17"
+order = 57
+trait = "N"
+key = "-"
+text = "I am an average person."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "N18"
+order = 58
+trait = "N"
+key = "+"
+text = "I insist on getting the respect I deserve."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P19"
+order = 59
+trait = "P"
+key = "+"
+text = "I like to get revenge on authorities."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P20"
+order = 60
+trait = "P"
+key = "-"
+text = "I avoid dangerous situations."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P21"
+order = 61
+trait = "P"
+key = "+"
+text = "Payback needs to be quick and nasty."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P22"
+order = 62
+trait = "P"
+key = "+"
+text = "People often say I'm out of control."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P23"
+order = 63
+trait = "P"
+key = "+"
+text = "It's true that I can be mean to others."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P24"
+order = 64
+trait = "P"
+key = "+"
+text = "People who mess with me always regret it."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P25"
+order = 65
+trait = "P"
+key = "-"
+text = "I have never gotten into trouble with the law."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P26"
+order = 66
+trait = "P"
+key = "+"
+text = "I enjoy having sex with people I hardly know."
+source = "sd3"
+verified = false
+
+[[dark_items]]
+id = "P27"
+order = 67
+trait = "P"
+key = "+"
+text = "I'll say anything to get what I want."
+source = "sd3"
+verified = false

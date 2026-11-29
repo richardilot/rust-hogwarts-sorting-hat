@@ -6,7 +6,8 @@ Priority: **M** = must, **S** = should, **C** = could.
 ## 1. Scope
 
 **In scope:** an anonymous, stateless web quiz (40 scored items plus 1 house-preference
-question), a scoring engine, a themed result page with explanations, a science/about page,
+question; adults 18+ may opt in to an Extended version with 27 more Short Dark Triad items),
+a neutral self-declared age gate, a scoring engine, a themed result page with explanations, a science/about page,
 and performance benchmarks.
 
 **Out of scope (v1):** accounts, databases, storing answers server-side, analytics, i18n,
@@ -16,15 +17,15 @@ an admin panel, multiplayer or house leaderboards, a native mobile app.
 
 | Persona | Notes |
 |---|---|
-| Teen Potterhead (13–17) | Mostly on a phone. Wants fun and something to share. Must be age-appropriate. No personal data collected. |
-| Adult fan (18+) | Curious about the science. Reads the details and citations. |
+| Teen Potterhead (13–17) | Mostly on a phone. Wants fun and something to share. Must be age-appropriate. No personal data collected. **Never offered Extended mode.** |
+| Adult fan (18+) | Curious about the science. Reads the details and citations. May opt in to Extended mode (Dark Triad + Shadow Side). |
 | Owner/dev (Valentino) | Wants to measure Rust performance. Runs benchmarks. |
 
 ## 3. Functional requirements
 
 | ID | Pri | Requirement |
 |---|---|---|
-| FR-01 | M | Landing page (`/`) explains the quiz in ≤ 3 sentences, shows the time estimate (6–8 min) and has a "Begin" call-to-action. It also has a link to `/about`. |
+| FR-01 | M | Landing page (`/`) explains the quiz in ≤ 3 sentences, shows the time estimate (6–8 min) and has a "Begin" call-to-action that leads to the age gate (`/start`). It also has a link to `/about`. The landing page does **not** mention Extended mode. |
 | FR-02 | M | The quiz shows **one item per screen**: the stem "Generally or typically, I…" plus the IPIP statement, with a 5-point scale: *Very inaccurate · Moderately inaccurate · Neither · Moderately accurate · Very accurate*. |
 | FR-03 | M | The 40 scored items are shown in the fixed interleaved order from `data/items.toml` (scales mixed, keying alternated, as in IPIP practice). |
 | FR-04 | M | A progress indicator shows `n / 41`. |
@@ -44,6 +45,13 @@ an admin panel, multiplayer or house leaderboards, a native mobile app.
 | FR-18 | M | `/healthz` returns `200 ok` (for Docker and uptime checks). |
 | FR-19 | C | An Open Graph meta image per house, so shared links preview nicely. |
 | FR-20 | M | Straight-lining guard: uniform or very low-variance answers still get a result, but with a playful "low confidence" notice (02 §5a). |
+| FR-21 | M | **Neutral age gate** (`/start`): birth month + year, both empty by default, with no mention of the 18 threshold. Under 18 → Standard quiz with no message. 18+ → version choice (FR-22). Conservative rule for the current birth month (02 §11.1). |
+| FR-22 | M | **Version choice for adults:** Standard (default/primary) or Extended, with the content notice from 02 §11.8 shown before Extended starts. |
+| FR-23 | M | **Extended quiz:** after the 40 Standard items, an interlude card, then the 27 SD3 items in published order on the SD3 agreement scale, then the Hat's Question (item 68). |
+| FR-24 | M | **Extended scoring and result code v2** exactly as 02 §11.4–11.5. A v1 code still renders a Standard result. |
+| FR-25 | M | **Dark Triad panel** on Extended results: 3 bars + percentiles + "everyday, subclinical, not a diagnosis" label (02 §11.6). |
+| FR-26 | S | **Shadow Side panel** on Extended results: the sorted house's dark/obsession path at faint/stirring/strong intensity, with a "Lore, not science" badge and the construct anchors with evidence level (02 §11.7). It never changes the sorted house. |
+| FR-27 | M | **Age data handling:** birth month and year are used only inside `POST /start` and never stored, logged, echoed into URLs, hidden fields or result codes (02 §11.1). |
 
 ## 4. Non-functional requirements
 
@@ -70,14 +78,16 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 | NFR-Q1 | `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` pass in CI (GitHub Actions). |
 | NFR-Q2 | No `unsafe` in project code (`#![forbid(unsafe_code)]`). No `unwrap()`/`expect()` on request paths. |
 | NFR-Q3 | Domain logic (`src/domain`) has no dependency on axum/askama, so it can be unit-tested and benchmarked on its own. |
-| NFR-S1 | Stateless: **no cookies, no database, no server-side answer storage, no third-party requests** (fonts and JS are self-hosted). |
+| NFR-Q4 | **Portability contract:** a language-neutral conformance suite (JSON golden fixtures + HTTP contract tests) defines the app's behaviour. Any re-implementation, such as a Node/PHP port for the benchmark, must pass it 100 % before its numbers are compared. Architecture: a modular monolith (pure domain + web layer), deliberately **not** microservices, since a network hop would cost more than scoring itself. |
+| NFR-S1 | Stateless: **no cookies, no database, no server-side answer storage, no third-party requests** (fonts and JS are self-hosted). Age inputs follow FR-27. |
+| NFR-S4 | All POST routes reject cross-site requests: `Sec-Fetch-Site` must be `same-origin`/`none` (or absent), and `Origin`, if present, must match the host. This is CSRF defence-in-depth for a cookie-less app. |
 | NFR-S2 | Security headers: CSP `default-src 'self'` (no inline scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` locked down, `frame-ancestors 'none'`. |
 | NFR-S3 | All inputs are strictly validated (answer digits 1–5, length bounds, code version and range). Request body limit is 4 KB. |
 | NFR-A1 | WCAG 2.2 AA: contrast ≥ 4.5:1 for text, visible focus, radio-group semantics, `aria-live` on HTMX swaps, and nothing conveyed by colour alone. |
 | NFR-A2 | `prefers-reduced-motion` disables the candle flicker, the Hat animation and parallax. |
 | NFR-A3 | Mobile-first layout that works from 360 px wide. Touch targets ≥ 44 px. |
 | NFR-U1 | Tone fits ages 13+: encouraging, never pathologising. No house is "the bad one" (02 §8 content rules). |
-| NFR-E1 | A clear "for fun, not a diagnosis" disclaimer on the landing, result and about pages. |
+| NFR-E1 | A clear "for fun, not a diagnosis" disclaimer on the landing, result and about pages. Extended results add the subclinical/not-a-diagnosis label and the "Lore, not science" badge. |
 
 ## 5. Constraints
 
@@ -85,7 +95,8 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 |---|---|
 | C-01 | Language: **Rust (edition 2024)**, stable toolchain ≥ 1.88 (needed by askama 0.16). |
 | C-02 | Stack is fixed: **axum 0.8 + askama 0.16 (+ askama_web) + HTMX 2.0.x + tower-http**. A design spike on 2026-11-30 proved these compile together (3.9 MB release binary). |
-| C-03 | Item texts are IPIP public-domain items, used **verbatim**. No invented "personality" items in scored scales. |
+| C-03 | Item texts are used **verbatim** from published instruments: IPIP (public domain) for Standard, SD3 (research use with attribution) for Extended. No invented "personality" items in scored scales. |
+| C-06 | **Release blockers before any public deployment:** RB-1 SD3 authors' permission; RB-2 review of the age gate against UU PDP / COPPA by someone qualified (see `STATUS.md`). |
 | C-04 | IP guardrails in `00-overview.md` §6. |
 | C-05 | Development happens in Claude sessions in staged chunks (`05-stages.md`). Each stage must fit one working session. |
 

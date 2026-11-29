@@ -55,3 +55,59 @@ offsets = [0.1159, -0.1605, 0.1674, -0.1227]   # gryffindor, hufflepuff, ravencl
 generated_by = "planning-sim-numpy"
 samples = 1000000
 seed = 42
+
+# ─────────────────────────────────────────────────────────────────────────────
+# EXTENDED MODE (adults 18+, opt-in; 02 §11). Trait order: E, A, C, ES, O, H, B, M, N, P
+# Everything below is PROVISIONAL and must be labelled so in the UI. S2 regenerates the offsets.
+
+[extended.traits]
+order = ["E", "A", "C", "ES", "O", "H", "B", "M", "N", "P"]
+
+[extended.traits.names]
+M = "Machiavellianism"
+N = "Narcissism"
+P = "Psychopathy"
+
+# Standard-trait norms are copied from [norms]. M/N/P are provisional 1–5 SD3 item-mean estimates.
+[extended.norms]
+mean = [3.00, 3.80, 3.40, 2.95, 3.85, 3.30, 3.50, 3.10, 2.80, 2.30]
+sd   = [0.90, 0.70, 0.75, 0.85, 0.60, 0.70, 0.70, 0.65, 0.60, 0.65]
+
+# Provisional. The top-left 7×7 block = [correlations]. M/N/P rows follow the directions reported in
+# the HEXACO / Big Five–Dark Triad literature (e.g. Lee & Ashton 2005): strongly negative with H, negative with A,
+# N positive with E. Positive definite (planning check: min eigenvalue ≈ 0.27).
+[extended.correlations]
+matrix = [
+  [ 1.00,  0.20,  0.05,  0.25,  0.20, -0.10,  0.40,  0.00,  0.45,  0.15],
+  [ 0.20,  1.00,  0.25,  0.15,  0.15,  0.30,  0.05, -0.35, -0.15, -0.45],
+  [ 0.05,  0.25,  1.00,  0.25,  0.05,  0.20,  0.20, -0.15,  0.05, -0.30],
+  [ 0.25,  0.15,  0.25,  1.00,  0.10,  0.00,  0.30,  0.00,  0.15,  0.05],
+  [ 0.20,  0.15,  0.05,  0.10,  1.00,  0.05,  0.25,  0.00,  0.15,  0.05],
+  [-0.10,  0.30,  0.20,  0.00,  0.05,  1.00,  0.05, -0.50, -0.40, -0.50],
+  [ 0.40,  0.05,  0.20,  0.30,  0.25,  0.05,  1.00,  0.10,  0.35,  0.30],
+  [ 0.00, -0.35, -0.15,  0.00,  0.00, -0.50,  0.10,  1.00,  0.30,  0.50],
+  [ 0.45, -0.15,  0.05,  0.15,  0.15, -0.40,  0.35,  0.30,  1.00,  0.30],
+  [ 0.15, -0.45, -0.30,  0.05,  0.05, -0.50,  0.30,  0.50,  0.30,  1.00],
+]
+
+# Pre-normalisation (L2 per row at load time). Evidence: 02 §11.4.
+[extended.weights]
+#              E     A     C     ES    O     H     B     M     N     P
+gryffindor = [ 0.6,  0.0,  0.0,  0.3,  0.0,  0.0,  1.0,  0.0,  0.0,  0.0]
+hufflepuff = [ 0.0,  1.0,  0.5, -0.2,  0.0,  0.8,  0.0,  0.0,  0.0,  0.0]
+ravenclaw  = [ 0.0,  0.0,  0.2,  0.0,  1.0,  0.0,  0.0,  0.0,  0.0,  0.0]
+slytherin  = [ 0.1, -0.2,  0.0,  0.0,  0.0, -0.6,  0.2,  0.9,  0.5,  0.7]
+
+# Planning sim (numpy, 1M, seed 42): shares G .248 / H .249 / R .248 / S .255 (uncalibrated .178/.311/.169/.342);
+# hatstall@0.10 ≈ 9.2 %; median top match ≈ 71.5 %; 86.8 % same house as in Standard mode.
+[extended.calibration]
+offsets = [0.2011, -0.1346, 0.2254, -0.2919]
+generated_by = "planning-sim-numpy"
+samples = 1000000
+seed = 42
+
+# Shadow Side intensity thresholds on z_DT = mean(z_M, z_N, z_P)  (02 §11.7)
+[extended.shadow]
+faint_below = 0.0
+strong_from = 1.0
+gryffindor_borrowed_courage_if_bravery_z_below = 0.0

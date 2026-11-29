@@ -13,6 +13,7 @@
 | Result code | `base64` (URL_SAFE_NO_PAD) | 0.23 | 02 §6 |
 | Logging | `tracing` + `tracing-subscriber` (env-filter) | 0.1 / 0.3 | `RUST_LOG=info` |
 | Calibrator | `rand` + `rand_distr` (+ optional `rayon`) | latest | NFR-P9 |
+| Current date (age gate) | `time` (UTC `OffsetDateTime::now_utc()`), used **only in the web layer** | latest | FR-21; the domain `is_adult()` takes the date as a parameter so it stays pure and testable |
 | Tests/bench | `criterion`, `proptest`, `tower` (util, for `oneshot`) | 0.8 / 1.12 / 0.5 | NFR-P1, property tests, HTTP tests |
 
 Add dependencies with `cargo add` at S1, so the newest compatible versions are resolved.
@@ -49,11 +50,14 @@ src/
     scoring.rs                score(&Answers) -> Profile  (pure, alloc-light, #[inline] hot paths)
     stats.rs                  normal CDF (A&S 26.2.17), softmax, L2-normalise, Cholesky (calibrator)
     code.rs                   encode/decode result code (u128 base-5 packing), QuizState parsing
-    explain.rs                top-3 contributions, hatstall text selection
+    explain.rs                top-3 contributions, hatstall text selection, shadow intensity/variant (02 §11.7)
+    age.rs                    is_adult(birth_month, birth_year, today_month, today_year) -> bool  (pure, FR-21)
+    mode.rs                   Mode { Standard, Extended }; per-mode item count, trait count, weights, offsets
   web/
     mod.rs                    router(), AppState (Arc<Domain> is just &'static via LazyLock)
     handlers/
       pages.rs                GET /, GET /about, GET /healthz
+      start.rs                GET /start, POST /start (age gate), POST /start/version (adult choice)
       quiz.rs                 GET /quiz, POST /quiz/answer, POST /quiz/back
       result.rs               GET /r/{code}
       error.rs                AppError -> themed 400/404/500 (FR-17)
@@ -65,7 +69,9 @@ src/
     calibrate.rs              Monte-Carlo calibrator (02 §7.1)
 templates/
   base.html                   <head>, fonts preload, starfield, footer disclaimer
-  index.html  about.html  quiz.html  _question.html (HTMX fragment)  result.html  error.html
+  index.html  about.html  start.html (age gate)  version.html (adult choice + consent)
+  quiz.html  _question.html (HTMX fragment)  _interlude.html (SD3 intro)  result.html  error.html
+  partials/   _dark_triad.html  _shadow.html   (Extended-only result panels)
   partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html
 static/
   css/app.css                 one hand-written stylesheet with custom properties (04-ui-design.md)
@@ -87,12 +93,20 @@ pub enum Trait { E, A, C, ES, O, H, B }          // index 0..7, matches scoring.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 pub enum House { Gryffindor, Hufflepuff, Ravenclaw, Slytherin }
 
-pub struct Answers { pub r: [u8; 40], pub choice: Choice }   // r[i] in 1..=5, index = order-1
+pub enum Mode { Standard, Extended }
+pub struct Answers { pub r: [u8; 40], pub dark: Option<[u8; 27]>, pub choice: Choice }
+// r[i], dark[j] in 1..=5; dark is Some iff Mode::Extended
 pub enum Choice { HatDecides, Prefer(House) }
 
 pub struct TraitScore { pub mean: f32, pub pomp: f32, pub z: f32, pub pct: f32 }
+pub enum ShadowIntensity { Faint, Stirring, Strong }
+pub struct Shadow { pub house: House, pub borrowed_courage: bool, pub intensity: ShadowIntensity, pub z_dt: f32 }
 pub struct Profile {
+    pub mode: Mode,
     pub traits: [TraitScore; 7],
+    pub dark: Option<[TraitScore; 3]>,   // M, N, P (Extended only)
+    pub shadow: Option<Shadow>,          // Extended only; never influences `sorted`
+    pub low_effort: bool,
     pub affinity: [f32; 4],          // S_h
     pub match_pct: [f32; 4],         // softmax %
     pub ranked: [House; 4],
@@ -118,17 +132,20 @@ the port.
 | Method | Path | Request | Response |
 |---|---|---|---|
 | GET | `/` | — | `index.html` |
-| GET | `/quiz` | — | `quiz.html` showing item 1 (`a=""`) |
-| POST | `/quiz/answer` | form `a` (digits, 0–40), `v` (1–5) **or** `c` (0–4) when `len(a)=40` | HX request (`HX-Request: true`): `_question.html` fragment for the next item. Plain POST: full `quiz.html`. After item 41: `303 See Other` → `/r/{code}` (HTMX: `HX-Redirect` header). |
+| GET | `/start` | — | `start.html`: neutral age gate (month select with an empty placeholder, year input empty) |
+| POST | `/start` | form `bm` (1–12), `by` (4 digits) | Under 18 → `quiz.html` item 1 with `m=s` (no message). 18+ → `version.html`. Invalid → 400 re-render. **`bm`/`by` are never logged, echoed or forwarded (FR-27).** |
+| POST | `/start/version` | form `v` = `s` or `x` | `quiz.html` item 1 with `m=s` or `m=x` |
+| GET | `/quiz` | — | `303` → `/start` (every quiz starts at the age gate) |
+| POST | `/quiz/answer` | form `m` (`s`/`x`), `a` (digits, 0–40 for `s`, 0–67 for `x`), `v` (1–5) **or** `c` (0–4) when `a` is complete. In Extended mode, after answer 40 the response is `_interlude.html`, then item 41. | HX request (`HX-Request: true`): `_question.html` fragment for the next item. Plain POST: full `quiz.html`. After item 41: `303 See Other` → `/r/{code}` (HTMX: `HX-Redirect` header). |
 | POST | `/quiz/back` | form `a` | Previous item with the old answer pre-selected (`a` with its last char removed; selected = that char) |
-| GET | `/r/{code}` | 24-char code | `result.html`, `Cache-Control: public, max-age=86400` (deterministic) |
+| GET | `/r/{code}` | 24-char (v1, Standard) or 35-char (v2, Extended) code | `result.html`, `Cache-Control: public, max-age=86400` (deterministic) |
 | GET | `/about` | — | `about.html` |
 | GET | `/healthz` | — | `200 ok` text |
 | GET | `/static/{*path}` | — | embedded asset, `ETag`, `Cache-Control: public, max-age=31536000, immutable` (URLs carry `?v=<hash>`) |
 | * | fallback | — | themed 404 |
 
-Why POST for answers: no answer history lands in browser history or server logs as a query
-string. It is still stateless, since all state is in the form.
+Why POST for answers: no answer history (or age input) lands in browser history or server logs
+as a query string. It is still stateless, since all state is in the form.
 
 HTMX wiring: the question card is a `<form hx-post="/quiz/answer" hx-target="#card"
 hx-swap="outerHTML transition:true">`. Each option is a `<button name="v" value="N">`, so a
@@ -144,6 +161,8 @@ single click submits. Without JS the same form posts normally (FR-14). `#card` h
    `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`,
    `Cross-Origin-Opener-Policy: same-origin`
 4. `DefaultBodyLimit::max(4096)`
+4a. Same-origin guard for POSTs (NFR-S4): reject with 403 if `Sec-Fetch-Site` is `cross-site`/`same-site`, or if `Origin` is present and doesn't match `Host`.
+4b. TraceLayer must **not** record request bodies, and must not record query strings on `/start` (FR-27).
 5. `TimeoutLayer` 10 s
 6. Router
 

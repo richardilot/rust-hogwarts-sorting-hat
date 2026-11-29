@@ -90,6 +90,23 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 - Wax-seal CTA **Begin the Sorting**, plus a link "How does this work?" → `/about`.
 - Footer: the short disclaimer and the IP disclaimer, in small type.
 
+### 4.1a Age gate `/start` (FR-21)
+- A parchment card titled "Before the Hat is placed upon your head…" with the subtitle "When were
+  you born?". Two fields: **Month** (`<select>` whose first option is an empty "Month" placeholder)
+  and **Year** (`<input inputmode="numeric" maxlength="4">`, empty, no placeholder year).
+- A small privacy note under the fields: "We only use this to choose your questions. It isn't
+  saved anywhere."
+- Wax-seal button **Continue**. Nothing on this screen mentions 18, "adult", "unlock" or Extended.
+- Under-18 submissions go straight to quiz item 1, with no interstitial.
+
+### 4.1b Version choice (adults only, FR-22)
+- Two cards side by side (stacked on mobile):
+  - **The Standard Sorting** (primary, gold border, wax-seal button): "40 questions · ≈ 7 min".
+  - **The Extended Sorting** (secondary, a darker night-blue card with a silver edge and a small
+    "18+" chip): "67 questions · ≈ 12 min · adds everyday 'dark' traits and your house's Shadow
+    Side". Selecting it expands an inline notice with the consent text from 02 §11.8 and a
+    "I understand — begin" button. No JS needed: use `<details>`.
+
 ### 4.2 Quiz `/quiz`
 - Header: a small hat glyph, the progress ribbon, and the "n of 41" counter.
 - **Parchment card** (max-width 720 px), centred:
@@ -103,7 +120,13 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
     "Source: IPIP · Big-Five Factor Markers" (FR-13).
 - Card transition (HTMX `transition:true` uses the View Transitions API): the old card
   slides down-left and fades while the new one rises in. Reduced-motion: instant.
-- Item 41 (the Hat's Question): the card turns night-blue with gold ink. It offers 5 options
+- **Extended only, the SD3 interlude (after item 40):** the parchment card darkens to a
+  "midnight parchment" variant (`--night-700` surface, `--text-on-night` ink, silver rule lines).
+  It shows the interlude title and text from `items.toml [dark]` and a "Continue" button. Items
+  41–67 keep this darker card and use the agreement scale labels. The stem line is hidden, because
+  SD3 items are full sentences. The source footnote reads "Source: Short Dark Triad (Jones &
+  Paulhus, 2014)".
+- Item 41 / 68 (the Hat's Question): the card turns night-blue with gold ink. It offers 5 options
   laid out as 4 house-coloured seals plus "Let the Hat decide", with the reassurance note
   from `items.toml`.
 
@@ -126,7 +149,18 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
    - *Your trait profile* → the radar chart plus 7 rows (name, plain-language meaning,
      percentile bar).
    - *Your second house* → a small card in the secondary house's colours.
-   - *Answer breakdown* → `<details>` with a table (FR-11).
+   - *Your darker traits* (**Extended only**, FR-25): 3 silver bars (Machiavellianism,
+     Narcissism, Psychopathy) with percentiles, a plain-language line each, and the
+     "everyday, subclinical — not a diagnosis" label.
+   - *The Shadow Side* (**Extended only**, FR-26): a full-width card in a desaturated version of
+     the house colours on near-black, with a thin silver border and a faint smoke texture (SVG
+     turbulence, static). It shows the shadow type chip (**Dark** or **Obsession**), the shadow
+     name in Cinzel (e.g. *Forbidden Knowledge*), a 3-step intensity meter
+     (faint · stirring · strong), and the lore paragraph. Under it, a small "What this is based on"
+     line lists the construct anchors and their evidence level. A visible **"Lore, not science"**
+     badge sits top-right. Reduced-motion: no smoke drift.
+   - *Answer breakdown* → `<details>` with a table (FR-11). In Extended mode it adds the 27 SD3
+     rows.
    - *Share* → "Copy link" (the URL is the code) and "Take it again".
    - The disclaimer box and a link to `/about`.
 

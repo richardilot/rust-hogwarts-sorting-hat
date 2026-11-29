@@ -26,11 +26,13 @@ What personality psychologists actually use for normal personality is **trait mo
 | **Big Five / Five-Factor Model** | Extraversion, Agreeableness, Conscientiousness, Emotional Stability, Openness/Intellect | ✅ core |
 | **HEXACO** | Big Five + **Honesty-Humility** | ✅ Honesty-Humility only |
 | **VIA character strengths** | 24 strengths incl. **Bravery** | ✅ Bravery only |
-| Dark Triad (Machiavellianism, narcissism, psychopathy) | "Dark" traits | ❌ replaced by low Honesty-Humility (kinder framing for teens) |
+| Dark Triad (Machiavellianism, narcissism, psychopathy) | "Dark" traits | ⚠️ **Adults only, opt-in** ("Extended mode", Short Dark Triad, 27 items). Everyone under 18, and adults who choose Standard, get low Honesty-Humility instead. See 02 §11 and ADR-001. |
 | DSM-5 | Mental disorders | ❌ never |
 
-All items come from the **International Personality Item Pool (IPIP)**, which is **public
-domain**, so no licensing issues. Full rationale: `02-psychometrics.md`.
+Standard-mode items come from the **International Personality Item Pool (IPIP)**, which is
+**public domain**, so no licensing issues. Extended-mode items come from the **SD3** (Jones &
+Paulhus, 2014): free for research use with attribution, but **not** public domain (release
+blocker RB-1). Full rationale: `02-psychometrics.md`.
 
 ## 3. What the research says (summary)
 
@@ -92,5 +94,7 @@ data/
 - **Not allowed:** official crests or logos, the film-franchise typeface or look-alike fonts
   (such as "Harry P"), film stills, actor images, quotations from the books or films, and
   the Wizarding World wordmark.
+- The Extended mode's "Shadow Side" lore (02 §11.7) is written originally. It uses no character
+  names and no blood-purity framing.
 - The repo stays private for now. Before going public, rename the app (for example
   "The Four Houses — a personality sort") and re-check this list.
