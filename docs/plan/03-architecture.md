@@ -1,0 +1,193 @@
+# 03 — Architecture & Technical Design
+
+## 1. Stack (verified by a compile spike, 2026-11-30, Rust 1.97 stable)
+
+| Concern | Choice | Version (at spike) | Why |
+|---|---|---|---|
+| HTTP server | `axum` + `tokio` (full) | 0.8.9 / 1.54 | Fast, ergonomic, tower ecosystem |
+| Templates | `askama` + `askama_web` (feature `axum-0.8`) | 0.16.1 / 0.16.0 | Templates compiled to Rust, so rendering is very fast and typos are caught at compile time |
+| Middleware | `tower-http` (compression-full, trace, set-header, fs) | 0.7.1 | gzip/brotli, security headers, tracing |
+| Frontend interactivity | **HTMX** vendored (`static/js/htmx.min.js`) | 2.0.11 | Swap only the question card. No SPA build step. |
+| Static assets | `rust-embed` + `mime_guess` | 8.14 / 2.0 | Single self-contained binary (NFR-P4) |
+| Config/data | `serde` + `toml` | 1.0 / 1.2 | `data/*.toml` embedded via `include_str!` |
+| Result code | `base64` (URL_SAFE_NO_PAD) | 0.23 | 02 §6 |
+| Logging | `tracing` + `tracing-subscriber` (env-filter) | 0.1 / 0.3 | `RUST_LOG=info` |
+| Calibrator | `rand` + `rand_distr` (+ optional `rayon`) | latest | NFR-P9 |
+| Tests/bench | `criterion`, `proptest`, `tower` (util, for `oneshot`) | 0.8 / 1.12 / 0.5 | NFR-P1, property tests, HTTP tests |
+
+Add dependencies with `cargo add` at S1, so the newest compatible versions are resolved.
+Commit `Cargo.lock`, since this is a binary crate. The spike's 3.9 MB "hello" release binary
+confirms NFR-P4 is realistic.
+
+**Release profile** (`Cargo.toml`):
+```toml
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+```
+
+## 2. Crate layout
+
+Single package, `lib` + `bin`s. The domain layer is pure (NFR-Q3).
+
+```
+Cargo.toml
+build.rs                      (optional) compute asset content hashes for cache-busting
+data/items.toml               ← embedded with include_str!
+data/scoring.toml
+data/content.toml             ← house & trait copy (written in S4)
+src/
+  main.rs                     bootstrap: tracing, config, bind, serve, graceful shutdown
+  lib.rs                      #![forbid(unsafe_code)]; pub mod domain; pub mod web;
+  config.rs                   PORT/HOST/RUST_LOG from env (defaults 127.0.0.1:3000)
+  domain/
+    mod.rs                    Domain { items, scoring, content } loaded once (LazyLock) + validate()
+    model.rs                  Trait (enum, 7), House (enum, 4), Key, Item, Choice
+    data.rs                   serde structs mirroring the TOML files + validation errors
+    scoring.rs                score(&Answers) -> Profile  (pure, alloc-light, #[inline] hot paths)
+    stats.rs                  normal CDF (A&S 26.2.17), softmax, L2-normalise, Cholesky (calibrator)
+    code.rs                   encode/decode result code (u128 base-5 packing), QuizState parsing
+    explain.rs                top-3 contributions, hatstall text selection
+  web/
+    mod.rs                    router(), AppState (Arc<Domain> is just &'static via LazyLock)
+    handlers/
+      pages.rs                GET /, GET /about, GET /healthz
+      quiz.rs                 GET /quiz, POST /quiz/answer, POST /quiz/back
+      result.rs               GET /r/{code}
+      error.rs                AppError -> themed 400/404/500 (FR-17)
+    templates.rs              #[derive(Template, WebTemplate)] structs
+    assets.rs                 GET /static/{*path} from rust-embed, ETag + Cache-Control immutable
+    security.rs               security-header layer (NFR-S2)
+    svg.rs                    radar-chart geometry (points computed in Rust, rendered by template)
+  bin/
+    calibrate.rs              Monte-Carlo calibrator (02 §7.1)
+templates/
+  base.html                   <head>, fonts preload, starfield, footer disclaimer
+  index.html  about.html  quiz.html  _question.html (HTMX fragment)  result.html  error.html
+  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html
+static/
+  css/app.css                 one hand-written stylesheet with custom properties (04-ui-design.md)
+  js/htmx.min.js              vendored 2.0.11 (+ LICENSE: 0BSD)
+  js/app.js                   ≤ 2 KB: key shortcuts, copy-link, focus management. No inline JS (CSP).
+  fonts/*.woff2               self-hosted OFL fonts (+ OFL.txt)
+  img/                        original SVG sigils, hat, favicon, og images
+benches/scoring.rs            criterion: decode+score+explain
+tests/http.rs                 tower::ServiceExt::oneshot end-to-end tests
+.github/workflows/ci.yml      fmt, clippy -D warnings, test, build --release
+Dockerfile                    multi-stage → distroless/static (musl) or debian-slim
+```
+
+## 3. Domain model (sketch)
+
+```rust
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum Trait { E, A, C, ES, O, H, B }          // index 0..7, matches scoring.toml order
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
+pub enum House { Gryffindor, Hufflepuff, Ravenclaw, Slytherin }
+
+pub struct Answers { pub r: [u8; 40], pub choice: Choice }   // r[i] in 1..=5, index = order-1
+pub enum Choice { HatDecides, Prefer(House) }
+
+pub struct TraitScore { pub mean: f32, pub pomp: f32, pub z: f32, pub pct: f32 }
+pub struct Profile {
+    pub traits: [TraitScore; 7],
+    pub affinity: [f32; 4],          // S_h
+    pub match_pct: [f32; 4],         // softmax %
+    pub ranked: [House; 4],
+    pub sorted: House,
+    pub hatstall: bool,
+    pub choice_used: bool,
+    pub top_reasons: [Option<(Trait, f32)>; 3],
+}
+```
+
+Precompute at load time: the item → (trait index, key) table as `[(u8, bool); 40]`, the
+normalised weight matrix `[[f32; 7]; 4]`, and the offsets. `score()` then does no heap
+allocation, which is what makes NFR-P1 (≤ 5 µs) easy.
+
+`Domain::validate()` (run at startup **and** in a unit test) checks: 40 items with orders
+1..=40 unique; trait counts 6/6/6/6/6/5/5; every source key exists; norms have sd > 0;
+weights are 4 rows × 7 columns; the correlation matrix is symmetric with a unit diagonal and
+Cholesky succeeds. If validation fails, the process exits with a clear message before binding
+the port.
+
+## 4. HTTP interface
+
+| Method | Path | Request | Response |
+|---|---|---|---|
+| GET | `/` | — | `index.html` |
+| GET | `/quiz` | — | `quiz.html` showing item 1 (`a=""`) |
+| POST | `/quiz/answer` | form `a` (digits, 0–40), `v` (1–5) **or** `c` (0–4) when `len(a)=40` | HX request (`HX-Request: true`): `_question.html` fragment for the next item. Plain POST: full `quiz.html`. After item 41: `303 See Other` → `/r/{code}` (HTMX: `HX-Redirect` header). |
+| POST | `/quiz/back` | form `a` | Previous item with the old answer pre-selected (`a` with its last char removed; selected = that char) |
+| GET | `/r/{code}` | 24-char code | `result.html`, `Cache-Control: public, max-age=86400` (deterministic) |
+| GET | `/about` | — | `about.html` |
+| GET | `/healthz` | — | `200 ok` text |
+| GET | `/static/{*path}` | — | embedded asset, `ETag`, `Cache-Control: public, max-age=31536000, immutable` (URLs carry `?v=<hash>`) |
+| * | fallback | — | themed 404 |
+
+Why POST for answers: no answer history lands in browser history or server logs as a query
+string. It is still stateless, since all state is in the form.
+
+HTMX wiring: the question card is a `<form hx-post="/quiz/answer" hx-target="#card"
+hx-swap="outerHTML transition:true">`. Each option is a `<button name="v" value="N">`, so a
+single click submits. Without JS the same form posts normally (FR-14). `#card` has
+`aria-live="polite"`, and after a swap `app.js` moves focus to the new question heading.
+
+## 5. Middleware stack (outer → inner)
+
+1. `TraceLayer` (tracing, method/path/status/latency; **never log form bodies**)
+2. `CompressionLayer` (br, gzip)
+3. Security headers (`SetResponseHeaderLayer` ×N): CSP
+   `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`,
+   `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`,
+   `Cross-Origin-Opener-Policy: same-origin`
+4. `DefaultBodyLimit::max(4096)`
+5. `TimeoutLayer` 10 s
+6. Router
+
+HTMX's `htmx.config.includeIndicatorStyles` injects inline styles, which the CSP blocks. Set
+`<meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>` and
+style the indicators in `app.css`.
+
+## 6. Performance design notes
+
+- Everything that can be precomputed is precomputed at startup (`LazyLock<Domain>`).
+- Askama renders into a pre-sized `String`. Template structs borrow `&'static str` text from
+  the `Domain` instead of cloning it.
+- No allocation in `score()`. `[f32; N]` arrays only.
+- Assets are embedded and served from memory, and compressed on the fly by tower-http.
+  Optional: pre-compress at build time.
+- Result pages are deterministic per code, so `Cache-Control` lets browsers and CDNs cache
+  them.
+- Benchmark tooling: `criterion` (micro), `oha` (HTTP load, `brew install oha`), and
+  `hyperfine` for cold start. Results go to `docs/perf-report.md` with machine, commit and
+  date.
+
+## 7. Development loop (important for Claude sessions)
+
+Findings from the planning session:
+- The owner's Mac-linked shell (`device_bash`) has **no Rust toolchain and cannot download
+  rustup** (proxy 403).
+- The **cloud workspace** has Rust 1.97 stable and can reach crates.io and npm.
+
+Therefore:
+- **Preferred (after the owner pushes to GitHub):** each Sonnet stage attaches the private
+  repo (`add_repo`, push access), clones it into the cloud workspace, builds and tests there,
+  then pushes a branch `stage/Sx-<name>` and opens a PR. The owner reviews, merges and runs it
+  locally (that's the waterfall gate).
+- **Fallback (before GitHub exists):** tar the project folder via `device_bash`, stage the
+  tarball to the cloud workspace, build there, then copy changed files back with
+  `device_commit_files`. Never put `target/` in the project folder.
+- **Performance numbers (S6) must be measured on the owner's Mac.** Install Rust with
+  `brew install rustup && rustup-init`, plus `brew install oha hyperfine`. Cloud numbers are
+  only indicative.
+
+## 8. Deployment (S6)
+
+- `Dockerfile`: `rust:1-bookworm` builder → `gcr.io/distroless/cc-debian12` runtime. Final
+  image under 30 MB, runs as a non-root user, `EXPOSE 3000`, `HEALTHCHECK` via
+  `/healthz` (distroless has no curl, so use a tiny `--healthcheck` flag on the binary
+  itself).
+- The image can be pushed to the owner's self-hosted Nexus Docker registry if they want.

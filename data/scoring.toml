@@ -1,0 +1,57 @@
+# Scoring configuration. Spec: docs/plan/02-psychometrics.md
+# Trait order is fixed everywhere (arrays below follow it): E, A, C, ES, O, H, B
+
+version = 1
+
+[traits]
+order = ["E", "A", "C", "ES", "O", "H", "B"]
+
+[traits.names]
+E  = "Extraversion"
+A  = "Agreeableness"
+C  = "Conscientiousness"
+ES = "Emotional Stability"
+O  = "Intellect & Imagination"
+H  = "Honesty-Humility"
+B  = "Bravery"
+
+# PROVISIONAL reference norms on the 1–5 item-mean scale (02 §7.2).
+# Replace E..O with values computed from the Open-Source Psychometrics IPIP-FFM dataset if the owner supplies it.
+[norms]
+mean = [3.00, 3.80, 3.40, 2.95, 3.85, 3.30, 3.50]
+sd   = [0.90, 0.70, 0.75, 0.85, 0.60, 0.70, 0.70]
+
+# Provisional trait intercorrelations, used ONLY by the calibration simulator (src/bin/calibrate.rs).
+# Row/column order = traits.order. Planning check: positive definite (min eigenvalue ≈ 0.45).
+[correlations]
+matrix = [
+  [ 1.00,  0.20,  0.05,  0.25,  0.20, -0.10,  0.40],
+  [ 0.20,  1.00,  0.25,  0.15,  0.15,  0.30,  0.05],
+  [ 0.05,  0.25,  1.00,  0.25,  0.05,  0.20,  0.20],
+  [ 0.25,  0.15,  0.25,  1.00,  0.10,  0.00,  0.30],
+  [ 0.20,  0.15,  0.05,  0.10,  1.00,  0.05,  0.25],
+  [-0.10,  0.30,  0.20,  0.00,  0.05,  1.00,  0.05],
+  [ 0.40,  0.05,  0.20,  0.30,  0.25,  0.05,  1.00],
+]
+
+# House weights BEFORE L2 row-normalisation (normalise at load time). Evidence: 02 §4.1.
+[weights]
+#              E     A     C     ES    O     H     B
+gryffindor = [ 0.6,  0.0,  0.0,  0.3,  0.0,  0.0,  1.0]
+hufflepuff = [ 0.0,  1.0,  0.5, -0.2,  0.0,  0.8,  0.0]
+ravenclaw  = [ 0.0,  0.0,  0.2,  0.0,  1.0,  0.0,  0.0]
+slytherin  = [ 0.2, -0.4,  0.0,  0.0,  0.0, -1.0,  0.3]
+
+[tuning]
+tau = 0.5               # softmax temperature for "match %" (planning sim: median top match ≈ 70 %)
+hatstall_margin = 0.10  # top-2 affinity gap that triggers Hatstall (planning sim: ≈ 10 % of sortings)
+z_clamp = 3.0
+
+# Per-house offsets b[h], added to affinity. Planning-phase Monte-Carlo (numpy, 1M samples, seed 42)
+# gave shares G .247 / H .255 / R .246 / S .253 with these values (uncalibrated it was .203/.313/.182/.302).
+# Stage S2 MUST regenerate them with `cargo run --release --bin calibrate` and paste the output here.
+[calibration]
+offsets = [0.1159, -0.1605, 0.1674, -0.1227]   # gryffindor, hufflepuff, ravenclaw, slytherin
+generated_by = "planning-sim-numpy"
+samples = 1000000
+seed = 42

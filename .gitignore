@@ -1,0 +1,34 @@
+# Rust build output (Cargo.lock is intentionally NOT ignored: this is a binary crate)
+/target
+**/*.rs.bk
+*.pdb
+
+# Profiling, coverage and benchmark artifacts
+perf.data
+perf.data.old
+flamegraph.svg
+*.profraw
+*.profdata
+# local benchmark scratch output (the curated report lives in docs/perf-report.md)
+/bench-out
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local scratch and packaging
+/tmp
+*.tgz
+/node_modules

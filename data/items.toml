@@ -1,0 +1,375 @@
+# Item bank — 40 scored IPIP items (public domain) + the Hat's Question.
+# Authored in the Design phase (Opus 5.5, 2026-11-30). Spec: docs/plan/02-psychometrics.md
+#
+# Fields
+#   id        stable id: <trait><n>. Never renumber; the result code depends on `order`.
+#   order     1-based display position (scales interleaved, keying alternated).
+#   trait     E | A | C | ES | O | H | B    (see scoring.toml [traits])
+#   key       "+" or "-"  (reverse-score "-" items: s = 6 - r)
+#   text      VERBATIM IPIP item. Display after the stem "Generally or typically, I…".
+#   source    key into [sources]
+#   facet     optional sub-facet label (shown only in the answer breakdown)
+#   verified  false until the text has been checked character-by-character against ipip.ori.org (Stage S2)
+#
+# CHANGING `order` OR ADDING/REMOVING ITEMS BREAKS EXISTING RESULT CODES -> bump the code VERSION.
+
+stem = "Generally or typically, I…"
+instruction = "Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, compared with other people you know of roughly your age."
+
+[scale]
+labels = ["Very inaccurate", "Moderately inaccurate", "Neither accurate nor inaccurate", "Moderately accurate", "Very accurate"]
+
+[sources.ipip50]
+label = "IPIP · Big-Five Factor Markers (50-item)"
+citation = "Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. Psychological Assessment, 4, 26–42."
+url = "https://ipip.ori.org/new_ipip-50-item-scale.htm"
+
+[sources.ipip_hexaco]
+label = "IPIP · HEXACO Honesty-Humility scales"
+citation = "Ashton, M. C., Lee, K., & Goldberg, L. R. (2007). The IPIP–HEXACO scales. Personality and Individual Differences, 42, 1515–1526."
+url = "https://ipip.ori.org/newHEXACO_PI_key.htm"
+
+[sources.ipip_via]
+label = "IPIP · VIA character strengths (Valor/Bravery)"
+citation = "IPIP proxy scales for the VIA Inventory of Strengths; Peterson, C., & Seligman, M. E. P. (2004). Character Strengths and Virtues."
+url = "https://ipip.ori.org/newVIAKey.htm"
+
+[[items]]
+id = "E1"
+order = 1
+trait = "E"
+key = "+"
+text = "Am the life of the party."
+source = "ipip50"
+verified = false
+[[items]]
+id = "A1"
+order = 2
+trait = "A"
+key = "+"
+text = "Sympathize with others' feelings."
+source = "ipip50"
+verified = false
+[[items]]
+id = "C1"
+order = 3
+trait = "C"
+key = "+"
+text = "Am always prepared."
+source = "ipip50"
+verified = false
+[[items]]
+id = "ES1"
+order = 4
+trait = "ES"
+key = "+"
+text = "Am relaxed most of the time."
+source = "ipip50"
+verified = false
+[[items]]
+id = "O1"
+order = 5
+trait = "O"
+key = "+"
+text = "Have a vivid imagination."
+source = "ipip50"
+verified = false
+[[items]]
+id = "H1"
+order = 6
+trait = "H"
+key = "+"
+text = "Don't pretend to be more than I am."
+source = "ipip_hexaco"
+facet = "Sincerity"
+verified = false
+[[items]]
+id = "B1"
+order = 7
+trait = "B"
+key = "+"
+text = "Can face my fears."
+source = "ipip_via"
+verified = false
+[[items]]
+id = "E2"
+order = 8
+trait = "E"
+key = "-"
+text = "Don't talk a lot."
+source = "ipip50"
+verified = false
+[[items]]
+id = "A2"
+order = 9
+trait = "A"
+key = "-"
+text = "Feel little concern for others."
+source = "ipip50"
+verified = false
+[[items]]
+id = "C2"
+order = 10
+trait = "C"
+key = "-"
+text = "Leave my belongings around."
+source = "ipip50"
+verified = false
+[[items]]
+id = "ES2"
+order = 11
+trait = "ES"
+key = "-"
+text = "Get stressed out easily."
+source = "ipip50"
+verified = false
+[[items]]
+id = "O2"
+order = 12
+trait = "O"
+key = "-"
+text = "Have difficulty understanding abstract ideas."
+source = "ipip50"
+verified = false
+[[items]]
+id = "H2"
+order = 13
+trait = "H"
+key = "-"
+text = "Use flattery to get ahead."
+source = "ipip_hexaco"
+facet = "Sincerity"
+verified = false
+[[items]]
+id = "B2"
+order = 14
+trait = "B"
+key = "-"
+text = "Do not stand up for my beliefs."
+source = "ipip_via"
+verified = false
+[[items]]
+id = "E3"
+order = 15
+trait = "E"
+key = "+"
+text = "Start conversations."
+source = "ipip50"
+verified = false
+[[items]]
+id = "A3"
+order = 16
+trait = "A"
+key = "+"
+text = "Take time out for others."
+source = "ipip50"
+verified = false
+[[items]]
+id = "C3"
+order = 17
+trait = "C"
+key = "+"
+text = "Get chores done right away."
+source = "ipip50"
+verified = false
+[[items]]
+id = "ES3"
+order = 18
+trait = "ES"
+key = "+"
+text = "Seldom feel blue."
+source = "ipip50"
+verified = false
+[[items]]
+id = "O3"
+order = 19
+trait = "O"
+key = "+"
+text = "Am quick to understand things."
+source = "ipip50"
+verified = false
+[[items]]
+id = "H3"
+order = 20
+trait = "H"
+key = "+"
+text = "Don't think that I'm better than other people."
+source = "ipip_hexaco"
+facet = "Modesty"
+verified = false
+[[items]]
+id = "B3"
+order = 21
+trait = "B"
+key = "+"
+text = "Speak up in protest when I hear someone say mean things."
+source = "ipip_via"
+verified = false
+[[items]]
+id = "E4"
+order = 22
+trait = "E"
+key = "-"
+text = "Keep in the background."
+source = "ipip50"
+verified = false
+[[items]]
+id = "A4"
+order = 23
+trait = "A"
+key = "-"
+text = "Insult people."
+source = "ipip50"
+verified = false
+[[items]]
+id = "C4"
+order = 24
+trait = "C"
+key = "-"
+text = "Make a mess of things."
+source = "ipip50"
+verified = false
+[[items]]
+id = "ES4"
+order = 25
+trait = "ES"
+key = "-"
+text = "Worry about things."
+source = "ipip50"
+verified = false
+[[items]]
+id = "O4"
+order = 26
+trait = "O"
+key = "-"
+text = "Am not interested in abstract ideas."
+source = "ipip50"
+verified = false
+[[items]]
+id = "H4"
+order = 27
+trait = "H"
+key = "-"
+text = "Would like to have more power than other people."
+source = "ipip_hexaco"
+facet = "Modesty"
+verified = false
+[[items]]
+id = "B4"
+order = 28
+trait = "B"
+key = "-"
+text = "Avoid dealing with awkward situations."
+source = "ipip_via"
+verified = false
+[[items]]
+id = "E5"
+order = 29
+trait = "E"
+key = "+"
+text = "Don't mind being the center of attention."
+source = "ipip50"
+verified = false
+[[items]]
+id = "A5"
+order = 30
+trait = "A"
+key = "+"
+text = "Make people feel at ease."
+source = "ipip50"
+verified = false
+[[items]]
+id = "C5"
+order = 31
+trait = "C"
+key = "+"
+text = "Follow a schedule."
+source = "ipip50"
+verified = false
+[[items]]
+id = "ES5"
+order = 32
+trait = "ES"
+key = "-"
+text = "Get upset easily."
+source = "ipip50"
+verified = false
+[[items]]
+id = "O5"
+order = 33
+trait = "O"
+key = "+"
+text = "Am full of ideas."
+source = "ipip50"
+verified = false
+[[items]]
+id = "H5"
+order = 34
+trait = "H"
+key = "-"
+text = "Admire a really clever scam."
+source = "ipip_hexaco"
+facet = "Fairness"
+verified = false
+[[items]]
+id = "B5"
+order = 35
+trait = "B"
+key = "+"
+text = "Don't hesitate to express an unpopular opinion."
+source = "ipip_via"
+verified = false
+[[items]]
+id = "E6"
+order = 36
+trait = "E"
+key = "-"
+text = "Am quiet around strangers."
+source = "ipip50"
+verified = false
+[[items]]
+id = "A6"
+order = 37
+trait = "A"
+key = "-"
+text = "Am not interested in other people's problems."
+source = "ipip50"
+verified = false
+[[items]]
+id = "C6"
+order = 38
+trait = "C"
+key = "-"
+text = "Shirk my duties."
+source = "ipip50"
+verified = false
+[[items]]
+id = "ES6"
+order = 39
+trait = "ES"
+key = "-"
+text = "Get irritated easily."
+source = "ipip50"
+verified = false
+[[items]]
+id = "O6"
+order = 40
+trait = "O"
+key = "-"
+text = "Do not have a good imagination."
+source = "ipip50"
+verified = false
+
+# Item 41 — not scored; tie-breaker only (02 §5). Values map to code byte `choice`.
+[hat_question]
+order = 41
+title = "The Hat's Question"
+prompt = "Before the Hat decides… is there a house you are hoping for?"
+note = "Your answer never changes your trait scores. The Hat only listens when it can't make up its mind."
+options = [
+  { value = 1, label = "Gryffindor" },
+  { value = 2, label = "Hufflepuff" },
+  { value = 3, label = "Ravenclaw" },
+  { value = 4, label = "Slytherin" },
+  { value = 0, label = "Let the Hat decide" },
+]

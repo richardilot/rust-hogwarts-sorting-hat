@@ -1,0 +1,167 @@
+# 04 — UI / Visual Design Specification
+
+## 1. Art direction: "The Great Hall at Night"
+
+Mood: candlelit, inky night sky, old parchment, gold-leaf detail. It should feel **mature
+enough for adults and exciting for teens**: storybook-elegant, not cartoonish or childish.
+Think illuminated manuscript meets a modern editorial layout: generous whitespace, strong
+typography, restrained motion.
+
+It must be **recognisably "wizarding"** without using any franchise asset (00 §6). All art is
+original: CSS/SVG made in-repo.
+
+### Design pillars
+1. **Typography first.** Big, beautiful serif headlines carry the theme. Decoration is accent.
+2. **One focal object per screen.** The question card, then the Hat, then the house banner.
+3. **Light is a material.** Warm candle glow (radial gradients) against cool night blue.
+4. **Motion is ceremonial.** It is slow, purposeful and rare. It runs only at the reveal and
+   on transitions, and it is always disabled under `prefers-reduced-motion`.
+
+## 2. Design tokens (CSS custom properties in `static/css/app.css`)
+
+### Colour
+| Token | Hex | Use |
+|---|---|---|
+| `--night-900` | `#070a14` | page background base |
+| `--night-800` | `#0d1324` | sky gradient |
+| `--night-700` | `#18203a` | raised surfaces on dark |
+| `--parchment-100` | `#f4e8cc` | card surface |
+| `--parchment-200` | `#e8d5a9` | card edge/shading |
+| `--ink-900` | `#2a1d10` | text on parchment (contrast ≥ 10:1 on parchment-100) |
+| `--ink-600` | `#5a4228` | secondary text on parchment (≥ 4.5:1) |
+| `--gold-400` | `#e3c26b` | highlights, focus ring on dark |
+| `--gold-600` | `#b8923a` | borders, rules, foil gradient stop |
+| `--candle` | `#ffcf7a` | glow colour (use at low alpha) |
+| `--text-on-night` | `#efe6d2` | body text on dark (≥ 12:1) |
+
+House palettes (fan-standard colour pairs, generic and not trademarks). Set them via
+`[data-house="…"]` on `<body>` for the result page:
+
+| House | `--house-primary` | `--house-secondary` | Element motif |
+|---|---|---|---|
+| Gryffindor | `#7f0909` scarlet | `#d3a625` gold | Fire |
+| Hufflepuff | `#ecb939` yellow | `#372e29` near-black | Earth |
+| Ravenclaw | `#0e1a40` blue | `#946b2d` bronze | Air |
+| Slytherin | `#1a472a` green | `#aaaaaa` silver | Water |
+
+Every text/background pairing must be contrast-checked in S5. Example: on Hufflepuff
+yellow use `#372e29` text, never white.
+
+### Typography (self-hosted woff2, SIL OFL; get the files via `npm pack @fontsource/<name>`)
+| Role | Font | Notes |
+|---|---|---|
+| Display (H1/H2, house name) | **Cinzel** 600/700 | Roman inscriptional capitals with a classic feel. Letter-spacing 0.04em. |
+| Body & question text | **Cormorant Garamond** 500/600 (+ italic) | Elegant book face. Body ≥ 18 px, since it runs small. |
+| UI labels, buttons, numbers | **Cormorant SC** or Cinzel 500 | Small caps for labels. Tabular figures for %. |
+
+Subset to Latin and `font-display: swap`. Preload only the display font plus regular body.
+Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desktop).
+
+### Space, radius, shadow
+- 4 px base grid. Card padding `clamp(1.5rem, 4vw, 3rem)`.
+- Parchment cards use a radius of 6 px with a deckled edge from an SVG mask, or simply 2 px
+  if the mask is too costly.
+- Shadows: `0 30px 60px -20px rgb(0 0 0 / .6)` plus a warm inner glow
+  `inset 0 0 80px rgb(255 207 122 / .12)`.
+
+## 3. Signature components
+
+| Component | Spec |
+|---|---|
+| **Night sky** | Fixed background: two layered radial gradients plus ~60 stars from a single tiled SVG (`img/stars.svg`, no JS). Optional 120 s slow drift (reduced-motion: off). |
+| **Floating candles** | 5–7 CSS-only candles (div + pseudo-elements) along the top edge on landing and result pages, with a `@keyframes` flicker on flame opacity/scale (2–4 s, staggered) and a soft glow. Hidden below 480 px if they crowd the layout. Reduced-motion: static. |
+| **Parchment card** | Background `--parchment-100` with a subtle grain from an inline SVG `feTurbulence` data-URI (≤ 2 KB) plus edge darkening via `radial-gradient`. Text is `--ink-900`. |
+| **Gold foil text** | `background: linear-gradient(100deg, gold-600, gold-400 40%, #fff3c4 50%, gold-400 60%, gold-600)` with `background-clip: text`. Used for H1 and the house name only. |
+| **Rune scale (answer buttons)** | 5 large pill/medallion buttons in a row on desktop, stacked full-width on mobile below 520 px. Each shows its full label (never just numbers) plus a small numeral `1–5` hint for the keyboard. Hover/focus gets a gold ring and a slight lift. The selected state (on back navigation) is a filled gold border with a ✓ icon, so it isn't shown by colour only. |
+| **Progress ribbon** | A thin gold line with 41 tick marks under the header, filling as you go, plus the text "12 of 41". The 41st tick is a small hat icon. |
+| **Wax-seal button** | Primary CTA ("Begin", "Reveal my house"): a circular red-brown seal (CSS radial gradients) with an embossed original glyph, beside a text label. Secondary buttons are ghost buttons with a gold-600 border. |
+| **The Hat** | An original SVG of a weathered, pointed, patched wizard hat (`partials/_hat.svg.html`). It must **not** imitate the film prop's distinctive face. A simple, friendly crease "mouth" is OK. |
+| **House sigils** | 4 original **abstract** emblems, one per element motif (flame, mountain/leaf, wing/feather, wave), inside a simple heater-shield outline. No animals in heraldic poses, no official crest shapes. |
+| **Radar chart** | 7-axis SVG drawn server-side (`web/svg.rs` computes the polygon points). It has a grid at 25/50/75/100 percentiles, the user's polygon filled with `--house-primary` at 35 % alpha plus a stroke in `--house-secondary`, and axis labels in small caps. It includes `<title>`/`<desc>` and a visually hidden data table alternative. |
+| **Match bars** | 4 horizontal bars, sorted house first, with the house colour, the name and a tabular `%`. The sorted house's bar has a gold outline. |
+
+## 4. Screens
+
+### 4.1 Landing `/`
+- Night sky and candles. Centred Cinzel H1 in gold foil: "Which House Are You, *Really*?"
+- Subtitle in Cormorant italic: "Forty questions from real personality science. One very
+  old hat."
+- Three small "chips": `≈ 7 minutes` · `No sign-up, nothing stored` · `Based on published research`
+- Wax-seal CTA **Begin the Sorting**, plus a link "How does this work?" → `/about`.
+- Footer: the short disclaimer and the IP disclaimer, in small type.
+
+### 4.2 Quiz `/quiz`
+- Header: a small hat glyph, the progress ribbon, and the "n of 41" counter.
+- **Parchment card** (max-width 720 px), centred:
+  - The instruction line on item 1 only (02 §2), in italic `--ink-600`.
+  - The stem "Generally or typically, I…" in small caps `--ink-600`.
+  - The statement in Cormorant 600, `clamp(1.6rem, 4vw, 2.4rem)` — for example
+    "*can face my fears.*" (lower-cased first letter after the stem; do the casing in the
+    template, keep the data verbatim).
+  - The rune scale (5 buttons).
+  - Footer row: a "← Back" ghost button (hidden on item 1), and the source footnote
+    "Source: IPIP · Big-Five Factor Markers" (FR-13).
+- Card transition (HTMX `transition:true` uses the View Transitions API): the old card
+  slides down-left and fades while the new one rises in. Reduced-motion: instant.
+- Item 41 (the Hat's Question): the card turns night-blue with gold ink. It offers 5 options
+  laid out as 4 house-coloured seals plus "Let the Hat decide", with the reassurance note
+  from `items.toml`.
+
+### 4.3 Reveal & result `/r/{code}`
+1. **Ceremony (≈ 3 s, skippable, reduced-motion → none):** the Hat SVG sits centre-stage,
+   wobbling gently, while 2–3 original "thinking" lines type out (e.g. "Hmm… plenty of
+   nerve here… but what's this — a mind that won't sit still…"). Lines are chosen from
+   `content.toml` based on the top-2 traits. Hatstall gets its own line ("Now *this* is
+   difficult…"). A "Skip ›" link is always visible. CSS-only animation, with `app.js` only for
+   skip. No-JS users see the result immediately (the ceremony is decorative and
+   `aria-hidden`).
+2. **Banner:** a full-width house-colour banner unfurls (`clip-path` animation) with the
+   sigil, then the house name in gold foil Cinzel, then a one-line tagline.
+3. **Sections** (cards on dark background):
+   - *Your match with each house* → match bars. If Hatstall: a callout "The Hat hesitated
+     between X and Y — and took your wish into account."
+   - *Why the Hat chose {House}* → 3 reason cards, each with: trait name, percentile meter,
+     and a 1–2 sentence explanation linking the trait to the house virtue, plus a tiny
+     "research: Baran et al. 2025" tag or "design hypothesis".
+   - *Your trait profile* → the radar chart plus 7 rows (name, plain-language meaning,
+     percentile bar).
+   - *Your second house* → a small card in the secondary house's colours.
+   - *Answer breakdown* → `<details>` with a table (FR-11).
+   - *Share* → "Copy link" (the URL is the code) and "Take it again".
+   - The disclaimer box and a link to `/about`.
+
+### 4.4 About `/about`
+- An editorial long-read layout on parchment. Sections: What this is · Why not the DSM-5 ·
+  The traits we measure · How the Hat decides (plain-language version of 02 §§3–5) ·
+  What the research found (00 §3) · Limitations (02 §9) · Privacy (nothing stored) ·
+  References · Not affiliated (IP).
+
+### 4.5 Errors
+- 404 "This corridor doesn't exist… (the staircases moved)" and 400 "That result code has
+  been Confunded." (Spell names as generic words are fine. No book quotes.) Each has a
+  button home.
+
+## 5. Responsive & accessibility checklist (S5 exit criteria)
+- [ ] Layout works at 360, 390, 768, 1024 and 1440 px widths.
+- [ ] Touch targets ≥ 44 px. The rune scale stacks below 520 px.
+- [ ] All text contrast ≥ 4.5:1, verified per house palette.
+- [ ] Focus is visible everywhere (gold ring on dark, ink ring on parchment).
+- [ ] The answer group is `role="radiogroup"` semantics, or plain buttons with clear labels.
+      Screen readers announce the question and the position "Question 12 of 41".
+- [ ] `aria-live="polite"` on the card container. Focus moves to the new question heading
+      after a swap.
+- [ ] `prefers-reduced-motion: reduce` turns off all keyframes, transitions and the ceremony.
+- [ ] `lang="en"`, a logical heading order, no text baked into images, and the SVG chart has
+      a table alternative.
+- [ ] No-JS walkthrough of the whole quiz succeeds.
+
+## 6. Page-weight budget (NFR-P7)
+| Asset | Budget (compressed) |
+|---|---|
+| HTML per page | ≤ 15 KB |
+| `app.css` | ≤ 25 KB |
+| `htmx.min.js` | ≈ 16 KB br |
+| `app.js` | ≤ 2 KB |
+| Fonts (3–4 subset woff2) | ≤ 220 KB |
+| SVG art (hat, sigils, stars) | ≤ 40 KB total |
+| **Total first load** | **≤ 350 KB** |
