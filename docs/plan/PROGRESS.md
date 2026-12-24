@@ -37,8 +37,8 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [ ] 2.2 Standard result page
 - [ ] 2.3 Extended result panels
 - [ ] 2.4 About & error pages
-- [ ] 2.5 Theme: foundations, landing, age gate, quiz
-- [ ] 2.6 Theme: reveal, hat, sigils, house palettes
+- [ ] 2.5 Theme: foundations, the hall, landing, age gate, quiz
+- [ ] 2.6 Theme: living Hat, reveal, sigils, house palettes
 - [ ] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**

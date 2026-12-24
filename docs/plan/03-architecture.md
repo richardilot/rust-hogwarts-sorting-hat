@@ -68,17 +68,17 @@ src/
   bin/
     calibrate.rs              Monte-Carlo calibrator (02 §7.1)
 templates/
-  base.html                   <head>, fonts preload, starfield, footer disclaimer
+  base.html                   <head>, fonts preload, hall scene, "Still the hall" control, footer disclaimer
   index.html  about.html  start.html (age gate)  version.html (adult choice + consent)
   quiz.html  _question.html (HTMX fragment)  _interlude.html (SD3 intro)  result.html  error.html
   partials/   _dark_triad.html  _shadow.html   (Extended-only result panels)
-  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html
+  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html  _hall.html
 static/
   css/app.css                 one hand-written stylesheet with custom properties (04-ui-design.md)
   js/htmx.min.js              vendored 2.0.11 (+ LICENSE: 0BSD)
   js/app.js                   ≤ 2 KB: key shortcuts, copy-link, focus management. No inline JS (CSP).
   fonts/*.woff2               self-hosted OFL fonts (+ OFL.txt)
-  img/                        original SVG sigils, hat, favicon, og images
+  img/                        original SVG hall layers, sigils, favicon, og images (the Hat is inline SVG)
 benches/scoring.rs            criterion: decode+score+explain
 tests/http.rs                 tower::ServiceExt::oneshot end-to-end tests
 .github/workflows/ci.yml      fmt, clippy -D warnings, test, build --release
@@ -148,9 +148,22 @@ Why POST for answers: no answer history (or age input) lands in browser history 
 as a query string. It is still stateless, since all state is in the form.
 
 HTMX wiring: the question card is a `<form hx-post="/quiz/answer" hx-target="#card"
-hx-swap="outerHTML transition:true">`. Each option is a `<button name="v" value="N">`, so a
+hx-swap="outerHTML">`. Each option is a `<button name="v" value="N">`, so a
 single click submits. Without JS the same form posts normally (FR-14). `#card` has
 `aria-live="polite"`, and after a swap `app.js` moves focus to the new question heading.
+
+**Living scene (FR-28, FR-29).** The hall and the Hat sit **outside `#card`**, so a swap neither reloads nor
+restarts them, and answer fragments stay small (NFR-P3).
+- Do not use `transition:true`: a view transition replaces the page with a still snapshot, which would freeze
+  the Hat on every answer and lose fast clicks (`PROGRESS.md`, 1.8). Checkpoint 2.5 removes it from the four
+  templates that still have it and animates `#card` with plain CSS.
+- `app.js` adds one class to the Hat on `htmx:beforeRequest` and removes it when the animation ends. It never
+  reads the chosen value.
+- The Hat's lines are rendered by the server from `(mode, item position)`. The function that picks them does
+  not receive the answers, so 02 §5b holds by construction.
+- Animate only `transform` and `opacity`. No animated filters or blurs, and no canvas or animation library.
+- "Still the hall" is a checkbox read by a CSS `:has()` rule that sets `animation-play-state: paused`. It needs
+  no JavaScript and stores nothing, so a full page load resets it.
 
 ## 5. Middleware stack (outer → inner)
 

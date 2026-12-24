@@ -11,7 +11,7 @@ a neutral self-declared age gate, a scoring engine, a themed result page with ex
 and performance benchmarks.
 
 **Out of scope (v1):** accounts, databases, storing answers server-side, analytics, i18n,
-an admin panel, multiplayer or house leaderboards, a native mobile app.
+an admin panel, multiplayer or house leaderboards, a native mobile app, sound or a spoken Hat voice.
 
 ## 2. Users
 
@@ -52,6 +52,8 @@ an admin panel, multiplayer or house leaderboards, a native mobile app.
 | FR-25 | M | **Dark Triad panel** on Extended results: 3 bars + percentiles + "everyday, subclinical, not a diagnosis" label (02 §11.6). |
 | FR-26 | S | **Shadow Side panel** on Extended results: the sorted house's dark/obsession path at faint/stirring/strong intensity, with a "Lore, not science" badge and the construct anchors with evidence level (02 §11.7). It never changes the sorted house. |
 | FR-27 | M | **Age data handling:** birth month and year are used only inside `POST /start` and never stored, logged, echoed into URLs, hidden fields or result codes (02 §11.1). |
+| FR-28 | M | **Living Hat:** an original animated Hat is present on the landing page, on every quiz screen and at the reveal. It idles (breathes, blinks, shifts its folds) and gives a short "considering" reaction each time an answer is submitted. Before the reveal, everything it does or says depends **only on the item position and mode, never on the answer** (02 §5b). It gives its verdict at the reveal, from the real scores. |
+| FR-29 | M | **The hall:** every page is set in an original candlelit hall with tall windows, long tables and rows of robed students seen from behind. At the reveal the crowd rises and cheers in the sorted house's colours. The celebration is the same size for every house. |
 
 ## 4. Non-functional requirements
 
@@ -84,7 +86,8 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 | NFR-S2 | Security headers: CSP `default-src 'self'` (no inline scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` locked down, `frame-ancestors 'none'`. |
 | NFR-S3 | All inputs are strictly validated (answer digits 1–5, length bounds, code version and range). Request body limit is 4 KB. |
 | NFR-A1 | WCAG 2.2 AA: contrast ≥ 4.5:1 for text, visible focus, radio-group semantics, `aria-live` on HTMX swaps, and nothing conveyed by colour alone. |
-| NFR-A2 | `prefers-reduced-motion` disables the candle flicker, the Hat animation and parallax. |
+| NFR-A2 | `prefers-reduced-motion` disables the candle flicker, the Hat animation, the crowd and parallax. The Hat and hall stay visible as a still picture. |
+| NFR-A4 | A visible **"Still the hall"** control pauses all ambient motion on any page that has it, with or without JavaScript (WCAG 2.2 SC 2.2.2: motion that starts by itself and lasts over 5 seconds needs a way to pause it). |
 | NFR-A3 | Mobile-first layout that works from 360 px wide. Touch targets ≥ 44 px. |
 | NFR-U1 | Tone fits ages 13+: encouraging, never pathologising. No house is "the bad one" (02 §8 content rules). |
 | NFR-E1 | A clear "for fun, not a diagnosis" disclaimer on the landing, result and about pages. Extended results add the subclinical/not-a-diagnosis label and the "Lore, not science" badge. |

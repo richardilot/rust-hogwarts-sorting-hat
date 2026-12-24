@@ -191,12 +191,13 @@ house for each golden vector; the no-JS walk passes in a real or headless browse
 **2.1 Written content & content lint.** `data/content.toml`: per house a tagline, a 2-paragraph
 description, strengths, a gentle watch-out and "also recognise" lines; per trait a plain meaning,
 high/low phrasing, and a link sentence for each house with a non-zero weight; the Hat's thinking
-lines and Hatstall lines; `[dark]` meanings; `[shadow]` (15 snippets: 4 houses plus the Gryffindor
+lines and Hatstall lines; the Hat's neutral quiz lines, keyed by mode and position (02 §5b); `[dark]` meanings; `[shadow]` (15 snippets: 4 houses plus the Gryffindor
 variant, × 3 intensities). Follow 02 §8.2 and §11.8 strictly. Original text only.
 *Done when:* the lint test passes **per mode**. Standard copy contains none of `psychopath`,
 `narcissis`, `manipulat`, `evil`, `dark triad`, `neurotic`. Extended copy may name the constructs but
-never contains `evil`, `blood`, `pure-blood`, `mudblood` or a character name.
-*Covers:* NFR-U1.
+never contains `evil`, `blood`, `pure-blood`, `mudblood` or a character name. The Hat's quiz lines contain no
+house name and no trait name.
+*Covers:* NFR-U1, FR-28 (lines).
 
 **2.2 Standard result page.** `result.html`: match bars, radar SVG (`web/svg.rs`), top-3 reasons,
 second house, Hatstall callout, low-confidence notice, breakdown `<details>`, share and retake.
@@ -215,24 +216,31 @@ still missing for the SD3 critical review); the Extended section with 02 §11.9;
 disclaimer; a bad code gives a themed 400.
 *Covers:* FR-12, FR-17.
 
-**2.5 Theme: foundations, landing, age gate, quiz.** Tokens, self-hosted fonts (`npm pack` of
+**2.5 Theme: foundations, the hall, landing, age gate, quiz.** Tokens, self-hosted fonts (`npm pack` of
 `@fontsource/cinzel`, `@fontsource/cormorant-garamond`, `@fontsource/cormorant-sc`, with the OFL
-license), night sky, candles, parchment card, rune scale, progress ribbon, wax-seal button
-(04 §§2–4.2).
-*Done when:* those screens are screenshotted at 390 px and 1440 px and inspected; CSP is unchanged.
+license), the hall scene with its crowd, candles and night sky, the "Still the hall" control, parchment card,
+rune scale, progress ribbon, wax-seal button (04 §§2–4.2). Replace `transition:true` with a plain CSS card
+animation (03 §4).
+*Done when:* those screens are screenshotted at 390 px and 1440 px and inspected; CSP is unchanged; the hall
+does not restart when a question changes; a fast-click test loses no answers; the pause control works without
+JavaScript.
+*Covers:* FR-29 (scene), NFR-A4.
 
-**2.6 Theme: reveal, hat, sigils, house palettes.** Original SVG hat and four abstract sigils,
-favicon, reveal ceremony, banner, all result sections, midnight parchment for the SD3 block, Shadow
+**2.6 Theme: living Hat, reveal, sigils, house palettes.** The original animated Hat with its four states, first
+on the landing and quiz screens, then at the reveal (04 §3); four abstract sigils, favicon, reveal ceremony with
+the Hat's verdict and the cheering crowd, banner, all result sections, midnight parchment for the SD3 block, Shadow
 Side card (04 §§3–4.3).
-*Done when:* one result per house plus one Extended result is screenshotted and inspected.
-*Covers:* 00 §6.
+*Done when:* one result per house plus one Extended result is screenshotted and inspected; each Hat state is
+captured as a frame sequence and inspected; a test shows that `v` = 1…5 return the same card apart from the
+hidden answer state.
+*Covers:* 00 §6, FR-28, FR-29 (cheer).
 
 **2.7 Responsive, accessibility, screenshots, stage close.** The 04 §5 checklist with evidence;
 reduced motion; contrast per house palette; the 04 §6 page-weight table with measured sizes. Send
 the final screenshots to the owner. If no headless browser can run, say so and ask the owner to
 check locally before merging.
 *Done when:* the checklist is ticked with evidence and all tests still pass.
-*Covers:* NFR-A1, NFR-A2, NFR-A3, NFR-P7, NFR-P8 (pre-check).
+*Covers:* NFR-A1, NFR-A2, NFR-A3, NFR-A4, NFR-P7, NFR-P8 (pre-check, with the hall and Hat animating).
 
 ---
 

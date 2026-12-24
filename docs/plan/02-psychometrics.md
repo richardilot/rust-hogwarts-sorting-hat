@@ -166,6 +166,22 @@ your clicking finger than your character. Try again, answering honestly?" Show t
 with a "low confidence" label. The Hat's Question is not counted.
 (Why 36, not 32: the `EAGLE` golden vector has 34 identical answers but a real signal, with SD ≈ 0.78.)
 
+## 5b. Neutral-Hat rule (FR-28)
+
+The Hat watches the whole quiz, so it must not become a source of response bias. **Until the reveal, its
+expression, movement, timing and words are a function of `(mode, item position)` only.**
+
+- Every answer gets the same "considering" reaction, whichever option was chosen.
+- Its lines are neutral. They never praise, tease, hint at a house or trait, or comment on an answer.
+- `POST /quiz/answer` returns the same card for `v` = 1…5, apart from the hidden answer state.
+- Judging starts on `/r/{code}`, where lines are chosen from the computed scores.
+
+**Evidence, stated plainly.** This rule is a precaution, not a finding. Research on human-like survey
+interfaces suggests that a character on screen does little harm by itself: Tourangeau, Couper & Steiger
+(2003) found limited support for the idea that humanising cues change answers, and Conrad et al. (2015,
+n = 73) found no reliable effect of an agent's facial animation on response accuracy. Neither study
+tested a character that reacts to the *content* of each answer, which is what this rule forbids.
+
 ## 6. Result code (stateless sharing, FR-09)
 
 There are 40 answers, each 1–5, so encode them in base 5. `5^40 ≈ 9.09e27 < 2^128`, so the
@@ -260,11 +276,14 @@ the rest with the house's "you might also recognise…" line instead of negative
 - The Bravery → Gryffindor link is a hypothesis.
 - Self-report items are open to social desirability bias, which is why the trait mapping is
   hidden during the quiz.
+- An animated Hat is on screen during the quiz. It reacts the same way to every answer (§5b), but its
+  effect on answers has not been tested.
 
 ## 10. References
 
 - Ashton, M. C., Lee, K., & Goldberg, L. R. (2007). The IPIP–HEXACO scales. *Personality and Individual Differences, 42*, 1515–1526.
 - Baran, L., Flakus, M., & Stefanek, F. (2025). Harry Potter and personality assessment: The utility of the Sorting Hat Quiz in personality traits' assessment. *PLoS One, 20*(11), e0336123. https://doi.org/10.1371/journal.pone.0336123
+- Conrad, F. G., Schober, M. F., Jans, M., Orlowski, R. A., Nielsen, D., & Levenstein, R. (2015). Comprehension and engagement in survey interviews with virtual agents. *Frontiers in Psychology, 6*, 1578. https://doi.org/10.3389/fpsyg.2015.01578
 - Crysel, L. C., Cook, C. L., Schember, T. O., & Webster, G. D. (2015). Harry Potter and the measures of personality: Extraverted Gryffindors, agreeable Hufflepuffs, clever Ravenclaws, and manipulative Slytherins. *Personality and Individual Differences, 83*, 174–179.
 - Donnellan, M. B., Oswald, F. L., Baird, B. M., & Lucas, R. E. (2006). The Mini-IPIP scales. *Psychological Assessment, 18*(2), 192–203.
 - Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. *Psychological Assessment, 4*, 26–42.
@@ -277,6 +296,7 @@ the rest with the house's "you might also recognise…" line instead of negative
 - Knitter, L. A., Hoffmann, J., Eid, M., & Koch, T. (2025). Measuring the dark triad: A meta-analytical SEM study of two prominent short scales. *Frontiers in Psychology, 15*, 1469970. https://doi.org/10.3389/fpsyg.2024.1469970
 - *A critical review of the Short Dark Triad (SD3)* — University of Birmingham, peer-reviewed article (full citation to be completed in checkpoint 2.4): recommends caution in interpreting SD3 scores.
 - Lee, K., & Ashton, M. C. (2005). Psychopathy, Machiavellianism, and narcissism in the Five-Factor Model and the HEXACO model of personality structure. *Personality and Individual Differences, 38*, 1571–1582. (Direction of the provisional H/A–Dark Triad correlations.)
+- Tourangeau, R., Couper, M. P., & Steiger, D. M. (2003). Humanizing self-administered surveys: Experiments on social presence in web and IVR surveys. *Computers in Human Behavior, 19*(1), 1–24. https://doi.org/10.1016/S0747-5632(02)00032-8 (Abstract only checked.)
 
 
 ## 11. Extended mode — age gate + Short Dark Triad (adults only, opt-in)

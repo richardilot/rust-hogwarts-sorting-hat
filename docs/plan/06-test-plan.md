@@ -74,6 +74,8 @@ bigger difference means a bug in one of the two.
 | FR-25 | HTTP: Extended result shows 3 DT bars + "not a diagnosis"; Standard result does not | | |
 | FR-26 | Unit: Shadow never changes `sorted`; HTTP: "Lore, not science" badge, correct shadow name per golden vector | | |
 | FR-27 | HTTP + log capture: `bm`/`by` absent from logs, URLs, hidden fields and codes | | |
+| FR-28 | HTTP: for every item, the card returned for `v` = 1…5 is identical once the hidden answer state is masked. Content lint: quiz lines name no house or trait. Manual: Hat states | | |
+| FR-29 | HTTP: hall markup present and `aria-hidden`, outside `#card`. Manual: cheer per house; scene does not restart between questions | | |
 | NFR-S4 | HTTP: cross-site POST → 403; same-origin POST → 200 | | |
 | NFR-P1…P9 | `docs/perf-report.md` | | |
 | NFR-Q1 | CI green on `main` | | |
@@ -84,6 +86,7 @@ bigger difference means a bug in one of the two.
 | NFR-S2 | HTTP: header assertions on `/`, `/quiz`, `/r/..` | | |
 | NFR-S3 | HTTP: invalid inputs, 4 KB body limit | | |
 | NFR-A1–A3 | 04 §5 checklist with evidence | | |
+| NFR-A4 | Browser: the pause control stops all ambient motion, by keyboard and without JS | | |
 | NFR-U1 | Content-lint test; owner read-through | | |
 | NFR-E1 | HTTP: disclaimer on `/`, result, `/about` | | |
 
