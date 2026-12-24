@@ -3,9 +3,8 @@
 use super::{
     data::{Domain, ModeScoring},
     explain::{self, Shadow},
-    model::{
-        Answers, Choice, HOUSES, House, Item, Mode, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait,
-    },
+    mode::Mode,
+    model::{Answers, Choice, HOUSES, House, Item, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait},
     stats,
 };
 

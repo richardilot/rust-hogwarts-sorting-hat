@@ -7,8 +7,9 @@ use std::{collections::HashMap, fmt};
 use serde::Deserialize;
 
 use super::{
+    mode::Mode,
     model::{
-        Choice, DARK_ITEMS, HOUSES, Item, Key, Mode, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait,
+        Choice, DARK_ITEMS, HOUSES, Item, Key, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait,
     },
     stats,
 };

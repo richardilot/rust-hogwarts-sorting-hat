@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 1 · Playable quiz |
 | Branch | `stage/1-playable-quiz` |
-| Current checkpoint | 1.4 Result codes & quiz state |
+| Current checkpoint | 1.5 Extended scoring & age rule |
 | State | in progress |
-| **Next action** | Write `src/domain/code.rs`: v1/v2 encode and decode, quiz-state parsing (02 §6, §11.5) |
+| **Next action** | Write `src/domain/age.rs` with its boundary tests (02 §11.1) |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -26,7 +26,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 1.1 Scaffold & CI
 - [x] 1.2 Data loading, validation, item-text verification
 - [x] 1.3 Standard scoring
-- [ ] 1.4 Result codes & quiz state
+- [x] 1.4 Result codes & quiz state
 - [ ] 1.5 Extended scoring & age rule
 - [ ] 1.6 Calibrator & scoring benchmark
 - [ ] 1.7 Age gate & Standard quiz flow
@@ -69,6 +69,7 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 1.3 | Golden vectors live in an always-compiled, doc-hidden `domain::testdata` module | Benchmarks and HTTP tests need them too, and a feature flag would complicate every command. The linker drops them from the server binary |
 | 1.3 | The `TIE_*` vectors are found by a fixed pseudo-random search instead of hand-written answers | They stay valid after recalibration |
 | 1.3 | In Extended mode the straight-lining guard looks at the 40 Standard answers only | 02 §5a defines it over the 40 answers |
+| 1.4 | `mode.rs` was written here instead of in 1.5, and the Extended scoring and Shadow code in 1.3 | Codes and quiz state need the mode, and both modes share one scoring path |
 
 ## Questions for the owner
 

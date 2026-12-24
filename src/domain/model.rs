@@ -1,4 +1,6 @@
-//! The basic vocabulary: traits, houses, modes, items and answers.
+//! The basic vocabulary: traits, houses, items and answers.
+
+use super::mode::Mode;
 
 /// Scored items in the Standard quiz.
 pub const STANDARD_ITEMS: usize = 40;
@@ -93,13 +95,6 @@ impl House {
             Self::Slytherin => "Slytherin",
         }
     }
-}
-
-/// Which quiz is being taken. Extended is opt-in and for adults only (ADR-001).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum Mode {
-    Standard,
-    Extended,
 }
 
 /// Whether agreeing with an item raises or lowers its trait.
