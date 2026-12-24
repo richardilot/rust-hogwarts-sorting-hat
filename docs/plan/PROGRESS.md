@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 1 · Playable quiz |
 | Branch | `stage/1-playable-quiz` |
-| Current checkpoint | 1.8 Extended flow, plain result page, `learn` branch, stage close |
-| State | in progress |
-| **Next action** | Create `learn` from this branch (05 §7), push it, tick 1.8, then open the pull request |
+| Current checkpoint | 2.1 Written content & content lint (Stage 2, not started) |
+| State | Stage 1 finished; waiting for the owner to merge its pull request |
+| **Next action** | After the Stage 1 pull request is merged: delete `stage/1-playable-quiz` locally and on GitHub, update `main`, branch `stage/2-finished-app`, then write `data/content.toml` (checkpoint 2.1) |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -30,7 +30,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 1.5 Extended scoring & age rule
 - [x] 1.6 Calibrator & scoring benchmark
 - [x] 1.7 Age gate & Standard quiz flow
-- [ ] 1.8 Extended flow, plain result page, `learn` branch, stage close
+- [x] 1.8 Extended flow, plain result page, `learn` branch, stage close
 
 **Stage 2 · Finished app**
 - [ ] 2.1 Written content & content lint
@@ -85,6 +85,8 @@ Collected here and asked together at the end of the stage. Real blockers are the
 
 | Checkpoint | Question | What was done meanwhile |
 |---|---|---|
+| 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source |
+| 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere |
 
 ## Resume log
 
@@ -92,4 +94,4 @@ One line per session, so a gap or a repeated failure is visible.
 
 | Date | Model | From → to | Note |
 |---|---|---|---|
-| 2026-12-24 | Opus 5.6 | 1.1 → | First session. Owner's uncommitted plan edits committed on this branch at their request. |
+| 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |

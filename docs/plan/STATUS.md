@@ -8,7 +8,7 @@ where work stopped, see `PROGRESS.md`.
 | Stage | Model | Effort | Status | Sign-off (owner, date) | Notes |
 |---|---|---|---|---|---|
 | Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
-| 1 · Playable quiz | Opus 5.6 | Low | 🔨 in progress | | Checkpoints 1.1–1.8. Also creates the `learn` branch. |
+| 1 · Playable quiz | Opus 5.6 | Low | 🟡 awaiting sign-off | | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
 | 2 · Finished app | Opus 5.6 | Medium | ⏳ not started | | Checkpoints 2.1–2.7. Ends with screenshots for the owner. |
 | 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ⏳ not started | | Checkpoints 3.1–3.6 |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
@@ -81,6 +81,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | Checkpoint | Measurement | Value | Target |
 |---|---|---|---|
 | 1.1 | Release binary size (scaffold only) | 3.0 MB | ≤ 15 MB (NFR-P4) |
+| 1.8 | Release binary size | 3.4 MB | ≤ 15 MB (NFR-P4) |
 | 1.6 | Decode + score + explain, criterion median | 0.29 µs Standard, 0.36 µs Extended | ≤ 5 µs (NFR-P1) |
 | 1.6 | Calibrator, 1M samples | 0.1 s in either mode, single thread | < 1 s (NFR-P9) |
 
@@ -97,3 +98,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-11-30 | Opus 5.5 | Design amendment | ADR-001: neutral age gate (month + year) + adults-only opt-in Extended mode (SD3 × 27 verbatim) + Shadow Side lore panel. Extended weights simulated in numpy (calibrated shares 25 ± 0.6 %, 86.8 % same house as Standard). Docs 00–06, `data/*.toml` and CLAUDE.md updated in place. |
 | 2026-11-30 | Opus 5.5 | Planning update | Shadow mapping confirmed. Added the per-stage effort column, co-programming (4 owner-written modules, test-first), and the conformance suite (NFR-Q4) in S6. |
 | 2026-12-24 | Opus 5.6 | Plan restructure | ADR-002: 4 resumable stages, `PROGRESS.md`, one prompt, `learn` branch. ADR-003: model choice. Old stage names replaced in every document; three wrong section references in 02 §11 corrected; Rust install note updated. |
+| 2026-12-24 | Opus 5.6 | Stage 1 | Checkpoints 1.1–1.8. The quiz is playable from age gate to house, with and without JavaScript (checked in headless Edge). All 67 item texts verified; two SD3 items and the SD3 instruction corrected to the published paper. Offsets regenerated in Rust; planning figures reproduced. `learn` branch created. No deviations from the requirements; small decisions are listed in `PROGRESS.md`. |
