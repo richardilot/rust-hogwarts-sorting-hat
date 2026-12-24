@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 1 · Playable quiz |
 | Branch | `stage/1-playable-quiz` |
-| Current checkpoint | 1.2 Data loading, validation, item-text verification |
+| Current checkpoint | 1.3 Standard scoring |
 | State | in progress |
-| **Next action** | Write `src/domain/model.rs` and `src/domain/data.rs` with `Domain::validate()` (03 §3) |
+| **Next action** | Write `src/domain/scoring.rs`, `explain.rs` and `testdata.rs` (02 §§3–5a, 8.1), then the golden-vector tests |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -24,7 +24,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 
 **Stage 1 · Playable quiz**
 - [x] 1.1 Scaffold & CI
-- [ ] 1.2 Data loading, validation, item-text verification
+- [x] 1.2 Data loading, validation, item-text verification
 - [ ] 1.3 Standard scoring
 - [ ] 1.4 Result codes & quiz state
 - [ ] 1.5 Extended scoring & age rule
@@ -63,6 +63,9 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 |---|---|---|
 | 1.1 | Request logs show the route pattern (`/r/{code}`), never the real URI | A result code contains every answer, and a query string could carry a birth date (NFR-S1, FR-27) |
 | 1.1 | Hashed asset URLs, ETag and immutable caching built now instead of in 3.1 | `rust-embed` already supplies the content hash |
+| 1.2 | All 40 IPIP texts and keys match ipip.ori.org. SD3 items M7 and M8 and the SD3 instruction were corrected to the appendix of Jones & Paulhus (2014) | The PsyToolkit copy differs from the published paper; checkpoint 1.2 says to correct wording to the original |
+| 1.2 | `Domain` is built once in `main` and passed in, instead of a global `LazyLock` | Bad data then stops startup with a clear message, without `expect()` |
+| 1.2 | `Trait` has ten variants (the sketch in 03 §3 has seven), and `Answers` has private fields with a checked constructor | One code path scores both modes; responses outside 1–5 cannot exist |
 
 ## Questions for the owner
 
