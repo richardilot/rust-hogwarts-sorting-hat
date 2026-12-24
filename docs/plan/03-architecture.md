@@ -186,17 +186,26 @@ style the indicators in `app.css`.
 
 ## 7. Development loop (important for Claude sessions)
 
-- **Build, test and commit in the cloud workspace.** It has Rust 1.97 stable and reaches crates.io and
-  npm (re-checked 2026-12-23). The owner's Mac-linked shell has no Rust and cannot download it.
-- **Save and resume** exactly as described in `05-stages.md` §2. One branch and one pull request per
-  stage: `stage/1-playable-quiz`, `stage/2-finished-app`, `stage/3-release`, `stage/4-docs`.
-- **With GitHub:** attach the private repo with push access and push at every save. The owner must
-  first connect GitHub in the claude.ai settings and give the Claude GitHub App access to the repo.
-- **Without GitHub:** use the bundle fallback in `05-stages.md` §2.3. To get the code from the Mac, tar
-  the project folder and stage the tarball. Never put `target/` in the project folder.
-- **Performance numbers (checkpoint 3.6) must be measured on the owner's Mac.** Rust comes from the
-  official installer at https://rustup.rs (the Homebrew formula no longer provides `rustup-init`),
-  and the tools from `brew install just oha hyperfine`. Cloud numbers are only indicative.
+**Default: Claude Code on the owner's Mac**, started inside the project folder.
+
+- Edit, build, test and commit directly in this folder. Never copy the project elsewhere.
+- Push with the Mac's own git setup (`origin` is the private GitHub repo over SSH). Claude's GitHub
+  connector is not needed.
+- **Toolchain:** Rust stable ≥ 1.88 from https://rustup.rs (the Homebrew formula no longer provides
+  `rustup-init`). Extra tools: `brew install just oha hyperfine`, and optionally `gh` for pull requests.
+- **If a tool is missing,** do not install it unasked. Give the owner the install command, run the
+  underlying `cargo` command meanwhile, and stop only if `cargo` itself is missing.
+- **Performance numbers** come from this Mac. Record the machine and conditions with every figure. Only
+  the checkpoint 3.6 run, on an otherwise idle Mac on mains power, counts for NFR-P1–P9.
+
+**Fallback: Claude chat.** Use the cloud workspace, which has Rust and reaches crates.io and npm. The
+Mac-linked shell that chat uses is a separate Linux environment without Rust: read files through it, but
+never build or commit there. Saving works as in `05-stages.md` §2.3. Never put `target/` from the cloud
+in the project folder. Cloud performance numbers are only indicative.
+
+**Both:** save and resume exactly as described in `05-stages.md` §2. One branch and one pull request per
+stage: `stage/1-playable-quiz`, `stage/2-finished-app`, `stage/3-release`, `stage/4-docs`. Do not run
+Claude Code and chat on the same stage at the same time.
 
 ## 8. Deployment (checkpoint 3.2)
 
