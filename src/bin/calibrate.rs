@@ -4,6 +4,9 @@
 //!
 //! It simulates typical visitors, checks how often each house wins, and searches for offsets
 //! that give every house about a quarter of them.
+
+// Delete this line once every `todo!()` is gone.
+#![allow(dead_code, unused_imports, unused_variables)]
 #![forbid(unsafe_code)]
 
 use std::{error::Error, time::Instant};
@@ -124,118 +127,37 @@ fn simulate_visitors(
     samples: usize,
     seed: u64,
 ) -> Option<Vec<Zs>> {
-    let traits = scoring.trait_count;
-    // Fixed-size rows let the compiler unroll the inner loop.
-    let mut lower = [[0.0_f32; TRAITS]; TRAITS];
-    for (target, row) in lower
-        .iter_mut()
-        .zip(stats::cholesky(&scoring.correlations)?)
-    {
-        target[..traits].copy_from_slice(&row);
-    }
-
-    let mut rng = SmallRng::seed_from_u64(seed);
-    let visitors = (0..samples).map(|_| {
-        let mut independent = [0.0_f32; TRAITS];
-        for x in &mut independent[..traits] {
-            *x = StandardNormal.sample(&mut rng);
-        }
-        lower.map(|row| {
-            let z: f32 = row.iter().zip(&independent).map(|(l, x)| l * x).sum();
-            z.clamp(-z_clamp, z_clamp)
-        })
-    });
-    Some(visitors.collect())
+    todo!()
 }
 
 /// House affinities before any offset, using the real scoring formula.
 fn raw_affinities(scoring: &ModeScoring, visitors: &[Zs]) -> Vec<Affinities> {
-    let without_offsets = ModeScoring {
-        offsets: [0.0; HOUSES],
-        ..scoring.clone()
-    };
-    visitors
-        .iter()
-        .map(|z| affinity(&without_offsets, z))
-        .collect()
-}
-
-fn with_offsets(raw: &Affinities, offsets: &Affinities) -> Affinities {
-    std::array::from_fn(|house| raw[house] + offsets[house])
+    todo!()
 }
 
 /// The index of the winning house.
 fn winner(affinities: &Affinities) -> usize {
-    let mut best = 0;
-    for house in 1..HOUSES {
-        if affinities[house] > affinities[best] {
-            best = house;
-        }
-    }
-    best
+    todo!()
 }
 
 /// How large a part of the visitors each house wins.
 fn shares(raw: &[Affinities], offsets: &Affinities) -> Affinities {
-    let mut wins = [0_u32; HOUSES];
-    for visitor in raw {
-        wins[winner(&with_offsets(visitor, offsets))] += 1;
-    }
-    wins.map(|count| count as f32 / raw.len() as f32)
+    todo!()
 }
 
 /// Nudges each house towards a quarter of the visitors. Returns the offsets and the number of
 /// adjustments that were needed.
 fn calibrate(raw: &[Affinities]) -> (Affinities, usize) {
-    let mut offsets = [0.0; HOUSES];
-    for iteration in 0..MAX_ITERATIONS {
-        let shares = shares(raw, &offsets);
-        if shares
-            .iter()
-            .all(|share| (share - TARGET_SHARE).abs() <= TOLERANCE)
-        {
-            return (offsets, iteration);
-        }
-        for (offset, share) in offsets.iter_mut().zip(shares) {
-            *offset += LEARNING_RATE * (TARGET_SHARE - share);
-        }
-    }
-    (offsets, MAX_ITERATIONS)
+    todo!()
 }
 
 fn report(raw: &[Affinities], offsets: &Affinities, tuning: &Tuning) -> Report {
-    let mut hatstalls = 0_u32;
-    let mut top_matches: Vec<f32> = raw
-        .iter()
-        .map(|visitor| {
-            let mut affinities = with_offsets(visitor, offsets);
-            affinities.sort_by(|a, b| b.total_cmp(a));
-            if affinities[0] - affinities[1] < tuning.hatstall_margin {
-                hatstalls += 1;
-            }
-            stats::softmax(&affinities, tuning.tau)[0]
-        })
-        .collect();
-
-    let middle = top_matches.len() / 2;
-    let (_, median, _) = top_matches.select_nth_unstable_by(middle, f32::total_cmp);
-    Report {
-        shares: shares(raw, offsets),
-        hatstall_rate: hatstalls as f32 / raw.len() as f32,
-        median_top_match: *median,
-    }
+    todo!()
 }
 
 /// The share of Extended visitors who would get the same house from their Standard answers.
 fn agreement_with_standard(domain: &Domain, visitors: &[Zs], raw: &[Affinities]) -> f32 {
-    let same = visitors.iter().zip(raw).filter(|(z, raw)| {
-        // Standard scoring must not see the dark traits.
-        let mut standard_z = **z;
-        standard_z[STANDARD_TRAITS..].fill(0.0);
-        let standard = affinity(domain.scoring(Mode::Standard), &standard_z);
-        winner(&standard) == winner(&with_offsets(raw, &domain.extended.offsets))
-    });
-    same.count() as f32 / visitors.len() as f32
+    todo!()
 }
 
 fn print_report(title: &str, report: &Report) {

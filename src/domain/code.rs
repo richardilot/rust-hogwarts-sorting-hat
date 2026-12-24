@@ -9,6 +9,9 @@
 //!
 //! Each answer is one base-5 digit, `response − 1`, with the first answer least significant.
 
+// Delete this line once every `todo!()` is gone.
+#![allow(dead_code, unused_imports, unused_variables)]
+
 use std::fmt;
 
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -41,67 +44,12 @@ pub enum CodeError {
 
 /// Packs a complete set of answers into a URL-safe code.
 pub fn encode(answers: &Answers) -> String {
-    let version = match answers.mode() {
-        Mode::Standard => VERSION_STANDARD,
-        Mode::Extended => VERSION_EXTENDED,
-    };
-
-    let mut bytes = Vec::with_capacity(EXTENDED_CODE_BYTES);
-    bytes.push(version);
-    bytes.push(answers.choice().to_byte());
-    bytes.extend(pack(answers.standard()).to_le_bytes());
-    if let Some(dark) = answers.dark() {
-        // 5^27 < 2^64, so the upper half is always zero.
-        bytes.extend((pack(dark) as u64).to_le_bytes());
-    }
-    URL_SAFE_NO_PAD.encode(bytes)
+    todo!()
 }
 
 /// Unpacks a code, rejecting anything that `encode` could not have produced.
 pub fn decode(code: &str) -> Result<Answers, CodeError> {
-    if ![STANDARD_CODE_CHARS, EXTENDED_CODE_CHARS].contains(&code.len()) {
-        return Err(CodeError::Length);
-    }
-    let bytes = URL_SAFE_NO_PAD
-        .decode(code)
-        .map_err(|_| CodeError::Encoding)?;
-
-    let (&[version, choice], rest) = bytes.split_first_chunk().ok_or(CodeError::Length)?;
-    let (&standard, rest) = rest.split_first_chunk().ok_or(CodeError::Length)?;
-    let dark = match (version, rest) {
-        (VERSION_STANDARD, []) => None,
-        (VERSION_EXTENDED, rest) => {
-            let packed = rest.try_into().map_err(|_| CodeError::Version)?;
-            Some(unpack(u64::from_le_bytes(packed).into())?)
-        }
-        _ => return Err(CodeError::Version),
-    };
-
-    let choice = Choice::from_byte(choice).ok_or(CodeError::Choice)?;
-    let standard = unpack(u128::from_le_bytes(standard))?;
-    Answers::new(standard, dark, choice).ok_or(CodeError::Answers)
-}
-
-/// Responses 1–5 → one base-5 number. The last answer becomes the most significant digit.
-fn pack(responses: &[u8]) -> u128 {
-    responses
-        .iter()
-        .rev()
-        .fold(0, |value, &response| value * 5 + u128::from(response - 1))
-}
-
-/// The inverse of `pack`. Anything left after `N` digits means the number was too large.
-fn unpack<const N: usize>(mut value: u128) -> Result<[u8; N], CodeError> {
-    let mut responses = [0; N];
-    for response in &mut responses {
-        *response = (value % 5) as u8 + 1;
-        value /= 5;
-    }
-    if value == 0 {
-        Ok(responses)
-    } else {
-        Err(CodeError::Answers)
-    }
+    todo!()
 }
 
 /// The quiz state carried by the page is not a string of answers.
@@ -127,27 +75,17 @@ impl QuizState {
 
     /// Accepts only the digits 1–5, and no more of them than the mode has items.
     pub fn parse(mode: Mode, digits: &str) -> Result<Self, InvalidState> {
-        let mut state = Self::new(mode);
-        for byte in digits.bytes() {
-            state.push(byte.wrapping_sub(b'0'))?;
-        }
-        Ok(state)
+        todo!()
     }
 
     /// Adds the next answer.
     pub fn push(&mut self, response: u8) -> Result<(), InvalidState> {
-        if self.is_complete() || !(1..=5).contains(&response) {
-            return Err(InvalidState);
-        }
-        self.responses[self.length] = response;
-        self.length += 1;
-        Ok(())
+        todo!()
     }
 
     /// Removes and returns the latest answer, if there is one.
     pub fn pop(&mut self) -> Option<u8> {
-        self.length = self.length.checked_sub(1)?;
-        Some(self.responses[self.length])
+        todo!()
     }
 
     pub const fn mode(&self) -> Mode {
@@ -161,33 +99,23 @@ impl QuizState {
 
     /// Every scored item is answered, so only the Hat's Question is left.
     pub const fn is_complete(&self) -> bool {
-        self.length == self.mode.item_count()
+        todo!()
     }
 
     /// An Extended quiz with exactly the 40 Standard items answered (FR-23).
     pub const fn is_at_interlude(&self) -> bool {
-        matches!(self.mode, Mode::Extended) && self.length == STANDARD_ITEMS
+        todo!()
     }
 
     /// Adds the answer to the Hat's Question. `None` while items are still unanswered.
     pub fn finish(&self, choice: Choice) -> Option<Answers> {
-        if !self.is_complete() {
-            return None;
-        }
-        let (&standard, rest) = self.responses.split_first_chunk()?;
-        let dark = match self.mode {
-            Mode::Standard => None,
-            Mode::Extended => Some(rest.try_into().ok()?),
-        };
-        Answers::new(standard, dark, choice)
+        todo!()
     }
 }
 
 impl fmt::Display for QuizState {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.responses[..self.length]
-            .iter()
-            .try_for_each(|response| write!(f, "{response}"))
+        todo!()
     }
 }
 

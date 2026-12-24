@@ -2,6 +2,9 @@
 //!
 //! Today's date is a parameter, so these functions stay pure and easy to test.
 
+// Delete this line once every `todo!()` is gone.
+#![allow(dead_code, unused_imports, unused_variables)]
+
 const ADULT_AGE: i32 = 18;
 const OLDEST_PLAUSIBLE_AGE: i32 = 120;
 
@@ -10,17 +13,13 @@ const OLDEST_PLAUSIBLE_AGE: i32 = 120;
 /// The day of birth is unknown, so a person whose 18th birthday falls in the current month
 /// counts as not yet 18.
 pub fn is_adult(birth_month: u8, birth_year: i32, today_month: u8, today_year: i32) -> bool {
-    let years = today_year - birth_year;
-    years > ADULT_AGE || (years == ADULT_AGE && today_month > birth_month)
+    todo!()
 }
 
 /// Whether this can be the birth month of a living visitor: a real month, not in the future,
 /// and at most 120 calendar years ago.
 pub fn is_plausible(birth_month: u8, birth_year: i32, today_month: u8, today_year: i32) -> bool {
-    let oldest_year = today_year - OLDEST_PLAUSIBLE_AGE;
-    (1..=12).contains(&birth_month)
-        && birth_year >= oldest_year
-        && (birth_year, birth_month) <= (today_year, today_month)
+    todo!()
 }
 
 #[cfg(test)]

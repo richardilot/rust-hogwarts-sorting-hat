@@ -1,77 +1,31 @@
 //! Small statistics helpers (02 §§3–4). 🎓 `learn` exercise 2.
 
+// Delete this line once every `todo!()` is gone.
+#![allow(dead_code, unused_imports, unused_variables)]
+
 /// Standard normal CDF: the share of people expected below a given z-score.
 ///
 /// Abramowitz & Stegun formula 26.2.17. It is defined for `z ≥ 0`; symmetry covers the rest.
 pub fn normal_cdf(z: f32) -> f32 {
-    const P: f32 = 0.231_641_9;
-    const COEFFICIENTS: [f32; 5] = [
-        0.319_381_53,
-        -0.356_563_78,
-        1.781_477_9,
-        -1.821_255_9,
-        1.330_274_5,
-    ];
-
-    let x = z.abs();
-    let t = 1.0 / (1.0 + P * x);
-    let density = (-0.5 * x * x).exp() / std::f32::consts::TAU.sqrt();
-    // Horner's scheme for b1·t + b2·t² + … + b5·t⁵.
-    let polynomial = COEFFICIENTS.iter().rev().fold(0.0, |sum, b| (sum + b) * t);
-    let upper_tail = density * polynomial;
-
-    if z >= 0.0 {
-        1.0 - upper_tail
-    } else {
-        upper_tail
-    }
+    todo!()
 }
 
 /// Turns scores into positive shares that sum to 1. A smaller `tau` exaggerates differences.
 ///
 /// The highest score is subtracted first, so `exp` cannot overflow.
 pub fn softmax<const N: usize>(scores: &[f32; N], tau: f32) -> [f32; N] {
-    let highest = scores.iter().copied().fold(f32::NEG_INFINITY, f32::max);
-    let mut shares = scores.map(|score| ((score - highest) / tau).exp());
-    let total: f32 = shares.iter().sum();
-    for share in &mut shares {
-        *share /= total;
-    }
-    shares
+    todo!()
 }
 
 /// Scales a row to length 1. A row of zeros has no direction, so it stays as it is.
 pub fn l2_normalise(row: &mut [f32]) {
-    let length = row.iter().map(|value| value * value).sum::<f32>().sqrt();
-    if length > 0.0 {
-        for value in row {
-            *value /= length;
-        }
-    }
+    todo!()
 }
 
 /// The lower-triangular `L` with `L · Lᵀ = matrix`, or `None` if `matrix` is not positive
 /// definite. Expects a square, symmetric matrix.
 pub fn cholesky(matrix: &[Vec<f32>]) -> Option<Vec<Vec<f32>>> {
-    let size = matrix.len();
-    let mut lower = vec![vec![0.0_f32; size]; size];
-
-    for row in 0..size {
-        for column in 0..=row {
-            let known: f32 = (0..column).map(|k| lower[row][k] * lower[column][k]).sum();
-            let rest = matrix[row][column] - known;
-
-            lower[row][column] = if row == column {
-                if rest <= 0.0 {
-                    return None;
-                }
-                rest.sqrt()
-            } else {
-                rest / lower[column][column]
-            };
-        }
-    }
-    Some(lower)
+    todo!()
 }
 
 #[cfg(test)]
