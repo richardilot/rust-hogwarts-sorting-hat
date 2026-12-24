@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Before we begin · The Rust Sorting Hat{% endblock %}
+{% block content %}
+<h1>Before the Hat is placed upon your head…</h1>
+<h2>When were you born?</h2>
+{% if invalid %}
+<p class="notice" role="alert">The Hat couldn't make sense of that. Please choose a month and type the year in four digits.</p>
+{% endif %}
+<form action="/start" method="post" autocomplete="off">
+  <p>
+    <label for="bm">Month</label>
+    <select id="bm" name="bm" required>
+      <option value="">Month</option>
+      {% for month in MONTHS %}
+      <option value="{{ loop.index }}">{{ month }}</option>
+      {% endfor %}
+    </select>
+  </p>
+  <p>
+    <label for="by">Year</label>
+    <input id="by" name="by" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Four digits" required>
+  </p>
+  <p>We only use this to choose your questions. It isn't saved anywhere.</p>
+  <button type="submit">Continue</button>
+</form>
+{% endblock %}

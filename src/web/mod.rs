@@ -2,6 +2,7 @@
 
 pub mod assets;
 pub mod error;
+pub mod form;
 pub mod handlers;
 pub mod security;
 pub mod templates;
@@ -9,7 +10,8 @@ pub mod templates;
 use axum::{
     Router,
     extract::{DefaultBodyLimit, MatchedPath, Request},
-    routing::get,
+    middleware,
+    routing::{get, post},
 };
 use tower_http::{
     compression::CompressionLayer,
@@ -17,18 +19,28 @@ use tower_http::{
 };
 use tracing::Level;
 
-use handlers::pages;
+use crate::domain::Domain;
+use handlers::{pages, quiz, result, start};
 
 /// NFR-S3: no form in this app comes close to 4 KB.
 const MAX_BODY_BYTES: usize = 4096;
 
 /// The complete application. Layers added last run first (03 §5).
-pub fn router() -> Router {
+pub fn router(domain: &'static Domain) -> Router {
     let router = Router::new()
         .route("/", get(pages::index))
+        .route("/about", get(pages::about))
+        .route("/start", get(start::show).post(start::submit))
+        .route("/start/version", post(start::choose_version))
+        .route("/quiz", get(quiz::enter))
+        .route("/quiz/answer", post(quiz::answer))
+        .route("/quiz/back", post(quiz::back))
+        .route("/r/{code}", get(result::show))
         .route("/healthz", get(pages::healthz))
         .route("/static/{*path}", get(assets::serve))
         .fallback(pages::not_found)
+        .with_state(domain)
+        .layer(middleware::from_fn(security::reject_cross_site_posts))
         .layer(DefaultBodyLimit::max(MAX_BODY_BYTES));
 
     security::with_headers(router)

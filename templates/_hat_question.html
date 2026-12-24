@@ -1,0 +1,15 @@
+<section id="card" aria-live="polite">
+  {% include "_progress.html" %}
+  <p class="stem">{{ title }}</p>
+  <h1 id="question" tabindex="-1">{{ prompt }}</h1>
+  <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML transition:true" hx-sync="#card:drop">
+    {% include "_state.html" %}
+    <div class="options" role="group" aria-labelledby="question">
+      {% for option in options %}
+      <button type="submit" name="c" value="{{ option.value }}" data-key="{{ loop.index }}"><span class="key" aria-hidden="true">{{ loop.index }}</span> {{ option.label }}</button>
+      {% endfor %}
+    </div>
+  </form>
+  <p>{{ note }}</p>
+  {% include "_back.html" %}
+</section>

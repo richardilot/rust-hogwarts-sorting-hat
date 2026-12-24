@@ -164,6 +164,11 @@ impl QuizState {
         self.length == self.mode.item_count()
     }
 
+    /// An Extended quiz with exactly the 40 Standard items answered (FR-23).
+    pub const fn is_at_interlude(&self) -> bool {
+        matches!(self.mode, Mode::Extended) && self.length == STANDARD_ITEMS
+    }
+
     /// Adds the answer to the Hat's Question. `None` while items are still unanswered.
     pub fn finish(&self, choice: Choice) -> Option<Answers> {
         if !self.is_complete() {
