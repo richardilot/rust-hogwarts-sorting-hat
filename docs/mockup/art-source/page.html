@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mock-up: The Rust Sorting Hat</title>
+<!-- DESIGN MOCK-UP (ADR-004). Not part of the app. Hat lines, taglines and trait texts are placeholders until checkpoint 2.1.
+     Quiz items are verbatim IPIP texts. Art: rendered for this project from its own 3D shapes, EXCEPT the four crest animals, which are redrawn by tracing a reference picture supplied by the owner (AI-generated, marked "Grok"). Replace or clear them before any public release. Scores are four made-up profiles run through data/scoring.toml.
+     Fonts: Cinzel, Cormorant Garamond, Cormorant SC (SIL Open Font License 1.1, https://openfontlicense.org), embedded. -->
+<style>/*FONTS*/
+/*CSS*/</style></head>
+<body data-screen="hall">
+<svg class="defs" aria-hidden="true"><defs>/*DEFS*/</defs></svg>
+<div class="mock" role="region" aria-label="Mock-up controls, not part of the app"><strong>Mock-up</strong>
+<button data-go="hall">Hall</button><button data-go="question">Question</button><button data-go="states">Hat states</button><span class="sep"></span>Reveal
+<button data-go="reveal-gryffindor">Gryffindor</button><button data-go="reveal-hufflepuff">Hufflepuff</button><button data-go="reveal-ravenclaw">Ravenclaw</button><button data-go="reveal-slytherin">Slytherin</button>
+<button id="replay" hidden>Replay ceremony</button><button class="end" id="hide">Hide this strip</button></div>
+<button class="unhide" id="unhide">Show mock-up strip</button>
+<div class="hall" aria-hidden="true">/*SCENE*/<div class="houselight"></div><div class="veil"></div></div>
+<label class="still"><input type="checkbox" id="still">Still the hall</label>
+<main id="main"></main>
+<template id="t-hall"><section class="landing"><h1 class="foil" tabindex="-1">Which House Are You, Really?</h1><p class="sub">Forty questions from real personality science. One very old hat.</p>
+<div class="perch" aria-hidden="true"><div class="hat" data-hat="idle"></div><img src="@stool@" alt="" width="400" height="309"></div>
+<div class="begin"><button class="seal" data-go="question">/*SEAL*/<span>Begin the Sorting</span></button>
+<ul class="chips"><li>≈ 7 minutes</li><li>No sign-up, nothing stored</li><li>Based on published research</li></ul></div>
+<div class="fine" style="margin-top:1rem"><p>/*DISC*/</p><p>An unofficial fan project, not affiliated with or endorsed by J.K. Rowling, Warner Bros. or their partners.</p></div></section></template>
+<template id="t-question"><section class="quiz"><div class="ribbon"></div><div class="seat" aria-hidden="true"><div class="hat" data-hat="idle"></div><p class="says"></p></div><div id="card" aria-live="polite"></div></section></template>
+<template id="t-states"><section class="states"><h1 tabindex="-1">The Hat, state by state</h1><p>All four states side by side. Considering and Verdict play once and then repeat here, so you can watch them. Try “Still the hall” to see the resting picture.</p><div class="sheet">
+<figure style="margin:0"><div class="hat" data-hat="idle" aria-hidden="true"></div><h2>Idle</h2><p>It breathes, squints and lets its tip sway. This is what you see most of the time.</p></figure>
+<figure style="margin:0"><div class="hat" data-hat="idle" data-loop="considering" aria-hidden="true"></div><h2>Considering</h2><p>A 0.8 second fold-shift and brow-raise after every answer, always the same one.</p></figure>
+<figure style="margin:0"><div class="hat" data-hat="speaking" aria-hidden="true"></div><h2>Speaking</h2><p>The tear near the brim moves while a line shows, such as “A quarter of the way. Still awake under here.”</p></figure>
+<figure style="margin:0"><div class="hat" data-hat="idle" data-loop="verdict" aria-hidden="true"></div><h2>Verdict</h2><p>A big twist, then the shout. Only ever seen at the reveal.</p></figure></div></section></template>
+<template id="t-hat">/*HAT*/</template>
+<script>
+const DATA=/*DATA*/;
+const ITEMS=/*ITEMS*/;
+const LABELS=/*LABELS*/;
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],main=$('#main'),still=$('#still');
+const calm=()=>still.checked||matchMedia('(prefers-reduced-motion:reduce)').matches;
+let timers=[],at=0,answers={};
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const mount=id=>{main.replaceChildren($('#t-'+id).content.cloneNode(true));dress()};
+const dress=()=>$$('.hat',main).forEach(h=>h.firstChild||h.append($('#t-hat').content.cloneNode(true)));
+const pose=(h,s)=>{if(!h)return;h.dataset.hat='';void h.offsetWidth;h.dataset.hat=s};
+function route(){
+  timers.forEach(clearTimeout);timers=[];
+  const key=location.hash.slice(1)||'hall',house=key.startsWith('reveal-')&&DATA[key.slice(7)]?key.slice(7):null,screen=house?'reveal':['question','states'].includes(key)?key:'hall';
+  document.body.dataset.screen=screen;document.body.classList.remove('cheer');delete document.body.dataset.phase;delete document.body.dataset.house;
+  $$('.mock [data-go]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.go===(house?key:screen)));$('#replay').hidden=!house;scrollTo(0,0);
+  if(house)reveal(house);else{mount(screen);if(screen==='question'){at=0;answers={};card(false)}if(screen==='states')$$('[data-loop]').forEach(loop)}
+}
+function loop(h){const s=h.dataset.loop,len=s==='verdict'?3200:800;const go=()=>{if(!calm()){pose(h,s);later(()=>{if(!still.checked)h.dataset.hat='idle'},len)}later(go,len+1400)};later(go,600)}
+
+/* Question. The Hat's behaviour uses the item position only, never the answer (02 §5b). */
+function card(focus){
+  const it=ITEMS[at],pos=it?it.order:ITEMS[at-1].order+1,line=it&&it.order===11?'A quarter of the way. Still awake under here.':'';
+  const ticks=Array.from({length:40},(_,i)=>`<path d="M${i*16.6+4} ${i%10===0?3:6}V16" stroke="${i<pos-1?'#e3c26b':'#8b8576'}" stroke-width="1.6"/>`).join('');
+  $('.ribbon').innerHTML=`<p>${pos} of 41</p><svg viewBox="0 0 700 20" aria-hidden="true">${ticks}<path d="M2 17H690" stroke="#5b5a63" stroke-width="2"/><path d="M2 17H${(pos-1)*16.6+4}" stroke="#e3c26b" stroke-width="3"/><path d="M672 17H698V14H693L687 0 677 14H672Z" fill="#e3c26b"/></svg>`;
+  $('.says').textContent=line;$('.seat').classList.toggle('talk',!!line);
+  $('#card').innerHTML=it?`<div class="parchment qcard"><h1 id="q" tabindex="-1"><span class="vh">Question ${pos} of 41. </span><span class="stem">Generally or typically, I…</span><i>${it.text[0].toLowerCase()+it.text.slice(1)}</i></h1><div class="runes" role="group" aria-labelledby="q">${LABELS.map((l,i)=>`<button class="rune${answers[at]===i?' sel':''}" data-v="${i}"><small aria-hidden="true">${i+1}</small><span>${l}</span>${answers[at]===i?'<span class="was">✓ earlier answer</span>':''}</button>`).join('')}</div><div class="cardfoot">${at?'<button class="ghost" data-back>← Back</button>':'<span></span>'}<span>Source: ${it.source}</span></div></div>`
+  :`<div class="parchment qcard"><h1 id="q" tabindex="-1">That’s far enough for a mock-up.</h1><p style="margin:.75rem 0 1.25rem">Your answers here aren’t scored. Pick a house to see its reveal.</p><div style="display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1rem">${Object.entries(DATA).map(([k,d])=>`<button class="ghost" data-go="reveal-${k}">${d.name}</button>`).join('')}</div><button class="ghost" data-back>← Back</button></div>`;
+  if(focus)$('#q').focus({preventScroll:true});return line;
+}
+function move(step){at+=step;timers.forEach(clearTimeout);timers=[];const line=card(true),h=$('.seat .hat');
+  if(calm()){h.dataset.hat='idle';return}
+  if(step>0)pose(h,'considering');else h.dataset.hat='idle';
+  later(()=>{h.dataset.hat=line?'speaking':'idle';if(line)later(()=>h.dataset.hat='idle',3400)},step>0?800:0)}
+
+const sparkle=h=>h.insertAdjacentHTML('beforeend','<div class="sparks">'+Array.from({length:22},(_,i)=>{const a=i*2.4,r=34+(i*37%30);return`<i style="--s:${16+i*13%30}px;--w:${(i*7%12)/12}s;left:${50+Math.cos(a)*r*1.15}%;top:${46+Math.sin(a)*r}%"></i>`}).join('')+'</div>');
+/* Moving the pointer shifts near layers more than far ones. */
+const lays=$$('.lay');addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const c=calm(),x=c?0:e.clientX/innerWidth-.5,y=c?0:e.clientY/innerHeight-.5;lays.forEach(l=>{const d=l.classList.contains('front')?26:l.classList.contains('air')?18:l.classList.contains('mid')?10:l.classList.contains('flags')?7:3;l.style.translate=`${-x*d}px ${-y*d*.4}px`})});
+
+/* Reveal. The ceremony and the cheer are identical for every house; only words and colours change. */
+function reveal(k){
+  const d=DATA[k],b=document.body;b.dataset.house=k;
+  if(calm())return settle(k,true);
+  b.dataset.phase='thinking';
+  main.innerHTML=`<section class="ceremony"><div aria-hidden="true" style="display:grid;justify-items:center"><div class="hat" data-hat="judging"></div><div class="mutter">${d.lines.map(l=>`<p>${l}</p>`).join('')}</div></div><button class="ghost skip">Skip ›</button></section>`;dress();
+  const h=$('.hat',main);$$('.mutter p').forEach((p,i)=>later(()=>p.classList.add('on'),200+i*1200));
+  later(()=>pose(h,'verdict'),3300);
+  later(()=>{b.dataset.phase='verdict';b.classList.add('cheer');$('.mutter').outerHTML=`<div class="shout"><span class="foil">${d.name}!</span></div>`;sparkle(h)},5200);
+  later(()=>h.dataset.hat='idle',6500);
+  later(()=>b.classList.remove('cheer'),8200);
+  later(()=>settle(k,false),8600);
+}
+function settle(k,now){
+  timers.forEach(clearTimeout);timers=[];const b=document.body;b.classList.remove('cheer');b.dataset.phase='settled';
+  main.innerHTML=DATA[k].html;dress();if(!now)$('.banner').classList.add('unfurl');scrollTo(0,0);$('h1',main).focus({preventScroll:true});
+}
+addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go){if(location.hash==='#'+t.dataset.go)route();else location.hash=t.dataset.go}
+  else if(t.dataset.v){answers[at]=+t.dataset.v;move(1)}else if('back'in t.dataset)move(-1)
+  else if(t.matches('.skip'))settle(document.body.dataset.house,true)
+  else if(t.id==='replay')route();else if(t.id==='hide'){document.body.classList.add('bare');$('#unhide').focus()}else if(t.id==='unhide'){document.body.classList.remove('bare');$('#hide').focus()}
+  else if(t.matches('.copy'))$('.copied').textContent='In the app, this copies your result link.'});
+addEventListener('keydown',e=>{if(/^[1-5]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey){const b=$(`.rune[data-v="${e.key-1}"]`);if(b)b.click()}});
+still.addEventListener('change',()=>{const p=document.body.dataset.phase;if(still.checked&&(p==='thinking'||p==='verdict'))settle(document.body.dataset.house,true)});
+addEventListener('hashchange',route);route();
+</script></body></html>

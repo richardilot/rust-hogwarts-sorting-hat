@@ -9,11 +9,11 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 1 · Playable quiz |
-| Branch | `stage/1-playable-quiz` |
+| Stage | 2 · Finished app (not started) |
+| Branch | none yet; create `stage/2-finished-app` from `main` |
 | Current checkpoint | 2.1 Written content & content lint (Stage 2, not started) |
-| State | Stage 1 finished; waiting for the owner to merge its pull request |
-| **Next action** | After the Stage 1 pull request is merged: delete `stage/1-playable-quiz` locally and on GitHub, update `main`, branch `stage/2-finished-app`, then write `data/content.toml` (checkpoint 2.1) |
+| State | Stage 1 merged (PR #1). The look for Stage 2 is approved: `docs/mockup/hall-mockup.html` (CR-003) |
+| **Next action** | Record the Stage 1 sign-off in `STATUS.md`, update `main`, branch `stage/2-finished-app`, then start checkpoint 2.1: fix defect D-01 and write `data/content.toml` |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -38,7 +38,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [ ] 2.3 Extended result panels
 - [ ] 2.4 About & error pages
 - [ ] 2.5 Theme: foundations, the hall, landing, age gate, quiz
-- [ ] 2.6 Theme: living Hat, reveal, sigils, house palettes
+- [ ] 2.6 Theme: living Hat, reveal, crests, house palettes
 - [ ] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**
@@ -95,3 +95,4 @@ One line per session, so a gap or a repeated failure is visible.
 | Date | Model | From → to | Note |
 |---|---|---|---|
 | 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
+| 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |

@@ -1,0 +1,1 @@
+import{open,save}from'./lib.mjs';const[b,g]=await open('relief.html#crests');for(const k of process.argv.length>2?process.argv.slice(2):['gryffindor','hufflepuff','ravenclaw','slytherin'])console.log(k,save(`img/a-${k}.webp`,await g.evaluate(k=>crest(k,.82),k)));await b.close();

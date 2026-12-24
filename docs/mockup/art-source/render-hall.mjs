@@ -1,0 +1,2 @@
+import{open,save}from'./lib.mjs';import{WIDE,TALL}from'./cams.mjs';const k=+process.argv[2]||1;const[b,g]=await open('hall.html');
+for(const[n,c,w,h]of[['w',WIDE,1512,945],['t',TALL,414,896]])for(const mode of[0,1,2]){const t=Date.now();const s=n=='t'?k*1.6:k;console.log(n,mode,save(`img/${n}${mode}.webp`,await g.evaluate((o,w,h,q)=>shoot(o,w,h,q),{...c,mode},Math.round(w*s),Math.round(h*s),mode?.8:.78)),Date.now()-t)}await b.close();

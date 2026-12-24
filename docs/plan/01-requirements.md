@@ -52,7 +52,7 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 | FR-25 | M | **Dark Triad panel** on Extended results: 3 bars + percentiles + "everyday, subclinical, not a diagnosis" label (02 §11.6). |
 | FR-26 | S | **Shadow Side panel** on Extended results: the sorted house's dark/obsession path at faint/stirring/strong intensity, with a "Lore, not science" badge and the construct anchors with evidence level (02 §11.7). It never changes the sorted house. |
 | FR-27 | M | **Age data handling:** birth month and year are used only inside `POST /start` and never stored, logged, echoed into URLs, hidden fields or result codes (02 §11.1). |
-| FR-28 | M | **Living Hat:** an original animated Hat is present on the landing page, on every quiz screen and at the reveal. It idles (breathes, blinks, shifts its folds) and gives a short "considering" reaction each time an answer is submitted. Before the reveal, everything it does or says depends **only on the item position and mode, never on the answer** (02 §5b). It gives its verdict at the reveal, from the real scores. |
+| FR-28 | M | **Living Hat:** an animated Hat (the one in the mock-up, CR-003) is present on the landing page, on every quiz screen and at the reveal. It idles (breathes, blinks, shifts its folds) and gives a short "considering" reaction each time an answer is submitted. Before the reveal, everything it does or says depends **only on the item position and mode, never on the answer** (02 §5b). It gives its verdict at the reveal, from the real scores. |
 | FR-29 | M | **The hall:** every page is set in an original candlelit hall with tall windows, long tables and rows of robed students seen from behind. At the reveal the crowd rises and cheers in the sorted house's colours. The celebration is the same size for every house. |
 
 ## 4. Non-functional requirements
@@ -69,8 +69,8 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 | NFR-P4 | Release binary with **all assets embedded ≤ 15 MB** | `ls -lh target/release/` |
 | NFR-P5 | Idle memory (RSS) **≤ 25 MB**, and ≤ 60 MB under the NFR-P2 load | `ps`/Activity Monitor during the load test |
 | NFR-P6 | Cold start to first response **≤ 50 ms** | timestamped log |
-| NFR-P7 | First page load **≤ 350 KB** transferred, fonts included (gzip/brotli) | browser DevTools |
-| NFR-P8 | Lighthouse (mobile) Performance **≥ 95** | Lighthouse |
+| NFR-P7 | First page load **≤ 1000 KB** transferred on any page with an empty cache, fonts included (gzip/brotli). Raised from 350 KB by CR-003. | browser DevTools |
+| NFR-P8 | Lighthouse (mobile) Performance: target **≥ 95**. Since CR-003 a lower score caused by the art is reported to the owner, not treated as a defect. | Lighthouse |
 | NFR-P9 | Monte-Carlo calibration (02 §7): **1 000 000 simulated sortings in < 1 s** | `cargo run --release --bin calibrate` |
 
 ### 4.2 Quality, security, accessibility
