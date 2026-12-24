@@ -1,0 +1,8 @@
+/* Minimal styling for Stage 1. The full theme (04-ui-design.md) arrives in Stage 2. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.125rem/1.5 Georgia, serif; color: #2a1d10; background: #f4e8cc; }
+main, footer { max-width: 45rem; margin: 0 auto; padding: 1.5rem; }
+footer { font-size: 0.875rem; color: #5a4228; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #2a1d10; outline-offset: 2px; }

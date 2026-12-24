@@ -1,0 +1,37 @@
+[package]
+name = "rust_sorting_hat"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "An unofficial, science-flavoured Sorting Hat quiz"
+publish = false
+default-run = "rust_sorting_hat"
+
+[dependencies]
+askama = "0.16.1"
+askama_web = { version = "0.16.0", features = ["axum-0.8"] }
+axum = "0.8.9"
+base64 = "0.23.1"
+mime_guess = "2.0.5"
+rand = "0.10.5"
+rand_distr = "0.6.0"
+rust-embed = { version = "8.14.0", features = ["include-exclude"] }
+serde = { version = "1.0.230", features = ["derive"] }
+time = "0.3.55"
+tokio = { version = "1.55.0", features = ["full"] }
+toml = "1.2.3"
+tower-http = { version = "0.7.1", features = ["compression-full", "trace", "set-header", "fs"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+[dev-dependencies]
+criterion = "0.8.2"
+http-body-util = "0.1.5"
+proptest = "1.12.0"
+tower = { version = "0.5.3", features = ["util"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -10,19 +10,20 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Field | Value |
 |---|---|
 | Stage | 1 · Playable quiz |
-| Branch | not created yet → `stage/1-playable-quiz` |
-| Current checkpoint | 1.1 Scaffold & CI |
-| State | not started |
-| **Next action** | Do the pre-flight in `05-stages.md` §2.1, create the branch, then start checkpoint 1.1 |
+| Branch | `stage/1-playable-quiz` |
+| Current checkpoint | 1.2 Data loading, validation, item-text verification |
+| State | in progress |
+| **Next action** | Write `src/domain/model.rs` and `src/domain/data.rs` with `Domain::validate()` (03 §3) |
 | Failing or unfinished | nothing |
-| Save target | not decided (GitHub, Mac folder or chat; set by the pre-flight) |
+| Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
+| After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
 
 ## Checkpoints
 
 Tick a box only in the same commit that makes its "Done when" line true.
 
 **Stage 1 · Playable quiz**
-- [ ] 1.1 Scaffold & CI
+- [x] 1.1 Scaffold & CI
 - [ ] 1.2 Data loading, validation, item-text verification
 - [ ] 1.3 Standard scoring
 - [ ] 1.4 Result codes & quiz state
@@ -60,6 +61,8 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 
 | Checkpoint | Decision | Why |
 |---|---|---|
+| 1.1 | Request logs show the route pattern (`/r/{code}`), never the real URI | A result code contains every answer, and a query string could carry a birth date (NFR-S1, FR-27) |
+| 1.1 | Hashed asset URLs, ETag and immutable caching built now instead of in 3.1 | `rust-embed` already supplies the content hash |
 
 ## Questions for the owner
 
@@ -75,3 +78,4 @@ One line per session, so a gap or a repeated failure is visible.
 
 | Date | Model | From → to | Note |
 |---|---|---|---|
+| 2026-12-24 | Opus 5.6 | 1.1 → | First session. Owner's uncommitted plan edits committed on this branch at their request. |

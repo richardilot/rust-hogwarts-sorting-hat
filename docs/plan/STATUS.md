@@ -7,8 +7,8 @@ where work stopped, see `PROGRESS.md`.
 
 | Stage | Model | Effort | Status | Sign-off (owner, date) | Notes |
 |---|---|---|---|---|---|
-| Requirements & Design | Opus 5.5 | High | 🟡 awaiting sign-off | | Signed off when the owner starts Stage 1 |
-| 1 · Playable quiz | Opus 5.6 | Low | ⏳ not started | | Checkpoints 1.1–1.8. Also creates the `learn` branch. |
+| Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
+| 1 · Playable quiz | Opus 5.6 | Low | 🔨 in progress | | Checkpoints 1.1–1.8. Also creates the `learn` branch. |
 | 2 · Finished app | Opus 5.6 | Medium | ⏳ not started | | Checkpoints 2.1–2.7. Ends with screenshots for the owner. |
 | 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ⏳ not started | | Checkpoints 3.1–3.6 |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
@@ -19,8 +19,8 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 
 1. ~~Shadow Side mapping~~ — **confirmed by owner 2026-11-30** (Dark = Slytherin, Gryffindor; Obsession = Ravenclaw,
    Hufflepuff; plus the Gryffindor "Borrowed Courage" variant).
-2. **Sign-off on the design** (00–06 + `data/*.toml`)? In particular, the house weight
-   matrix (02 §4.1) and the use of Honesty-Humility in Standard mode. Starting Stage 1 counts as sign-off.
+2. ~~Sign-off on the design~~ — **signed off 2026-12-24** by starting Stage 1 (00–06 + `data/*.toml`). In particular, the house weight
+   matrix (02 §4.1) and the use of Honesty-Humility in Standard mode.
 3. ~~License~~ — the owner added a `LICENSE` file to the repo.
 4. Optional: download the Open-Source Psychometrics IPIP-FFM dataset on the Mac to replace
    the provisional norms (02 §7.2).
@@ -73,6 +73,14 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 
 | CR | Date | Requested by | Change | Affects | Decision |
 |---|---|---|---|---|---|
+
+## Measurements (indicative until checkpoint 3.6)
+
+Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
+
+| Checkpoint | Measurement | Value | Target |
+|---|---|---|---|
+| 1.1 | Release binary size (scaffold only) | 3.0 MB | ≤ 15 MB (NFR-P4) |
 
 ## Defects
 
