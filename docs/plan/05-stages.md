@@ -23,8 +23,19 @@ depend on the model: any session can pick up from `PROGRESS.md`.
 Continue the Rust Sorting Hat project.
 ```
 
-It works in the same chat or in a new one. In a new chat, attach the GitHub repo first (or, without
-GitHub, the project folder) and choose the model from the table.
+**In Claude Code (default).** Open a terminal on the Mac:
+
+```bash
+cd ~/Project/rust-hogwarts-sorting-hat
+claude
+```
+
+Choose the model and effort from the table with `/model`, then send the prompt. After a limit resets,
+run `/clear` before sending it again: `PROGRESS.md` holds the state, and a short session uses fewer
+tokens than a long one. Keep the Mac awake while a stage runs.
+
+**In chat (fallback).** Attach the GitHub repo, or the project folder without GitHub, choose the same
+model and effort, and send the same prompt.
 
 **Sign-off:** merging a stage's pull request and sending the prompt again is the owner's sign-off on
 that stage. For Stage 1, sending the prompt is the sign-off on the design. No box needs ticking by
@@ -36,16 +47,22 @@ hand: the next session records the sign-off in `STATUS.md`.
 
 ### 2.1 Pre-flight (start of every session, first or resumed)
 
-1. Get the code. With GitHub: clone, `git fetch --all`, and look for an unmerged `stage/*` branch.
-   If there is one, check it out. If not, branch from `main` as `stage/<n>-<name>`.
-   Without GitHub: see §2.3.
+1. **Find the work.**
+   - *Claude Code:* run `git status` and `git fetch`. If a `stage/*` branch is not yet merged into
+     `main`, switch to it. If there is none, update `main` and branch from it as `stage/<n>-<name>`.
+     Uncommitted changes on a stage branch are usually the last session's unsaved work: review them,
+     run the tests, and commit them as `wip`. Uncommitted changes on `main` or `learn` belong to the
+     owner: leave them alone and ask before switching branches. Never discard or stash them.
+   - *Chat:* clone the repo and do the same, or use a bundle (§2.3).
 2. Read `PROGRESS.md` **on that branch**, then `STATUS.md`, then the current checkpoint below and
    only the plan sections it references.
-3. Once a crate exists, run
+3. Check the toolchain (03 §7). Once a crate exists, run
    `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
    Trust the results over the notes: if a ticked checkpoint fails, untick it and repair it first.
-4. Prove that saving works **before** writing code: push the branch, or test the fallback in §2.3. If
-   neither works, stop and tell the owner, because work could not survive a cut-off.
+4. **Prove that saving works before writing code.** Push the branch.
+   - *Claude Code:* if the push fails, tell the owner once and carry on. Local commits on the Mac
+     survive a cut-off. Retry the push at every checkpoint.
+   - *Chat:* if the push fails, use §2.3. If that fails too, stop and tell the owner.
 5. Add a line to the resume log, then continue from "Next action".
 
 ### 2.2 Saving
@@ -60,24 +77,22 @@ Claude cannot see how much of a usage limit is left, so nothing may depend on st
   tests are allowed in a `wip` commit; list them under "Failing or unfinished".
 - **"Next action" is always one concrete instruction,** for example "write `decode_v2` in
   `src/domain/code.rs`; test `v2_rejects_overflow` is failing". Update it in every save.
-- A cut-off therefore costs at most the work since the last push.
+- A cut-off therefore costs at most the work since the last save.
 
-### 2.3 Without GitHub
+### 2.3 Chat only: saving without GitHub
 
-Without push access, commits stay in the cloud workspace. That survives a 5-hour limit in the **same
-chat**, but it is not a safe long-term copy, and a new chat cannot see it. So at every checkpoint
-save, also put a complete copy outside the workspace:
+Skip this section in Claude Code, where commits are already on the owner's Mac.
+
+In chat without push access, commits exist only in the cloud workspace. That survives a 5-hour limit in
+the **same chat**, but a new chat cannot see it. So at every checkpoint save, also put a complete copy
+outside the workspace:
 
 1. `git bundle create stage-<n>.bundle --all`
-2. If the owner's Mac is connected, write it to `tmp/stage-<n>.bundle` in the project folder,
-   replacing the previous one. (`tmp/` must be git-ignored; checkpoint 1.1 adds it if missing.)
-3. If the Mac is not connected, send the bundle in the chat instead.
+2. If the owner's Mac is connected, write it to `tmp/stage-<n>.bundle` in the project folder (`tmp/` is
+   git-ignored), replacing the previous one. If not, send the bundle in the chat.
 
-To resume from a bundle: `git clone stage-<n>.bundle`, then check out the stage branch. When GitHub
-becomes available, push the branch and stop making bundles.
-
-The Mac-linked shell has no Rust and may refuse to delete files, which breaks `git commit` there.
-Build and commit in the cloud workspace only.
+To resume from a bundle: `git clone stage-<n>.bundle`, then check out the stage branch. To move a bundled
+stage into Claude Code, run `git fetch tmp/stage-<n>.bundle 'stage/*:stage/*'` in the project folder.
 
 ### 2.4 Deciding without asking
 
@@ -97,7 +112,9 @@ file by file. Never push to `main`, and never merge.
 
 Run all exit checks. Update `STATUS.md` (stage row, session log, deviations). Open one pull request
 that lists: what works now, how to try it locally, decisions made without asking, open questions.
-(Without GitHub, send the same summary in the chat with the final bundle.) Then stop. Do not start
+Use `gh pr create` if `gh` is installed and signed in. Otherwise push the branch and give the owner the
+GitHub link for opening the pull request, plus the text to paste. (In chat without GitHub, send the
+summary with the final bundle.) Then stop. Do not start
 the next stage.
 
 ---
@@ -144,8 +161,8 @@ match 06 §2; a property test shows Shadow never changes the sorted house.
 **1.6 Calibrator & scoring benchmark.** `src/bin/calibrate.rs` (🎓) for both modes (02 §7.1, §11.4);
 write the generated offsets to `scoring.toml`; `benches/scoring.rs` for both modes.
 *Done when:* the output reproduces the planning figures in 02 §7.1 and §11.4 within sampling error;
-100k-sample share tests stay in 20–30 %; the bench median and the 1M-sample runtime are recorded
-(cloud figures, indicative only).
+100k-sample share tests stay in 20–30 %; the bench median and the 1M-sample runtime are recorded with
+the machine they ran on (indicative until 3.6).
 *Covers:* NFR-P1, NFR-P9.
 
 **1.7 Age gate & Standard quiz flow.** `start.html`, `version.html`, `GET/POST /start`,
@@ -174,12 +191,13 @@ house for each golden vector; the no-JS walk passes in a real or headless browse
 **2.1 Written content & content lint.** `data/content.toml`: per house a tagline, a 2-paragraph
 description, strengths, a gentle watch-out and "also recognise" lines; per trait a plain meaning,
 high/low phrasing, and a link sentence for each house with a non-zero weight; the Hat's thinking
-lines and Hatstall lines; `[dark]` meanings; `[shadow]` (15 snippets: 4 houses plus the Gryffindor
+lines and Hatstall lines; the Hat's neutral quiz lines, keyed by mode and position (02 §5b); `[dark]` meanings; `[shadow]` (15 snippets: 4 houses plus the Gryffindor
 variant, × 3 intensities). Follow 02 §8.2 and §11.8 strictly. Original text only.
 *Done when:* the lint test passes **per mode**. Standard copy contains none of `psychopath`,
 `narcissis`, `manipulat`, `evil`, `dark triad`, `neurotic`. Extended copy may name the constructs but
-never contains `evil`, `blood`, `pure-blood`, `mudblood` or a character name.
-*Covers:* NFR-U1.
+never contains `evil`, `blood`, `pure-blood`, `mudblood` or a character name. The Hat's quiz lines contain no
+house name and no trait name.
+*Covers:* NFR-U1, FR-28 (lines).
 
 **2.2 Standard result page.** `result.html`: match bars, radar SVG (`web/svg.rs`), top-3 reasons,
 second house, Hatstall callout, low-confidence notice, breakdown `<details>`, share and retake.
@@ -198,24 +216,31 @@ still missing for the SD3 critical review); the Extended section with 02 §11.9;
 disclaimer; a bad code gives a themed 400.
 *Covers:* FR-12, FR-17.
 
-**2.5 Theme: foundations, landing, age gate, quiz.** Tokens, self-hosted fonts (`npm pack` of
+**2.5 Theme: foundations, the hall, landing, age gate, quiz.** Tokens, self-hosted fonts (`npm pack` of
 `@fontsource/cinzel`, `@fontsource/cormorant-garamond`, `@fontsource/cormorant-sc`, with the OFL
-license), night sky, candles, parchment card, rune scale, progress ribbon, wax-seal button
-(04 §§2–4.2).
-*Done when:* those screens are screenshotted at 390 px and 1440 px and inspected; CSP is unchanged.
+license), the hall scene with its crowd, candles and night sky, the "Still the hall" control, parchment card,
+rune scale, progress ribbon, wax-seal button (04 §§2–4.2). Replace `transition:true` with a plain CSS card
+animation (03 §4).
+*Done when:* those screens are screenshotted at 390 px and 1440 px and inspected; CSP is unchanged; the hall
+does not restart when a question changes; a fast-click test loses no answers; the pause control works without
+JavaScript.
+*Covers:* FR-29 (scene), NFR-A4.
 
-**2.6 Theme: reveal, hat, sigils, house palettes.** Original SVG hat and four abstract sigils,
-favicon, reveal ceremony, banner, all result sections, midnight parchment for the SD3 block, Shadow
+**2.6 Theme: living Hat, reveal, sigils, house palettes.** The original animated Hat with its four states, first
+on the landing and quiz screens, then at the reveal (04 §3); four abstract sigils, favicon, reveal ceremony with
+the Hat's verdict and the cheering crowd, banner, all result sections, midnight parchment for the SD3 block, Shadow
 Side card (04 §§3–4.3).
-*Done when:* one result per house plus one Extended result is screenshotted and inspected.
-*Covers:* 00 §6.
+*Done when:* one result per house plus one Extended result is screenshotted and inspected; each Hat state is
+captured as a frame sequence and inspected; a test shows that `v` = 1…5 return the same card apart from the
+hidden answer state.
+*Covers:* 00 §6, FR-28, FR-29 (cheer).
 
 **2.7 Responsive, accessibility, screenshots, stage close.** The 04 §5 checklist with evidence;
 reduced motion; contrast per house palette; the 04 §6 page-weight table with measured sizes. Send
 the final screenshots to the owner. If no headless browser can run, say so and ask the owner to
 check locally before merging.
 *Done when:* the checklist is ticked with evidence and all tests still pass.
-*Covers:* NFR-A1, NFR-A2, NFR-A3, NFR-P7, NFR-P8 (pre-check).
+*Covers:* NFR-A1, NFR-A2, NFR-A3, NFR-A4, NFR-P7, NFR-P8 (pre-check, with the hall and Hat animating).
 
 ---
 
@@ -227,8 +252,8 @@ caching with hashed asset URLs; `--healthcheck` flag; optional OG images (FR-19)
 *Covers:* NFR-Q2, NFR-S2, NFR-S3, FR-19.
 
 **3.2 Docker.** `Dockerfile` (03 §8) and `.dockerignore`.
-*Done when:* the image builds and its healthcheck passes. If Docker is unavailable in the cloud
-workspace, build it in CI instead.
+*Done when:* the image builds and its healthcheck passes. If Docker is not available
+where Claude runs, build it in CI instead.
 
 **3.3 Conformance suite (NFR-Q4).** `conformance/fixtures/*.json` (every golden vector: answers →
 traits, affinities, house, hatstall, low_effort, shadow, code), generated by a small Rust binary;
@@ -240,15 +265,16 @@ benchmarked.
 **3.4 Benchmark script & performance report.** `scripts/bench.sh` (criterion, `oha`, `hyperfine`,
 binary size, RSS) and `docs/perf-report.md` with the methodology: machine, OS, rustc, tool versions,
 commit, date, warm-up, concurrency, run count, median, p95, p99, throughput, memory.
-*Done when:* the script runs cleanly in the cloud workspace. Cloud numbers are marked as such.
+*Done when:* the script runs cleanly from start to finish. Its numbers are marked as a trial run.
 
 **3.5 Verification & defect fixing.** Execute `06-test-plan.md` end to end and fill in the traceability
 matrix. Fix defects only; new ideas go to change requests.
 *Done when:* every **M** requirement has a passing result or a listed owner check.
 
-**3.6 Owner measurements, release.** One batch for the owner, on the Mac: run `scripts/bench.sh`, run
-Lighthouse, play the quiz on a phone, paste the results. Then mark every NFR-P pass or fail and open
-the pull request. After the owner merges, the next session tags `v1.0.0`.
+**3.6 Final measurements, release.** One batch with the owner. In Claude Code, ask the owner to plug in
+the Mac and close other apps, then run `scripts/bench.sh`. In chat, the owner runs it and pastes the
+results. The owner also runs Lighthouse and plays the quiz on a phone. Then mark every NFR-P pass or fail
+and open the pull request. After the owner merges, the next session tags `v1.0.0`.
 *Covers:* NFR-P1–P9.
 
 ---
@@ -301,6 +327,9 @@ the branch compiles and that only tests relying on those modules fail.
 - `learn` is never merged automatically. If the owner wants their version in the app, it goes through
   a pull request that passes the same tests and benchmarks.
 - `learn` blocks nothing, and no stage waits for it.
+- **Keep `learn` in its own folder,** so the owner can practise while Claude works on a stage. The owner
+  runs `git worktree add ../rust-hogwarts-learn learn` once, then opens that folder. Switching branches in
+  the main project folder during a stage would disturb Claude's work.
 
 ---
 

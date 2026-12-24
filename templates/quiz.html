@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}The Sorting · The Rust Sorting Hat{% endblock %}
+{% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
+{% block content %}
+{{ card|safe }}
+{% endblock %}

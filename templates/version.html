@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Choose your Sorting · The Rust Sorting Hat{% endblock %}
+{% block content %}
+<h1>Choose your Sorting</h1>
+<form action="/start/version" method="post">
+  <section>
+    <h2>The Standard Sorting</h2>
+    <p>40 questions · about 7 minutes</p>
+    <button type="submit" name="v" value="s">Begin the Standard Sorting</button>
+  </section>
+  <section>
+    <h2>The Extended Sorting <span class="chip">18+</span></h2>
+    <p>67 questions · about 12 minutes · adds everyday “dark” traits and your house's Shadow Side</p>
+    <details>
+      <summary>Choose the Extended Sorting</summary>
+      <p>The Extended Sorting adds 27 questions from a research scale of “dark” personality traits. Some are blunt — about revenge, manipulation, risk-taking, the law and casual sex. Your answers aren't stored. You can choose the Standard Sorting instead.</p>
+      <button type="submit" name="v" value="x">I understand — begin</button>
+    </details>
+  </section>
+</form>
+{% endblock %}

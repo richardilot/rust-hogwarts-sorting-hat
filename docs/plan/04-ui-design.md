@@ -12,10 +12,12 @@ original: CSS/SVG made in-repo.
 
 ### Design pillars
 1. **Typography first.** Big, beautiful serif headlines carry the theme. Decoration is accent.
-2. **One focal object per screen.** The question card, then the Hat, then the house banner.
+2. **One focal object per screen.** The question card during the quiz, with the Hat as its companion. Then the
+   Hat, then the house banner. The hall is always a dim, soft backdrop and never competes with the text.
 3. **Light is a material.** Warm candle glow (radial gradients) against cool night blue.
-4. **Motion is ceremonial.** It is slow, purposeful and rare. It runs only at the reveal and
-   on transitions, and it is always disabled under `prefers-reduced-motion`.
+4. **The hall is alive, the ceremony is loud.** Ambient motion (Hat, candles, crowd) is slow and small during the
+   quiz. Big motion is saved for the reveal. All of it can be paused with "Still the hall" (NFR-A4) and is
+   disabled under `prefers-reduced-motion`.
 
 ## 2. Design tokens (CSS custom properties in `static/css/app.css`)
 
@@ -68,14 +70,18 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 
 | Component | Spec |
 |---|---|
-| **Night sky** | Fixed background: two layered radial gradients plus ~60 stars from a single tiled SVG (`img/stars.svg`, no JS). Optional 120 s slow drift (reduced-motion: off). |
-| **Floating candles** | 5–7 CSS-only candles (div + pseudo-elements) along the top edge on landing and result pages, with a `@keyframes` flicker on flame opacity/scale (2–4 s, staggered) and a soft glow. Hidden below 480 px if they crowd the layout. Reduced-motion: static. |
+| **The hall** (`_hall.html`, FR-29) | A fixed, `aria-hidden` scene behind every page, built from flat SVG layers, back to front: night sky seen through tall arched windows; stone walls and roof beams with four plain banners in the house colours; floating candles and fire bowls; two long tables in perspective; a crowd of robed students **seen from behind, as silhouettes without faces**. The layers use soft shapes instead of a live blur, and a dark veil sits behind the card so that text contrast never depends on the art. Ambient motion: candles bob and flicker, and a few heads turn or lean at random-looking intervals. Below 768 px: one table and a short crowd band. Original composition, not a copy of a film set or still. |
+| **Night sky** | The furthest layer of the hall: two layered radial gradients plus ~60 stars from a single tiled SVG (`img/stars.svg`, no JS). Optional 120 s slow drift (reduced-motion: off). |
+| **Floating candles** | About 12 candles at two depths on desktop and 5 on mobile, part of the hall on every page, with a `@keyframes` flicker on flame opacity/scale (2–4 s, staggered) and a soft glow. Reduced-motion: static. |
 | **Parchment card** | Background `--parchment-100` with a subtle grain from an inline SVG `feTurbulence` data-URI (≤ 2 KB) plus edge darkening via `radial-gradient`. Text is `--ink-900`. |
 | **Gold foil text** | `background: linear-gradient(100deg, gold-600, gold-400 40%, #fff3c4 50%, gold-400 60%, gold-600)` with `background-clip: text`. Used for H1 and the house name only. |
 | **Rune scale (answer buttons)** | 5 large pill/medallion buttons in a row on desktop, stacked full-width on mobile below 520 px. Each shows its full label (never just numbers) plus a small numeral `1–5` hint for the keyboard. Hover/focus gets a gold ring and a slight lift. The selected state (on back navigation) is a filled gold border with a ✓ icon, so it isn't shown by colour only. |
 | **Progress ribbon** | A thin gold line with 41 tick marks under the header, filling as you go, plus the text "12 of 41". The 41st tick is a small hat icon. |
 | **Wax-seal button** | Primary CTA ("Begin", "Reveal my house"): a circular red-brown seal (CSS radial gradients) with an embossed original glyph, beside a text label. Secondary buttons are ghost buttons with a gold-600 border. |
-| **The Hat** | An original SVG of a weathered, pointed, patched wizard hat (`partials/_hat.svg.html`). It must **not** imitate the film prop's distinctive face. A simple, friendly crease "mouth" is OK. |
+| **The Hat** (FR-28) | An original inline SVG (`partials/_hat.svg.html`) of a very old wizard hat with its own character: grumpy, curious, kind underneath. It must **not** imitate the film prop: use our own silhouette, colour, patches and face. Separate parts (tip, two fold groups, brows, eyes, mouth, brim) let CSS animate it. |
+| **Hat states** | `idle`: breathes, blinks, tip sways. `considering`: the same 0.8 s fold-shift and brow-raise after **every** answer, never delaying the next question. `speaking`: the mouth crease moves while a line shows. `verdict`: reveal only, a large twist and then a shout. The first three follow the neutral-Hat rule (02 §5b). |
+| **Hat's line** | A short speech line beside the Hat, in Cormorant italic, at about five fixed points in the quiz (start, each quarter, the Hat's Question). Original, neutral text from `content.toml`. `aria-hidden`, because it is decorative. |
+| **"Still the hall"** | A small ghost control in the page corner with a text label, at least 44 px tall. Pauses all ambient motion (NFR-A4). |
 | **House sigils** | 4 original **abstract** emblems, one per element motif (flame, mountain/leaf, wing/feather, wave), inside a simple heater-shield outline. No animals in heraldic poses, no official crest shapes. |
 | **Radar chart** | 7-axis SVG drawn server-side (`web/svg.rs` computes the polygon points). It has a grid at 25/50/75/100 percentiles, the user's polygon filled with `--house-primary` at 35 % alpha plus a stroke in `--house-secondary`, and axis labels in small caps. It includes `<title>`/`<desc>` and a visually hidden data table alternative. |
 | **Match bars** | 4 horizontal bars, sorted house first, with the house colour, the name and a tabular `%`. The sorted house's bar has a gold outline. |
@@ -83,7 +89,7 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 ## 4. Screens
 
 ### 4.1 Landing `/`
-- Night sky and candles. Centred Cinzel H1 in gold foil: "Which House Are You, *Really*?"
+- The full hall, with the Hat resting on a stool at the centre, idling. Centred Cinzel H1 in gold foil: "Which House Are You, *Really*?"
 - Subtitle in Cormorant italic: "Forty questions from real personality science. One very
   old hat."
 - Three small "chips": `≈ 7 minutes` · `No sign-up, nothing stored` · `Based on published research`
@@ -108,7 +114,10 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
     "I understand — begin" button. No JS needed: use `<details>`.
 
 ### 4.2 Quiz `/quiz`
-- Header: a small hat glyph, the progress ribbon, and the "n of 41" counter.
+- The hall stays behind the card, dimmer than on the landing page. The Hat sits on the top edge of the card,
+  about 160 px tall on desktop and 88 px on mobile, outside `#card` so that it keeps moving between questions.
+- At 390 × 844 the Hat, the statement and all five answers fit on one screen. If they do not, shrink the Hat first.
+- Header: the progress ribbon and the "n of 41" counter.
 - **Parchment card** (max-width 720 px), centred:
   - The instruction line on item 1 only (02 §2), in italic `--ink-600`.
   - The stem "Generally or typically, I…" in small caps `--ink-600`.
@@ -118,8 +127,8 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
   - The rune scale (5 buttons).
   - Footer row: a "← Back" ghost button (hidden on item 1), and the source footnote
     "Source: IPIP · Big-Five Factor Markers" (FR-13).
-- Card transition (HTMX `transition:true` uses the View Transitions API): the old card
-  slides down-left and fades while the new one rises in. Reduced-motion: instant.
+- Card transition: the new card rises in with a short plain-CSS animation (≤ 200 ms) and accepts clicks at once.
+  No View Transitions (03 §4). Reduced-motion: instant.
 - **Extended only, the SD3 interlude (after item 40):** the parchment card darkens to a
   "midnight parchment" variant (`--night-700` surface, `--text-on-night` ink, silver rule lines).
   It shows the interlude title and text from `items.toml [dark]` and a "Continue" button. Items
@@ -131,13 +140,14 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
   from `items.toml`.
 
 ### 4.3 Reveal & result `/r/{code}`
-1. **Ceremony (≈ 3 s, skippable, reduced-motion → none):** the Hat SVG sits centre-stage,
-   wobbling gently, while 2–3 original "thinking" lines type out (e.g. "Hmm… plenty of
+1. **Ceremony (≈ 5 s, skippable, reduced-motion → none):** the hall dims and the Hat moves centre-stage. This is
+   where it finally judges: its folds twist and its brows work while 2–3 original "thinking" lines type out (e.g. "Hmm… plenty of
    nerve here… but what's this — a mind that won't sit still…"). Lines are chosen from
    `content.toml` based on the top-2 traits. Hatstall gets its own line ("Now *this* is
    difficult…"). A "Skip ›" link is always visible. CSS-only animation, with `app.js` only for
    skip. No-JS users see the result immediately (the ceremony is decorative and
-   `aria-hidden`).
+   `aria-hidden`). Then the verdict: the Hat shouts the house name, the light warms to the house colours, and
+   the crowd rises, claps and waves for about 3 s before settling. Every house gets the same celebration.
 2. **Banner:** a full-width house-colour banner unfurls (`clip-path` animation) with the
    sigil, then the house name in gold foil Cinzel, then a one-line tagline.
 3. **Sections** (cards on dark background):
@@ -185,6 +195,8 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 - [ ] `aria-live="polite"` on the card container. Focus moves to the new question heading
       after a swap.
 - [ ] `prefers-reduced-motion: reduce` turns off all keyframes, transitions and the ceremony.
+- [ ] "Still the hall" pauses every ambient animation, by keyboard and with JavaScript off (NFR-A4).
+- [ ] Text contrast is measured over the brightest part of the hall, not only over plain night blue.
 - [ ] `lang="en"`, a logical heading order, no text baked into images, and the SVG chart has
       a table alternative.
 - [ ] No-JS walkthrough of the whole quiz succeeds.
@@ -192,10 +204,10 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 ## 6. Page-weight budget (NFR-P7)
 | Asset | Budget (compressed) |
 |---|---|
-| HTML per page | ≤ 15 KB |
+| HTML per page (without the inline Hat) | ≤ 15 KB |
 | `app.css` | ≤ 25 KB |
 | `htmx.min.js` | ≈ 16 KB br |
 | `app.js` | ≤ 2 KB |
 | Fonts (3–4 subset woff2) | ≤ 220 KB |
-| SVG art (hat, sigils, stars) | ≤ 40 KB total |
+| SVG art (hall layers, Hat, sigils, stars) | ≤ 70 KB total |
 | **Total first load** | **≤ 350 KB** |

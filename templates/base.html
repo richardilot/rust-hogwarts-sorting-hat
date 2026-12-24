@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
+  <title>{% block title %}The Rust Sorting Hat{% endblock %}</title>
+  <link rel="stylesheet" href="{{ crate::web::assets::asset_url("css/app.css") }}">
+  <script src="{{ crate::web::assets::asset_url("js/htmx.min.js") }}" defer></script>
+  <script src="{{ crate::web::assets::asset_url("js/app.js") }}" defer></script>
+</head>
+<body>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>This sorting is for fun. It uses real {% block items_are %}public-domain{% endblock %} personality items, but it is not a validated test and not a psychological or medical assessment. Houses don't make anyone good or bad.</p>
+    <p>An unofficial fan project, not affiliated with or endorsed by J.K. Rowling, Warner Bros. or their partners.</p>
+  </footer>
+</body>
+</html>

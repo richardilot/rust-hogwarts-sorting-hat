@@ -54,6 +54,7 @@ keep them very readable. On `learn`, **never write their function bodies**: expl
   result codes (FR-27).
 - No quotations from the Harry Potter books or films. No official crests, logos or
   franchise fonts. Original art only.
+- During the quiz the Hat reacts the same way to every answer. It judges only at the reveal (FR-28, 02 §5b).
 - Always keep the "for fun, not a diagnosis" disclaimer.
 
 ## Commands (after checkpoint 1.1)

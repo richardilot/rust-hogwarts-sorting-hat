@@ -68,17 +68,17 @@ src/
   bin/
     calibrate.rs              Monte-Carlo calibrator (02 §7.1)
 templates/
-  base.html                   <head>, fonts preload, starfield, footer disclaimer
+  base.html                   <head>, fonts preload, hall scene, "Still the hall" control, footer disclaimer
   index.html  about.html  start.html (age gate)  version.html (adult choice + consent)
   quiz.html  _question.html (HTMX fragment)  _interlude.html (SD3 intro)  result.html  error.html
   partials/   _dark_triad.html  _shadow.html   (Extended-only result panels)
-  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html
+  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html  _hall.html
 static/
   css/app.css                 one hand-written stylesheet with custom properties (04-ui-design.md)
   js/htmx.min.js              vendored 2.0.11 (+ LICENSE: 0BSD)
   js/app.js                   ≤ 2 KB: key shortcuts, copy-link, focus management. No inline JS (CSP).
   fonts/*.woff2               self-hosted OFL fonts (+ OFL.txt)
-  img/                        original SVG sigils, hat, favicon, og images
+  img/                        original SVG hall layers, sigils, favicon, og images (the Hat is inline SVG)
 benches/scoring.rs            criterion: decode+score+explain
 tests/http.rs                 tower::ServiceExt::oneshot end-to-end tests
 .github/workflows/ci.yml      fmt, clippy -D warnings, test, build --release
@@ -148,9 +148,22 @@ Why POST for answers: no answer history (or age input) lands in browser history 
 as a query string. It is still stateless, since all state is in the form.
 
 HTMX wiring: the question card is a `<form hx-post="/quiz/answer" hx-target="#card"
-hx-swap="outerHTML transition:true">`. Each option is a `<button name="v" value="N">`, so a
+hx-swap="outerHTML">`. Each option is a `<button name="v" value="N">`, so a
 single click submits. Without JS the same form posts normally (FR-14). `#card` has
 `aria-live="polite"`, and after a swap `app.js` moves focus to the new question heading.
+
+**Living scene (FR-28, FR-29).** The hall and the Hat sit **outside `#card`**, so a swap neither reloads nor
+restarts them, and answer fragments stay small (NFR-P3).
+- Do not use `transition:true`: a view transition replaces the page with a still snapshot, which would freeze
+  the Hat on every answer and lose fast clicks (`PROGRESS.md`, 1.8). Checkpoint 2.5 removes it from the four
+  templates that still have it and animates `#card` with plain CSS.
+- `app.js` adds one class to the Hat on `htmx:beforeRequest` and removes it when the animation ends. It never
+  reads the chosen value.
+- The Hat's lines are rendered by the server from `(mode, item position)`. The function that picks them does
+  not receive the answers, so 02 §5b holds by construction.
+- Animate only `transform` and `opacity`. No animated filters or blurs, and no canvas or animation library.
+- "Still the hall" is a checkbox read by a CSS `:has()` rule that sets `animation-play-state: paused`. It needs
+  no JavaScript and stores nothing, so a full page load resets it.
 
 ## 5. Middleware stack (outer → inner)
 
@@ -186,17 +199,26 @@ style the indicators in `app.css`.
 
 ## 7. Development loop (important for Claude sessions)
 
-- **Build, test and commit in the cloud workspace.** It has Rust 1.97 stable and reaches crates.io and
-  npm (re-checked 2026-12-23). The owner's Mac-linked shell has no Rust and cannot download it.
-- **Save and resume** exactly as described in `05-stages.md` §2. One branch and one pull request per
-  stage: `stage/1-playable-quiz`, `stage/2-finished-app`, `stage/3-release`, `stage/4-docs`.
-- **With GitHub:** attach the private repo with push access and push at every save. The owner must
-  first connect GitHub in the claude.ai settings and give the Claude GitHub App access to the repo.
-- **Without GitHub:** use the bundle fallback in `05-stages.md` §2.3. To get the code from the Mac, tar
-  the project folder and stage the tarball. Never put `target/` in the project folder.
-- **Performance numbers (checkpoint 3.6) must be measured on the owner's Mac.** Rust comes from the
-  official installer at https://rustup.rs (the Homebrew formula no longer provides `rustup-init`),
-  and the tools from `brew install just oha hyperfine`. Cloud numbers are only indicative.
+**Default: Claude Code on the owner's Mac**, started inside the project folder.
+
+- Edit, build, test and commit directly in this folder. Never copy the project elsewhere.
+- Push with the Mac's own git setup (`origin` is the private GitHub repo over SSH). Claude's GitHub
+  connector is not needed.
+- **Toolchain:** Rust stable ≥ 1.88 from https://rustup.rs (the Homebrew formula no longer provides
+  `rustup-init`). Extra tools: `brew install just oha hyperfine`, and optionally `gh` for pull requests.
+- **If a tool is missing,** do not install it unasked. Give the owner the install command, run the
+  underlying `cargo` command meanwhile, and stop only if `cargo` itself is missing.
+- **Performance numbers** come from this Mac. Record the machine and conditions with every figure. Only
+  the checkpoint 3.6 run, on an otherwise idle Mac on mains power, counts for NFR-P1–P9.
+
+**Fallback: Claude chat.** Use the cloud workspace, which has Rust and reaches crates.io and npm. The
+Mac-linked shell that chat uses is a separate Linux environment without Rust: read files through it, but
+never build or commit there. Saving works as in `05-stages.md` §2.3. Never put `target/` from the cloud
+in the project folder. Cloud performance numbers are only indicative.
+
+**Both:** save and resume exactly as described in `05-stages.md` §2. One branch and one pull request per
+stage: `stage/1-playable-quiz`, `stage/2-finished-app`, `stage/3-release`, `stage/4-docs`. Do not run
+Claude Code and chat on the same stage at the same time.
 
 ## 8. Deployment (checkpoint 3.2)
 

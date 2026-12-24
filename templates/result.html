@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ house }} · The Rust Sorting Hat{% endblock %}
+{% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
+{% block content %}
+<p>The Hat has decided. You belong in…</p>
+<h1>{{ house }}</h1>
+<h2>Your match with each house</h2>
+<table>
+  <thead>
+    <tr><th scope="col">House</th><th scope="col">Match</th></tr>
+  </thead>
+  <tbody>
+    {% for (name, pct) in matches %}
+    <tr><th scope="row">{{ name }}</th><td>{{ pct }} %</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a class="button" href="/start">Take it again</a></p>
+{% endblock %}

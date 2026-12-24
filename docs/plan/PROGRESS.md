@@ -10,34 +10,35 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Field | Value |
 |---|---|
 | Stage | 1 · Playable quiz |
-| Branch | not created yet → `stage/1-playable-quiz` |
-| Current checkpoint | 1.1 Scaffold & CI |
-| State | not started |
-| **Next action** | Do the pre-flight in `05-stages.md` §2.1, create the branch, then start checkpoint 1.1 |
+| Branch | `stage/1-playable-quiz` |
+| Current checkpoint | 2.1 Written content & content lint (Stage 2, not started) |
+| State | Stage 1 finished; waiting for the owner to merge its pull request |
+| **Next action** | After the Stage 1 pull request is merged: delete `stage/1-playable-quiz` locally and on GitHub, update `main`, branch `stage/2-finished-app`, then write `data/content.toml` (checkpoint 2.1) |
 | Failing or unfinished | nothing |
-| Save target | not decided (GitHub, Mac folder or chat; set by the pre-flight) |
+| Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
+| After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
 
 ## Checkpoints
 
 Tick a box only in the same commit that makes its "Done when" line true.
 
 **Stage 1 · Playable quiz**
-- [ ] 1.1 Scaffold & CI
-- [ ] 1.2 Data loading, validation, item-text verification
-- [ ] 1.3 Standard scoring
-- [ ] 1.4 Result codes & quiz state
-- [ ] 1.5 Extended scoring & age rule
-- [ ] 1.6 Calibrator & scoring benchmark
-- [ ] 1.7 Age gate & Standard quiz flow
-- [ ] 1.8 Extended flow, plain result page, `learn` branch, stage close
+- [x] 1.1 Scaffold & CI
+- [x] 1.2 Data loading, validation, item-text verification
+- [x] 1.3 Standard scoring
+- [x] 1.4 Result codes & quiz state
+- [x] 1.5 Extended scoring & age rule
+- [x] 1.6 Calibrator & scoring benchmark
+- [x] 1.7 Age gate & Standard quiz flow
+- [x] 1.8 Extended flow, plain result page, `learn` branch, stage close
 
 **Stage 2 · Finished app**
 - [ ] 2.1 Written content & content lint
 - [ ] 2.2 Standard result page
 - [ ] 2.3 Extended result panels
 - [ ] 2.4 About & error pages
-- [ ] 2.5 Theme: foundations, landing, age gate, quiz
-- [ ] 2.6 Theme: reveal, hat, sigils, house palettes
+- [ ] 2.5 Theme: foundations, the hall, landing, age gate, quiz
+- [ ] 2.6 Theme: living Hat, reveal, sigils, house palettes
 - [ ] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**
@@ -60,6 +61,22 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 
 | Checkpoint | Decision | Why |
 |---|---|---|
+| 1.1 | Request logs show the route pattern (`/r/{code}`), never the real URI | A result code contains every answer, and a query string could carry a birth date (NFR-S1, FR-27) |
+| 1.1 | Hashed asset URLs, ETag and immutable caching built now instead of in 3.1 | `rust-embed` already supplies the content hash |
+| 1.2 | All 40 IPIP texts and keys match ipip.ori.org. SD3 items M7 and M8 and the SD3 instruction were corrected to the appendix of Jones & Paulhus (2014) | The PsyToolkit copy differs from the published paper; checkpoint 1.2 says to correct wording to the original |
+| 1.2 | `Domain` is built once in `main` and passed in, instead of a global `LazyLock` | Bad data then stops startup with a clear message, without `expect()` |
+| 1.2 | `Trait` has ten variants (the sketch in 03 §3 has seven), and `Answers` has private fields with a checked constructor | One code path scores both modes; responses outside 1–5 cannot exist |
+| 1.3 | Golden vectors live in an always-compiled, doc-hidden `domain::testdata` module | Benchmarks and HTTP tests need them too, and a feature flag would complicate every command. The linker drops them from the server binary |
+| 1.3 | The `TIE_*` vectors are found by a fixed pseudo-random search instead of hand-written answers | They stay valid after recalibration |
+| 1.3 | In Extended mode the straight-lining guard looks at the 40 Standard answers only | 02 §5a defines it over the 40 answers |
+| 1.4 | `mode.rs` was written here instead of in 1.5, and the Extended scoring and Shadow code in 1.3 | Codes and quiz state need the mode, and both modes share one scoring path |
+| 1.6 | The calibrator stops at ±0.1 % instead of ±1 % | At ±1 % the shares stop right at the limit; this gives 25.0 % ± 0.1 % and moves the offsets by less than 0.011 |
+| 1.6 | No `rayon` in the calibrator | One thread already needs only 0.1 s for 1M samples |
+| 1.7 | `Origin: null` is accepted only if `Sec-Fetch-Site` says `same-origin` or `none` | Our `Referrer-Policy: no-referrer` makes browsers send `Origin: null` with plain form posts, so rejecting it would break the quiz without JavaScript |
+| 1.7 | The interlude's Continue button posts to `/quiz/answer` without an answer, which is valid only at that point | It needs no extra route or state |
+| 1.7 | The Extended flow, `app.js`, landing copy and plain result page were written together with 1.7 | They share the same handlers and templates; 1.8 verifies them |
+| 1.7 | A minimal `/about` page exists already | The landing page must link to it (FR-01); the real text comes in 2.4 |
+| 1.8 | Card transitions have no animation for now | Browsers ignore clicks on content captured by a running view transition, so fast clicks were lost. **For 2.5:** keep the card out of the captured content, or animate it with plain CSS |
 
 ## Questions for the owner
 
@@ -68,6 +85,8 @@ Collected here and asked together at the end of the stage. Real blockers are the
 
 | Checkpoint | Question | What was done meanwhile |
 |---|---|---|
+| 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
+| 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
 
 ## Resume log
 
@@ -75,3 +94,4 @@ One line per session, so a gap or a repeated failure is visible.
 
 | Date | Model | From → to | Note |
 |---|---|---|---|
+| 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
