@@ -1,5 +1,6 @@
 //! The sorting itself: pure, testable, and free of any web dependency (NFR-Q3).
 
+pub mod age;
 pub mod code;
 pub mod data;
 pub mod explain;

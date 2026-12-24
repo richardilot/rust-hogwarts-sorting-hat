@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 1 · Playable quiz |
 | Branch | `stage/1-playable-quiz` |
-| Current checkpoint | 1.5 Extended scoring & age rule |
+| Current checkpoint | 1.6 Calibrator & scoring benchmark |
 | State | in progress |
-| **Next action** | Write `src/domain/age.rs` with its boundary tests (02 §11.1) |
+| **Next action** | Write `src/bin/calibrate.rs` (02 §7.1, §11.4) and compare its figures with the planning simulation |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -27,7 +27,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 1.2 Data loading, validation, item-text verification
 - [x] 1.3 Standard scoring
 - [x] 1.4 Result codes & quiz state
-- [ ] 1.5 Extended scoring & age rule
+- [x] 1.5 Extended scoring & age rule
 - [ ] 1.6 Calibrator & scoring benchmark
 - [ ] 1.7 Age gate & Standard quiz flow
 - [ ] 1.8 Extended flow, plain result page, `learn` branch, stage close
