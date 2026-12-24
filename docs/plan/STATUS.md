@@ -88,6 +88,7 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 | CR | Date | Requested by | Change | Affects | Decision |
 |---|---|---|---|---|---|
 | CR-001 | 2026-12-24 | Owner | Living Hat during the whole quiz, and a hall with a crowd as the background | FR-28, FR-29, NFR-A2, NFR-A4; 02 §5b; 03 §4; 04 §§1–6; checkpoints 2.1, 2.5–2.7 | Added to the plan at the owner's request. Starting Stage 2 signs off the details (ADR-004). |
+| CR-002 | 2026-12-24 | Owner | The disclaimer on Extended pages says "published" instead of "public-domain" items, because the SD3 is not public domain | 02 §8.3; `templates/`, `src/web` | Approved by the owner in a comment on PR #1. Done. |
 
 ## Measurements (indicative until checkpoint 3.6)
 

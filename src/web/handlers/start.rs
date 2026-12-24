@@ -73,9 +73,7 @@ pub async fn choose_version(
 }
 
 fn first_question(domain: &'static Domain, mode: Mode) -> QuizPage<'static> {
-    QuizPage {
-        card: Card::next(domain, &QuizState::new(mode), None),
-    }
+    QuizPage::new(Card::next(domain, &QuizState::new(mode), None), mode)
 }
 
 #[cfg(test)]

@@ -62,7 +62,7 @@ pub async fn answer(
             } else {
                 Card::next(domain, &state, None)
             };
-            Ok(show(&headers, card))
+            Ok(show(&headers, card, state.mode()))
         }
         (None, Some(choice)) => {
             let answers = Choice::from_byte(choice)
@@ -74,9 +74,11 @@ pub async fn answer(
             ))
         }
         // "Continue" on the interlude sends no answer.
-        (None, None) if state.is_at_interlude() => {
-            Ok(show(&headers, Card::next(domain, &state, None)))
-        }
+        (None, None) if state.is_at_interlude() => Ok(show(
+            &headers,
+            Card::next(domain, &state, None),
+            state.mode(),
+        )),
         _ => Err(AppError::BadRequest),
     }
 }
@@ -89,7 +91,11 @@ pub async fn back(
 ) -> Result<Response, AppError> {
     let mut state = parse_state(&form.m, &form.a)?;
     let previous = state.pop().ok_or(AppError::BadRequest)?;
-    Ok(show(&headers, Card::next(domain, &state, Some(previous))))
+    Ok(show(
+        &headers,
+        Card::next(domain, &state, Some(previous)),
+        state.mode(),
+    ))
 }
 
 fn parse_state(mode: &str, digits: &str) -> Result<QuizState, AppError> {
@@ -102,11 +108,11 @@ fn is_htmx(headers: &HeaderMap) -> bool {
 }
 
 /// FR-14: HTMX swaps only the card. A plain form post gets the whole page.
-fn show(headers: &HeaderMap, card: Card<'static>) -> Response {
+fn show(headers: &HeaderMap, card: Card<'static>, mode: Mode) -> Response {
     if is_htmx(headers) {
         card.into_response()
     } else {
-        QuizPage { card }.into_response()
+        QuizPage::new(card, mode).into_response()
     }
 }
 

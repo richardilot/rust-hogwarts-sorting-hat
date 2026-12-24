@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ house }} · The Rust Sorting Hat{% endblock %}
+{% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
 {% block content %}
 <p>The Hat has decided. You belong in…</p>
 <h1>{{ house }}</h1>

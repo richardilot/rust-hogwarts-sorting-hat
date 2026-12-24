@@ -268,6 +268,9 @@ the rest with the house's "you might also recognise…" line instead of negative
 > validated test and not a psychological or medical assessment. Houses don't make anyone
 > good or bad.
 
+Extended quiz and result pages say "real **published** personality items" instead, because the SD3
+is not public domain (CR-002).
+
 ## 9. Known limitations (copy to `/about`)
 
 - Effect sizes in the source studies are **small to moderate**, and partly depend on fans

@@ -6,6 +6,7 @@ use askama_web::WebTemplate;
 use crate::domain::{
     Domain,
     code::QuizState,
+    mode::Mode,
     model::{House, Item, STANDARD_ITEMS},
     scoring::Profile,
 };
@@ -55,7 +56,18 @@ pub struct VersionPage;
 #[derive(Template, WebTemplate)]
 #[template(path = "quiz.html")]
 pub struct QuizPage<'a> {
-    pub card: Card<'a>,
+    card: Card<'a>,
+    /// The SD3 is not public domain, so the disclaimer changes (02 §8.3).
+    extended: bool,
+}
+
+impl<'a> QuizPage<'a> {
+    pub fn new(card: Card<'a>, mode: Mode) -> Self {
+        Self {
+            card,
+            extended: mode == Mode::Extended,
+        }
+    }
 }
 
 /// What every card carries: the quiz state and the position (FR-04).
@@ -201,6 +213,8 @@ pub struct ResultPage {
     pub house: &'static str,
     /// House name and rounded match, sorted house first.
     pub matches: Vec<(&'static str, String)>,
+    /// Changes the disclaimer, as in `QuizPage`.
+    pub extended: bool,
 }
 
 impl ResultPage {
@@ -212,6 +226,7 @@ impl ResultPage {
         let others = profile.ranked.into_iter().filter(|&h| h != profile.sorted);
         Self {
             house: profile.sorted.name(),
+            extended: profile.mode == Mode::Extended,
             matches: std::iter::once(profile.sorted)
                 .chain(others)
                 .map(row)

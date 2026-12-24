@@ -85,8 +85,8 @@ Collected here and asked together at the end of the stage. Real blockers are the
 
 | Checkpoint | Question | What was done meanwhile |
 |---|---|---|
-| 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source |
-| 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere |
+| 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
+| 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
 
 ## Resume log
 

@@ -191,6 +191,7 @@ async fn play(answers: &Answers, htmx: bool) -> String {
     let (responses, choice) = digits(answers);
     let extended = answers.dark().is_some();
     let mut html = text(post("/start/version", if extended { "v=x" } else { "v=s" }).await).await;
+    assert_disclaimer(&html, extended);
     let total = responses.len() + 1;
 
     for (i, response) in responses.chars().enumerate() {
@@ -231,6 +232,16 @@ fn state(html: &str) -> String {
     format!("m={}&a={}", hidden(html, "m"), hidden(html, "a"))
 }
 
+/// 02 §8.3: the SD3 is published but not public domain, so Extended pages must not claim that.
+fn assert_disclaimer(html: &str, extended: bool) {
+    let word = if extended {
+        "published"
+    } else {
+        "public-domain"
+    };
+    assert!(html.contains(&format!("It uses real {word} personality items")));
+}
+
 async fn step(html: &str, field: &str, htmx: bool) -> String {
     let body = format!("{}&{field}", state(html));
     let response = if htmx {
@@ -242,6 +253,9 @@ async fn step(html: &str, field: &str, htmx: bool) -> String {
     let html = text(response).await;
     // FR-14: HTMX gets only the card, a plain post gets the whole page.
     assert_eq!(html.contains("<!DOCTYPE html>"), !htmx);
+    if !htmx {
+        assert_disclaimer(&html, hidden(&html, "m") == "x");
+    }
     html
 }
 
@@ -412,6 +426,7 @@ async fn golden_codes_show_the_expected_house() {
         assert!(html.contains(&format!("<h1>{house}</h1>")));
         assert_eq!(html.matches(" %</td>").count(), 4);
         assert!(html.contains("This sorting is for fun."));
+        assert_disclaimer(&html, answers.dark().is_some());
         assert_eq!(text(get(&path).await).await, html, "a reload is identical");
     }
 }
