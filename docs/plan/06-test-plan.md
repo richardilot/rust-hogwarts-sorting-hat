@@ -4,17 +4,17 @@
 
 | Level | Tooling | Location | When |
 |---|---|---|---|
-| Unit | `cargo test` | `src/domain/**` (`#[cfg(test)]`) | S2 onward |
-| Property | `proptest` | `src/domain/code.rs` tests | S2 |
-| HTTP integration | `tower::ServiceExt::oneshot` on `web::router()` | `tests/http.rs` | S1 onward |
-| Content lint | unit test over `content.toml` | `src/domain` tests | S4 |
-| Micro-benchmark | `criterion` | `benches/scoring.rs` | S2, S6 |
-| Load | `oha`, `hyperfine` | `scripts/bench.sh` (owner's Mac) | S6 |
-| Accessibility & UX | manual checklist 04 §5, Lighthouse, keyboard-only and screen-reader pass (VoiceOver) | owner + agent | S5, S7 |
-| Conformance (NFR-Q4) | JSON fixtures + `hurl` (or equivalent) HTTP contract tests, run with `just conformance URL=…` | `conformance/` | S6, S7, any port |
-| Exploratory | owner plays the quiz on phone + desktop as 4 "personas" aiming for each house | owner | S7 |
+| Unit | `cargo test` | `src/domain/**` (`#[cfg(test)]`) | 1.2 onward |
+| Property | `proptest` | `src/domain/code.rs` tests | 1.4 |
+| HTTP integration | `tower::ServiceExt::oneshot` on `web::router()` | `tests/http.rs` | 1.1 onward |
+| Content lint | unit test over `content.toml` | `src/domain` tests | 2.1 |
+| Micro-benchmark | `criterion` | `benches/scoring.rs` | 1.6, 3.4 |
+| Load | `oha`, `hyperfine` | `scripts/bench.sh` (owner's Mac) | 3.4, 3.6 |
+| Accessibility & UX | manual checklist 04 §5, Lighthouse, keyboard-only and screen-reader pass (VoiceOver) | owner + agent | 2.7, 3.5 |
+| Conformance (NFR-Q4) | JSON fixtures + `hurl` (or equivalent) HTTP contract tests, run with `just conformance URL=…` | `conformance/` | 3.3, 3.5, any port |
+| Exploratory | owner plays the quiz on phone + desktop as 4 "personas" aiming for each house | owner | 3.6 |
 
-## 2. Golden test vectors (define in S2, reuse everywhere)
+## 2. Golden test vectors (define in 1.3 and 1.5, reuse everywhere)
 
 Build these as answer arrays in `src/domain/testdata.rs` (`#[cfg(test)]`, and also exposed for
 benches and HTTP tests via a `test-support` feature or a duplicated const):
@@ -43,7 +43,7 @@ bigger difference means a bug in one of the two.
 | `TIE_WISH` | constructed so the top-2 gap < margin, choice = 2nd-ranked house | sorted = choice, `hatstall && choice_used` |
 | `TIE_NOWISH` | same, choice = a house outside the top 2 | sorted = ranked[0], `hatstall && !choice_used` |
 
-## 3. Traceability matrix (S7 fills the "Test(s)" and "Result" columns)
+## 3. Traceability matrix (checkpoint 3.5 fills the "Test(s)" and "Result" columns)
 
 | Req | Verified by (planned) | Test(s) | Result |
 |---|---|---|---|
@@ -90,5 +90,5 @@ bigger difference means a bug in one of the two.
 ## 4. Defect handling
 
 Each defect goes into `STATUS.md` → Defects table with: ID, severity (blocker/major/minor),
-requirement, steps, fix commit. In S7, only blockers and majors must be fixed before
+requirement, steps, fix commit. In Stage 3, only blockers and majors must be fixed before
 sign-off. Minors can be deferred with the owner's agreement.

@@ -49,7 +49,7 @@ z_clamp = 3.0
 
 # Per-house offsets b[h], added to affinity. Planning-phase Monte-Carlo (numpy, 1M samples, seed 42)
 # gave shares G .247 / H .255 / R .246 / S .253 with these values (uncalibrated it was .203/.313/.182/.302).
-# Stage S2 MUST regenerate them with `cargo run --release --bin calibrate` and paste the output here.
+# Checkpoint 1.6 MUST regenerate them with `cargo run --release --bin calibrate` and paste the output here.
 [calibration]
 offsets = [0.1159, -0.1605, 0.1674, -0.1227]   # gryffindor, hufflepuff, ravenclaw, slytherin
 generated_by = "planning-sim-numpy"
@@ -58,7 +58,7 @@ seed = 42
 
 # ─────────────────────────────────────────────────────────────────────────────
 # EXTENDED MODE (adults 18+, opt-in; 02 §11). Trait order: E, A, C, ES, O, H, B, M, N, P
-# Everything below is PROVISIONAL and must be labelled so in the UI. S2 regenerates the offsets.
+# Everything below is PROVISIONAL and must be labelled so in the UI. Checkpoint 1.6 regenerates the offsets.
 
 [extended.traits]
 order = ["E", "A", "C", "ES", "O", "H", "B", "M", "N", "P"]

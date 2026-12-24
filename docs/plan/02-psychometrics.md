@@ -51,8 +51,8 @@ mode below is unchanged and remains the only mode for anyone under 18.
 - H and B items were taken verbatim from the IPIP key pages (fetched 2026-11-30).
 - The `ipip.ori.org` 50-item pages were unreachable from the planning session. The
   Big-Five items were taken from a university-hosted copy of the IPIP 50-item
-  questionnaire and checked against a second copy. **Stage S2 must re-verify every item
-  against ipip.ori.org.** Each item has `verified = false` in `items.toml` until a human or
+  questionnaire and checked against a second copy. **Checkpoint 1.2 must re-verify every
+  item against ipip.ori.org.** Each item has `verified = false` in `items.toml` until a human or
   agent has checked it; flip it to `true` after checking.
 
 ## 2. Response scale
@@ -215,7 +215,7 @@ scoring has a bug.
 ### 7.2 Norms
 
 The `[norms]` values are **provisional estimates** for typical adult IPIP samples on a 1–5
-scale. Optional upgrade in S2: the owner downloads the Open-Source Psychometrics Project
+scale. Optional upgrade in Stage 1: the owner downloads the Open-Source Psychometrics Project
 IPIP-FFM public dataset on their Mac and attaches it. The agent then computes mean and SD for
 exactly the 30 Big-Five items used here (after reverse-keying) and updates `[norms]`. H and B
 keep provisional norms, documented as such.
@@ -230,7 +230,7 @@ contrib_t = W[sorted][t] * z_t
 
 Show the 3 traits with the **largest positive** `contrib_t`. For each, show the trait name,
 the approximate percentile ("higher than ~78 % of people"), and a one-sentence house link
-from `data/content.toml` (written in S4). If fewer than 3 contributions are positive, fill
+from `data/content.toml` (written in checkpoint 2.1). If fewer than 3 contributions are positive, fill
 the rest with the house's "you might also recognise…" line instead of negative statements.
 
 ### 8.2 Tone rules (NFR-U1)
@@ -275,7 +275,7 @@ the rest with the house's "you might also recognise…" line instead of negative
 - Jonason, P. K., & Webster, G. D. (2010). The dirty dozen: A concise measure of the Dark Triad. *Psychological Assessment, 22*(2), 420–432. (Considered and rejected; see §11.2.)
 - Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. *Assessment, 21*(1), 28–41.
 - Knitter, L. A., Hoffmann, J., Eid, M., & Koch, T. (2025). Measuring the dark triad: A meta-analytical SEM study of two prominent short scales. *Frontiers in Psychology, 15*, 1469970. https://doi.org/10.3389/fpsyg.2024.1469970
-- *A critical review of the Short Dark Triad (SD3)* — University of Birmingham, peer-reviewed article (full citation to be completed in S2): recommends caution in interpreting SD3 scores.
+- *A critical review of the Short Dark Triad (SD3)* — University of Birmingham, peer-reviewed article (full citation to be completed in checkpoint 2.4): recommends caution in interpreting SD3 scores.
 - Lee, K., & Ashton, M. C. (2005). Psychopathy, Machiavellianism, and narcissism in the Five-Factor Model and the HEXACO model of personality structure. *Personality and Individual Differences, 38*, 1571–1582. (Direction of the provisional H/A–Dark Triad correlations.)
 
 
@@ -296,7 +296,7 @@ UI must never claim otherwise. The design follows the FTC's "neutral age screen"
 - **Under 18 → straight into the Standard quiz, with no message.** That avoids an "access denied"
   screen that invites a retry with a different year.
 - **18+ → version-choice screen** (FR-22): *Standard* (40 items, ≈ 7 min) or *Extended* (67 items,
-  ≈ 12 min) with the content notice in §11.7. Standard is the visually primary option.
+  ≈ 12 min) with the content notice in §11.8. Standard is the visually primary option.
 - Reject implausible input with a 400 re-render: year outside `[Y_now − 120, Y_now]`, or a future
   month.
 - **Data handling (FR-27):** month and year are used inside the single `POST /start` request to
@@ -318,19 +318,19 @@ UI must never claim otherwise. The design follows the FTC's "neutral age screen"
   **rough, subclinical indicators** and are not validated for any applied use.
 - **All 27 items are kept verbatim**, including P26, which is about casual sex. Dropping items would
   break comparability with the published scale. This content is disclosed on the consent screen
-  (§11.7).
+  (§11.8).
 - **Licence:** the SD3 is free for research use with attribution, but it is **not** public domain
   the way IPIP is. Private repo: fine with attribution. **Public release: written permission from the
   authors is required** (release blocker RB-1).
 - Known overlap: N11 "I hate being the center of attention." (reverse-keyed) nearly duplicates IPIP
   item E5. Both are kept. This mild redundancy is documented as a limitation.
 - Item texts in `data/items.toml` → `[[dark_items]]` were taken from the PsyToolkit reproduction
-  (2026-11-30). **S2 must verify them against the authors' original** (Paulhus lab measures page).
+  (2026-11-30). **Checkpoint 1.2 must verify them against the authors' original** (Paulhus lab measures page).
 
 ### 11.3 Administration
 
 - The SD3 block comes **after** the 40 Standard items, as one contiguous block of 27 in the
-  published order. It is preceded by an interlude card (§11.7 copy, 04 §4.2a). Keeping the first 40
+  published order. It is preceded by an interlude card (copy in `items.toml [dark]`, layout in 04 §4.2). Keeping the first 40
   identical across modes means Standard and Extended trait scores for E…B are directly comparable.
 - The SD3 uses its own **agreement** scale (not the IPIP accuracy scale): 1 Disagree strongly ·
   2 Disagree · 3 Neither agree nor disagree · 4 Agree · 5 Agree strongly.
@@ -411,7 +411,7 @@ loyalty).
 - `strong` (`z_DT ≥ 1`): "The Hat would keep a careful eye on you." (all 9.4 %; Slytherin 31 %, Hufflepuff 0 %)
 
 Copy for each house × intensity (4 × 3 + Gryffindor variant × 3 = 15 snippets) goes in
-`data/content.toml [shadow]`, written in S4.
+`data/content.toml [shadow]`, written in checkpoint 2.1.
 
 ### 11.8 Extended-mode content rules (exceptions to §8.2)
 

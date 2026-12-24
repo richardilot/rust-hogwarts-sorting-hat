@@ -13,22 +13,30 @@ It is an unofficial fan project, kept in a private repo.
   `docs/plan/STATUS.md`.
 - Science data: `data/items.toml`, `data/scoring.toml`. Item texts are verbatim IPIP. Never
   reword them. Changing item `order` or count requires bumping the result-code VERSION.
-- Progress and hand-off: `docs/plan/STATUS.md`. Update it at the end of every session.
+- Progress: `docs/plan/PROGRESS.md` is the save file (exact next action). `docs/plan/STATUS.md` holds
+  stages, decisions, blockers and defects.
 
-## How to work a stage
-1. Read `STATUS.md`, then your stage in `05-stages.md`, then only the docs it references.
-2. Do only that stage's scope. Stop and ask if the plan is ambiguous; don't redesign.
-3. Follow the owner's standing instructions about asking before changing files.
-4. Dev loop: build and test in the **cloud workspace** (the Mac-linked shell has no Rust).
-   See `03-architecture.md` §7.
-5. Before finishing: `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
+## When the owner says "Continue the Rust Sorting Hat project"
+This one prompt both starts and resumes work. Follow `docs/plan/05-stages.md` §2:
+1. Pre-flight: find the unmerged `stage/*` branch (the live `PROGRESS.md` is there, not on `main`),
+   read it, run the tests, prove that saving works.
+2. Carry on from "Next action" through **all** remaining checkpoints of the stage. Do not stop between
+   checkpoints for approval or to report.
+3. Save at every checkpoint and before every long step. A usage limit can cut the session off without
+   warning, and Claude cannot see it coming.
+4. Starting a stage is the owner's permission to edit files on that stage's branch, so do not ask file
+   by file. Log small decisions in `PROGRESS.md`. Stop only for the blockers listed in 05 §2.4.
+5. Finish with one pull request, then stop. Never push to `main`, and never merge.
 
-## Co-programming (check STATUS.md → Co-programming)
-When it is ON, modules marked 👤 are written by the owner, who is learning Rust. Never write their function bodies.
-Scaffold signatures, doc comments, `todo!()` bodies and failing tests, then review the owner's code (explain, suggest)
-without rewriting it unless asked. Keep explanations beginner-friendly but precise.
+Outside a stage (planning, reviews, one-off questions), ask before changing files, as usual.
+
+## The `learn` branch
+Four modules are Rust exercises for the owner (05 §7). On `main` and `stage/*`, write them normally and
+keep them very readable. On `learn`, **never write their function bodies**: explain, hint and review.
 
 ## Code rules
+- Before every checkpoint save:
+  `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
 - `#![forbid(unsafe_code)]`. No `unwrap()`/`expect()` on request paths. Use `AppError`.
 - `src/domain` must not import axum or askama (pure, testable, benchmarkable).
 - No inline `<script>`/`style=""` (strict CSP). No third-party network requests from pages.
@@ -48,5 +56,5 @@ without rewriting it unless asked. Keep explanations beginner-friendly but preci
   franchise fonts. Original art only.
 - Always keep the "for fun, not a diagnosis" disclaimer.
 
-## Commands (after S1)
+## Commands (after checkpoint 1.1)
 `just run` · `just test` · `just lint` · `just bench` · `just calibrate` · `just docker`

@@ -16,7 +16,7 @@
 | Current date (age gate) | `time` (UTC `OffsetDateTime::now_utc()`), used **only in the web layer** | latest | FR-21; the domain `is_adult()` takes the date as a parameter so it stays pure and testable |
 | Tests/bench | `criterion`, `proptest`, `tower` (util, for `oneshot`) | 0.8 / 1.12 / 0.5 | NFR-P1, property tests, HTTP tests |
 
-Add dependencies with `cargo add` at S1, so the newest compatible versions are resolved.
+Add dependencies with `cargo add` at checkpoint 1.1, so the newest compatible versions are resolved.
 Commit `Cargo.lock`, since this is a binary crate. The spike's 3.9 MB "hello" release binary
 confirms NFR-P4 is realistic.
 
@@ -38,7 +38,7 @@ Cargo.toml
 build.rs                      (optional) compute asset content hashes for cache-busting
 data/items.toml               ← embedded with include_str!
 data/scoring.toml
-data/content.toml             ← house & trait copy (written in S4)
+data/content.toml             ← house & trait copy (written in 2.1)
 src/
   main.rs                     bootstrap: tracing, config, bind, serve, graceful shutdown
   lib.rs                      #![forbid(unsafe_code)]; pub mod domain; pub mod web;
@@ -186,24 +186,19 @@ style the indicators in `app.css`.
 
 ## 7. Development loop (important for Claude sessions)
 
-Findings from the planning session:
-- The owner's Mac-linked shell (`device_bash`) has **no Rust toolchain and cannot download
-  rustup** (proxy 403).
-- The **cloud workspace** has Rust 1.97 stable and can reach crates.io and npm.
+- **Build, test and commit in the cloud workspace.** It has Rust 1.97 stable and reaches crates.io and
+  npm (re-checked 2026-12-23). The owner's Mac-linked shell has no Rust and cannot download it.
+- **Save and resume** exactly as described in `05-stages.md` §2. One branch and one pull request per
+  stage: `stage/1-playable-quiz`, `stage/2-finished-app`, `stage/3-release`, `stage/4-docs`.
+- **With GitHub:** attach the private repo with push access and push at every save. The owner must
+  first connect GitHub in the claude.ai settings and give the Claude GitHub App access to the repo.
+- **Without GitHub:** use the bundle fallback in `05-stages.md` §2.3. To get the code from the Mac, tar
+  the project folder and stage the tarball. Never put `target/` in the project folder.
+- **Performance numbers (checkpoint 3.6) must be measured on the owner's Mac.** Rust comes from the
+  official installer at https://rustup.rs (the Homebrew formula no longer provides `rustup-init`),
+  and the tools from `brew install just oha hyperfine`. Cloud numbers are only indicative.
 
-Therefore:
-- **Preferred (after the owner pushes to GitHub):** each Sonnet stage attaches the private
-  repo (`add_repo`, push access), clones it into the cloud workspace, builds and tests there,
-  then pushes a branch `stage/Sx-<name>` and opens a PR. The owner reviews, merges and runs it
-  locally (that's the waterfall gate).
-- **Fallback (before GitHub exists):** tar the project folder via `device_bash`, stage the
-  tarball to the cloud workspace, build there, then copy changed files back with
-  `device_commit_files`. Never put `target/` in the project folder.
-- **Performance numbers (S6) must be measured on the owner's Mac.** Install Rust with
-  `brew install rustup && rustup-init`, plus `brew install oha hyperfine`. Cloud numbers are
-  only indicative.
-
-## 8. Deployment (S6)
+## 8. Deployment (checkpoint 3.2)
 
 - `Dockerfile`: `rust:1-bookworm` builder → `gcr.io/distroless/cc-debian12` runtime. Final
   image under 30 MB, runs as a non-root user, `EXPOSE 3000`, `HEALTHCHECK` via

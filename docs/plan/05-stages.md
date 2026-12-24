@@ -1,188 +1,317 @@
-# 05 — Implementation & Documentation Stages
+# 05 — Stages
 
-Each stage is meant to fit **one fresh chat session**, which protects the 5-hour and weekly
-limits. Start a **new chat per stage**, attach the repo (or project folder), and paste the
-prompt. Size: **S** ≈ small, **M** ≈ medium, **L** ≈ large. L stages have an "a/b" split
-point if a session runs long.
+Four large stages. Each one starts with a single prompt, runs through its checkpoints without
+stopping, and ends in one pull request. A stage may span several sessions and several 5-hour
+windows: checkpoints make that safe. Decision record: ADR-002 in `STATUS.md`.
 
-Every stage ends the same way:
-1. Run the exit checks.
-2. Update `docs/plan/STATUS.md`: set the stage to `awaiting sign-off`, list deviations and
-   open questions.
-3. Commit or PR per the dev loop in `03-architecture.md` §7. Commit message: `S<n>: <summary>`.
+## 1. Overview
+
+| Stage | Result | Model · effort | Checkpoints |
+|---|---|---|---|
+| **1 · Playable quiz** | The whole quiz works in a browser, age gate to sorted house, with plain styling | Opus 5.6 · Low | 1.1–1.8 |
+| **2 · Finished app** | Result pages, Shadow Side, about page, full visual theme | Opus 5.6 · Medium | 2.1–2.7 |
+| **3 · Release** | Hardening, Docker, conformance suite, benchmarks, verification, `v1.0.0` | Opus 5.6 · Medium | 3.1–3.6 |
+| **4 · Documentation** | README and technical docs | Haiku 5.5 · Medium | 4.1–4.4 |
+
+Stage 1 runs at Low because its tests catch mistakes. If a session reports a checkpoint as stuck, resume
+it at Medium. If usage limits get tight, Stages 2 and 3 can drop to Low too (ADR-003). The plan does not
+depend on the model: any session can pick up from `PROGRESS.md`.
+
+**The one prompt, used to start and to resume:**
+
+```
+Continue the Rust Sorting Hat project.
+```
+
+It works in the same chat or in a new one. In a new chat, attach the GitHub repo first (or, without
+GitHub, the project folder) and choose the model from the table.
+
+**Sign-off:** merging a stage's pull request and sending the prompt again is the owner's sign-off on
+that stage. For Stage 1, sending the prompt is the sign-off on the design. No box needs ticking by
+hand: the next session records the sign-off in `STATUS.md`.
 
 ---
 
-## Implementation — Claude Sonnet 5.5
+## 2. How a stage runs
 
-### S1 · Scaffold, tooling & CI — size S · effort Medium
-**Scope:** `cargo init --name rust_sorting_hat` (edition 2024); `cargo add` the dependencies
-from 03 §1; release profile; the `lib.rs`/`main.rs` split; `config.rs`; the router with
-`/healthz` and a placeholder `/`; a minimal `base.html` and `index.html`; rust-embed static
-serving with cache headers; the security-header layer (03 §5); tracing; graceful shutdown;
-`.github/workflows/ci.yml` (fmt, clippy `-D warnings`, test, `build --release`); a `justfile`
-with `run`, `dev`, `test`, `lint`, `bench`, `calibrate` and `docker` recipes.
-**Exit:** `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test` is
-green; an HTTP test asserts `/healthz` = 200 and that the CSP header is present on `/`;
-the release binary size is recorded in STATUS.
-**Covers:** FR-18, NFR-Q1, NFR-Q2, NFR-S2 (partial), C-01, C-02.
+### 2.1 Pre-flight (start of every session, first or resumed)
 
-### S2 · Domain core: data, scoring, code, calibrator — size L · effort High · 👤 co-programming (split: S2a = data+scoring, S2b = code+calibrator+bench, S2c = Extended mode 02 §11)
-**Co-programming (if ON in STATUS.md):** `age.rs`, `stats.rs`, `code.rs` and `bin/calibrate.rs` are 👤 owner-written.
-For those, deliver signatures + doc comments + `todo!()` bodies + complete failing tests, and then review the owner's
-implementation (see STATUS.md → Co-programming). All other S2 work proceeds normally. The S2 exit checks are met only once
-the owner's modules pass.
-**Scope:**
-- `domain/data.rs` + `Domain::validate()` (03 §3); embed `data/*.toml` with `include_str!`.
-- **Verify all 40 item texts** against ipip.ori.org (WebFetch). Fix any wording, set
-  `verified = true`, and note sources in STATUS. If the site is unreachable, leave
-  `verified = false` and flag it for the owner.
-- `scoring.rs`, `stats.rs`, `explain.rs` exactly per 02 §§3–5, 8.1.
-- `code.rs`: result code + quiz-state parsing per 02 §6.
-- `src/bin/calibrate.rs` per 02 §7.1. Run it, paste the offsets into `scoring.toml`, and
-  check it reproduces the planning figures (shares 25 ± 1 %, hatstall ≈ 10 %, median top
-  match ≈ 70 %).
-- `benches/scoring.rs` (criterion): decode → score → explain.
-- **S2c (Extended, 02 §11):** `mode.rs`, `age.rs` (pure `is_adult`); parse `[[dark_items]]` and
-  `[extended.*]`; 10-trait scoring; code v2 (`u128` + `u64`); Dark Triad scores and Shadow
-  (intensity, Borrowed-Courage variant); `calibrate --mode extended` must reproduce 02 §11.4;
-  **verify the 27 SD3 texts against the authors' original**; bench both modes.
-**Tests (minimum):** golden vectors — (a) all answers 3, choice 0, where every item mean is
-3 and z = (3−μ)/σ, with the expected house hand-computed in the test comment; (b) a
-max-Bravery/Extraversion vector → Gryffindor; (c) a max-A/H vector → Hufflepuff; (d) a
-max-O vector → Ravenclaw; (e) a min-H/min-A vector → Slytherin. Also: reverse-keying
-correctness per item; a proptest code round-trip; decode rejects every malformed class;
-the Hatstall rule with a preferred house in and out of the top 2; the straight-lining guard (02 §5a: `NEUTRAL` flags it, `EAGLE` doesn't); a calibration share test
-(100k samples, 20–30 %); a softmax sum = 100 ± 0.01.
-**Exit:** all tests green; the bench median is recorded (cloud, indicative); the calibrator
-runtime for 1M samples is recorded (NFR-P9).
-**S2c tests:** `is_adult` boundaries (17y11m, current birth month = not adult, 18y1m, year bounds);
-the 5 reverse-keyed SD3 items; v2 round-trip and rejection (`dark_value ≥ 5^27`); v1 codes still
-decode as Standard; Extended golden vectors `X_SERPENT` → Slytherin + `strong`, `X_BADGER` →
-Hufflepuff + `faint`; Shadow never changes `sorted` (property test: Shadow on/off yields the same
-house); the extended calibration share test.
-**Covers:** FR-03, FR-06, FR-07, FR-09, FR-10, FR-20, FR-24, NFR-P1, NFR-P9, NFR-Q3, C-03.
+1. Get the code. With GitHub: clone, `git fetch --all`, and look for an unmerged `stage/*` branch.
+   If there is one, check it out. If not, branch from `main` as `stage/<n>-<name>`.
+   Without GitHub: see §2.3.
+2. Read `PROGRESS.md` **on that branch**, then `STATUS.md`, then the current checkpoint below and
+   only the plan sections it references.
+3. Once a crate exists, run
+   `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
+   Trust the results over the notes: if a ticked checkpoint fails, untick it and repair it first.
+4. Prove that saving works **before** writing code: push the branch, or test the fallback in §2.3. If
+   neither works, stop and tell the owner, because work could not survive a cut-off.
+5. Add a line to the resume log, then continue from "Next action".
 
-### S3 · Quiz flow (HTMX + no-JS) — size M · effort High
-**Scope:** `start.html` + `version.html` and `GET/POST /start`, `POST /start/version` (age gate,
-FR-21/22/27); the same-origin POST guard (NFR-S4); `_interlude.html` and the Extended item flow
-(FR-23); `quiz.html`, `_question.html`; handlers `GET /quiz`, `POST /quiz/answer`,
-`POST /quiz/back`; vendor `htmx.min.js` 2.0.11 (via `npm pack htmx.org@2.0.11`) plus its
-license; the CSP-safe htmx meta config (03 §5); `app.js` (keys 1–5, Backspace = back, focus
-management after swap); `HX-Redirect` / 303 at the end; strict validation → `AppError`
-(400). Styling: semantic HTML with **minimal** CSS only. The theme comes in S5.
-**Tests (age gate):** under-18 → Standard item 1 with no adult wording in the HTML; 18+ →
-version page; invalid month/year → 400; **a log-capture test asserts `bm`/`by` values never appear
-in tracing output**; a cross-site POST (`Sec-Fetch-Site: cross-site`) → 403; a full 68-answer
-Extended walk → a 35-char v2 code.
-**Tests:** a full 41-answer walk with plain POSTs reaches `/r/{code}` and the code decodes
-to the same answers; the same walk with `HX-Request: true` gets fragments and
-`HX-Redirect`; back navigation pre-selects the previous answer; invalid `a`/`v`/`c` → 400;
-bodies over 4 KB rejected.
-**Exit:** tests green; a manual no-JS run in a browser is described in STATUS.
-**Covers:** FR-02, FR-04, FR-05, FR-06, FR-13, FR-14, FR-15, FR-17 (quiz), FR-21, FR-22, FR-23, FR-27, NFR-S1, NFR-S3, NFR-S4.
+### 2.2 Saving
 
-### S4 · Results, explanations, about & content — size L · effort High (split: S4a = result page + SVG, S4b = content.toml + about + errors)
-**Scope:** `data/content.toml`: per house a tagline, a 2-paragraph description, strengths,
-a gentle watch-out, and "also recognise" lines; per trait a plain-language meaning plus
-high/low phrasing plus a house-link sentence for each house with non-zero weight; Hat
-"thinking" lines keyed by top trait, plus Hatstall lines. Also `result.html` with match bars,
-the radar SVG (`web/svg.rs`), the reasons, the second house, the breakdown `<details>`
-(FR-11), share and retake; `about.html` (04 §4.4, citations from 02 §10); themed
-`error.html` 400/404/500.
-**Extended content (S4b):** `content.toml [dark]` (M/N/P meanings) and `[shadow]` (15 snippets:
-4 houses + the Gryffindor variant, × 3 intensities) per 02 §11.7–11.8; `_dark_triad.html`,
-`_shadow.html`; `/about` adds an "Extended Sorting" section (instrument, licence, 11.9
-limitations, "Lore, not science"). The content-lint test runs **per mode**: Standard copy keeps the
-full banned list; Extended copy may contain the construct names but never `evil`, `blood`, `pure-blood`,
-`mudblood` or a character name.
-**Content rules:** follow 02 §8.2 strictly. Add a unit test that fails if `content.toml`
-contains any of: `psychopath`, `narcissis`, `manipulat`, `evil`, `dark triad`, `neurotic`.
-Original text only, with no book or film quotes.
-**Tests:** the golden codes from S2 render the expected house name, 4 bars and 7 radar
-points; a Hatstall code shows the callout; the `NEUTRAL` code shows the low-confidence notice (FR-20); a bad code → themed 400; `/about` contains all 3
-study citations and the disclaimer.
-**Covers:** FR-08, FR-10, FR-11, FR-12, FR-16, FR-17, FR-25, FR-26, NFR-U1, NFR-E1.
+Claude cannot see how much of a usage limit is left, so nothing may depend on stopping neatly.
+**Save early, not at the end.**
 
-### S5 · Visual theme & accessibility — size L · effort High (split: S5a = tokens, fonts, cards, buttons, landing+quiz; S5b = result ceremony, sigils, hat, responsive & a11y pass)
-**Scope:** everything in `04-ui-design.md`. Fonts via `npm pack @fontsource/cinzel`,
-`@fontsource/cormorant-garamond` and `@fontsource/cormorant-sc`: copy the Latin woff2 files
-and the OFL license into `static/fonts/`. Original SVG art (hat, 4 sigils, stars, favicon).
-CSS-only candles and ceremony. View-transition card swaps. Reduced-motion. House palettes.
-**Visual check:** if headless Chromium can run in the cloud workspace, render screenshots
-at 390 px and 1440 px for `/`, `/quiz`, item 41, a result per house, and `/about`, then send
-them to the owner. Otherwise ask the owner to run `just run` on the Mac and share
-screenshots before closing the stage.
-**Exit:** the 04 §5 checklist is ticked with evidence; the 04 §6 page-weight table is filled
-with measured sizes; still no inline scripts or styles (CSP unchanged).
-**Covers:** NFR-A1, NFR-A2, NFR-A3, NFR-P7, NFR-P8 (pre-check), 00 §6.
+- **Checkpoint save:** when "Done when" is true, one commit contains the code, the ticked box and the
+  updated "Now" table. Message `1.3: <summary>`. Push it at once.
+- **Work-in-progress save:** after each finished module or template, and before any long step (a big
+  refactor, a long build, a batch of screenshots), commit and push as `wip 1.3: <summary>`. Failing
+  tests are allowed in a `wip` commit; list them under "Failing or unfinished".
+- **"Next action" is always one concrete instruction,** for example "write `decode_v2` in
+  `src/domain/code.rs`; test `v2_rejects_overflow` is failing". Update it in every save.
+- A cut-off therefore costs at most the work since the last push.
 
-### S6 · Hardening, Docker, performance & conformance — size M · effort Medium
-**Scope:** an audit pass for `unwrap`/`expect` on request paths; `TimeoutLayer`; ETag and
-immutable cache with hashed asset URLs (`build.rs` or startup hash); a `--healthcheck` CLI
-flag; `Dockerfile` (03 §8) plus `.dockerignore`; optional OG images (FR-19);
-`scripts/bench.sh` that runs criterion, `oha` on `/r/{golden-code}` and
-`/quiz/answer`, `hyperfine` cold start, and records binary size and RSS; a
-`docs/perf-report.md` template (machine, OS, rustc, commit, date, table vs NFR-P1–P9).
-**Conformance suite (NFR-Q4):** `conformance/fixtures/*.json` (every golden vector from 06 §2: answers → expected traits,
-affinities, house, hatstall, low_effort, shadow, code) generated by a small Rust bin; `conformance/http/*.hurl` (or an
-equivalent stack-neutral runner) covering every route in 03 §4, headers and error cases; `just conformance URL=…` runs it
-against any server. The Rust server must pass 100 %. This is the contract any Node/PHP port must also pass before it is
+### 2.3 Without GitHub
+
+Without push access, commits stay in the cloud workspace. That survives a 5-hour limit in the **same
+chat**, but it is not a safe long-term copy, and a new chat cannot see it. So at every checkpoint
+save, also put a complete copy outside the workspace:
+
+1. `git bundle create stage-<n>.bundle --all`
+2. If the owner's Mac is connected, write it to `tmp/stage-<n>.bundle` in the project folder,
+   replacing the previous one. (`tmp/` must be git-ignored; checkpoint 1.1 adds it if missing.)
+3. If the Mac is not connected, send the bundle in the chat instead.
+
+To resume from a bundle: `git clone stage-<n>.bundle`, then check out the stage branch. When GitHub
+becomes available, push the branch and stop making bundles.
+
+The Mac-linked shell has no Rust and may refuse to delete files, which breaks `git commit` there.
+Build and commit in the cloud workspace only.
+
+### 2.4 Deciding without asking
+
+Starting a stage gives permission to create and edit files **on that stage's branch**, so do not ask
+file by file. Never push to `main`, and never merge.
+
+- **Small choices** (names, layout details, an equivalent crate feature): choose, log it in
+  `PROGRESS.md`, move on.
+- **Non-blocking questions:** log the question, take the most conservative option, move on.
+- **Stop and ask only when** the plan contradicts itself on scoring, privacy, IP or content rules; a
+  stack component would have to be swapped; a requirement cannot be met; or something would cost
+  money, delete the owner's work or make anything public.
+- **If the same check fails three times,** write down what was tried, continue with any checkpoint
+  that does not depend on it, and report it. Never weaken or delete a test to get past it.
+
+### 2.5 Closing a stage
+
+Run all exit checks. Update `STATUS.md` (stage row, session log, deviations). Open one pull request
+that lists: what works now, how to try it locally, decisions made without asking, open questions.
+(Without GitHub, send the same summary in the chat with the final bundle.) Then stop. Do not start
+the next stage.
+
+---
+
+## 3. Stage 1 · Playable quiz
+
+**1.1 Scaffold & CI.** `cargo init --name rust_sorting_hat` (edition 2024); dependencies from 03 §1
+with `cargo add`; release profile; `lib.rs`/`main.rs` split; `config.rs`; router with `/healthz` and
+a placeholder `/`; minimal `base.html` and `index.html`; rust-embed static serving with cache
+headers; security-header layer (03 §5); tracing; graceful shutdown; `.github/workflows/ci.yml` (fmt,
+clippy `-D warnings`, test, `build --release`); a `justfile` with `run`, `dev`, `test`, `lint`,
+`bench`, `calibrate`, `docker`.
+*Done when:* the three quality commands pass; an HTTP test asserts `/healthz` = 200 and the CSP
+header on `/`; the release binary size is recorded in `STATUS.md`.
+*Covers:* FR-18, NFR-Q1, NFR-Q2, NFR-S2 (partial), C-01, C-02.
+
+**1.2 Data loading, validation, item-text verification.** `domain/model.rs`, `domain/data.rs`,
+`Domain::validate()` (03 §3) for both modes; embed `data/*.toml` with `include_str!`. Verify the 40
+IPIP texts against ipip.ori.org and the 27 SD3 texts against the authors' original. Correct any
+wording, set `verified = true`, note the sources. If a source is unreachable, leave
+`verified = false`, log it as a question, and continue.
+*Done when:* validation tests pass, including broken-data cases; every item is verified or listed.
+*Covers:* FR-03, NFR-Q3, C-03.
+
+**1.3 Standard scoring.** `scoring.rs`, `stats.rs` (🎓), `explain.rs` exactly per 02 §§3–5a and 8.1.
+*Done when:* the golden vectors in 06 §2 give the expected house and match % (±0.5 points);
+`NEUTRAL` sets `low_effort` and `EAGLE` does not; reverse-keying is tested per item; the Hatstall
+rule is tested with the preferred house inside and outside the top 2; softmax sums to 100 ± 0.01.
+*Covers:* FR-06, FR-07, FR-10, FR-20.
+
+**1.4 Result codes & quiz state.** `code.rs` (🎓): v1 and v2 encode/decode, quiz-state parsing (02 §6,
+§11.5).
+*Done when:* proptest round-trips pass for v1 and v2; every malformed class is rejected (length,
+version, choice, `≥ 5^40`, `dark_value ≥ 5^27`); v1 codes decode as Standard.
+*Covers:* FR-09, FR-24 (codes).
+
+**1.5 Extended scoring & age rule.** `mode.rs`; `age.rs` (🎓); 10-trait scoring; Dark Triad scores;
+Shadow intensity and the Borrowed Courage variant (02 §11).
+*Done when:* `is_adult` boundaries pass (17y11m, current birth month = not adult, 18y1m, year
+bounds); the 5 reverse-keyed SD3 items are tested; `X_SERPENT`, `X_BADGER` and `X_LION_BORROWED`
+match 06 §2; a property test shows Shadow never changes the sorted house.
+*Covers:* FR-24.
+
+**1.6 Calibrator & scoring benchmark.** `src/bin/calibrate.rs` (🎓) for both modes (02 §7.1, §11.4);
+write the generated offsets to `scoring.toml`; `benches/scoring.rs` for both modes.
+*Done when:* the output reproduces the planning figures in 02 §7.1 and §11.4 within sampling error;
+100k-sample share tests stay in 20–30 %; the bench median and the 1M-sample runtime are recorded
+(cloud figures, indicative only).
+*Covers:* NFR-P1, NFR-P9.
+
+**1.7 Age gate & Standard quiz flow.** `start.html`, `version.html`, `GET/POST /start`,
+`POST /start/version`; same-origin POST guard; `quiz.html`, `_question.html`; `GET /quiz`,
+`POST /quiz/answer`, `POST /quiz/back`; vendored HTMX with its license and the CSP-safe config
+(03 §5); `HX-Redirect`/303 at the end; strict validation through `AppError`. Semantic HTML with
+minimal CSS only.
+*Done when:* a 41-answer walk works with plain POSTs and with `HX-Request`; back pre-selects the
+previous answer; an under-18 date leads straight to item 1 with no adult wording in the HTML; bad
+input gives 400; a body over 4 KB is rejected; a cross-site POST gives 403; **a log-capture test
+proves `bm` and `by` never appear in tracing output.**
+*Covers:* FR-02, FR-04, FR-05, FR-13, FR-14, FR-17 (quiz), FR-21, FR-22, FR-27, NFR-S1, NFR-S3, NFR-S4.
+
+**1.8 Extended flow, plain result page, `learn` branch, stage close.** `_interlude.html` and the
+Extended item flow; `app.js` (keys 1–5, Backspace, focus after swap); the landing copy (FR-01); a
+**plain** `/r/{code}` page with the house name, the four match percentages and the disclaimer, so the
+quiz is playable end to end. After the exit checks pass, create the `learn` branch (§7).
+*Done when:* a 68-answer Extended walk yields a 35-character v2 code; `/r/{code}` shows the expected
+house for each golden vector; the no-JS walk passes in a real or headless browser; `learn` is saved.
+*Covers:* FR-01, FR-15, FR-23.
+
+---
+
+## 4. Stage 2 · Finished app
+
+**2.1 Written content & content lint.** `data/content.toml`: per house a tagline, a 2-paragraph
+description, strengths, a gentle watch-out and "also recognise" lines; per trait a plain meaning,
+high/low phrasing, and a link sentence for each house with a non-zero weight; the Hat's thinking
+lines and Hatstall lines; `[dark]` meanings; `[shadow]` (15 snippets: 4 houses plus the Gryffindor
+variant, × 3 intensities). Follow 02 §8.2 and §11.8 strictly. Original text only.
+*Done when:* the lint test passes **per mode**. Standard copy contains none of `psychopath`,
+`narcissis`, `manipulat`, `evil`, `dark triad`, `neurotic`. Extended copy may name the constructs but
+never contains `evil`, `blood`, `pure-blood`, `mudblood` or a character name.
+*Covers:* NFR-U1.
+
+**2.2 Standard result page.** `result.html`: match bars, radar SVG (`web/svg.rs`), top-3 reasons,
+second house, Hatstall callout, low-confidence notice, breakdown `<details>`, share and retake.
+*Done when:* golden codes render the expected house, 4 bars and 7 radar points; a Hatstall code shows
+the callout; the `NEUTRAL` code shows the notice.
+*Covers:* FR-08, FR-10, FR-11, FR-16, FR-20.
+
+**2.3 Extended result panels.** `_dark_triad.html`, `_shadow.html` (02 §11.6–11.7).
+*Done when:* Extended codes show both panels with "not a diagnosis" and "Lore, not science", and the
+right shadow per golden vector; Standard codes show neither.
+*Covers:* FR-25, FR-26, NFR-E1.
+
+**2.4 About & error pages.** `about.html` (04 §4.4; citations from 02 §10, including the full citation
+still missing for the SD3 critical review); the Extended section with 02 §11.9; themed 400/404/500.
+*Done when:* `/about` contains the 3 house studies, the DSM-5 note, the limitations and the IP
+disclaimer; a bad code gives a themed 400.
+*Covers:* FR-12, FR-17.
+
+**2.5 Theme: foundations, landing, age gate, quiz.** Tokens, self-hosted fonts (`npm pack` of
+`@fontsource/cinzel`, `@fontsource/cormorant-garamond`, `@fontsource/cormorant-sc`, with the OFL
+license), night sky, candles, parchment card, rune scale, progress ribbon, wax-seal button
+(04 §§2–4.2).
+*Done when:* those screens are screenshotted at 390 px and 1440 px and inspected; CSP is unchanged.
+
+**2.6 Theme: reveal, hat, sigils, house palettes.** Original SVG hat and four abstract sigils,
+favicon, reveal ceremony, banner, all result sections, midnight parchment for the SD3 block, Shadow
+Side card (04 §§3–4.3).
+*Done when:* one result per house plus one Extended result is screenshotted and inspected.
+*Covers:* 00 §6.
+
+**2.7 Responsive, accessibility, screenshots, stage close.** The 04 §5 checklist with evidence;
+reduced motion; contrast per house palette; the 04 §6 page-weight table with measured sizes. Send
+the final screenshots to the owner. If no headless browser can run, say so and ask the owner to
+check locally before merging.
+*Done when:* the checklist is ticked with evidence and all tests still pass.
+*Covers:* NFR-A1, NFR-A2, NFR-A3, NFR-P7, NFR-P8 (pre-check).
+
+---
+
+## 5. Stage 3 · Release
+
+**3.1 Hardening.** Audit `unwrap`/`expect` on request paths; `TimeoutLayer`; ETag and immutable
+caching with hashed asset URLs; `--healthcheck` flag; optional OG images (FR-19).
+*Done when:* the audit is clean and header, cache and timeout tests pass.
+*Covers:* NFR-Q2, NFR-S2, NFR-S3, FR-19.
+
+**3.2 Docker.** `Dockerfile` (03 §8) and `.dockerignore`.
+*Done when:* the image builds and its healthcheck passes. If Docker is unavailable in the cloud
+workspace, build it in CI instead.
+
+**3.3 Conformance suite (NFR-Q4).** `conformance/fixtures/*.json` (every golden vector: answers →
+traits, affinities, house, hatstall, low_effort, shadow, code), generated by a small Rust binary;
+`conformance/http/*.hurl` or an equivalent stack-neutral runner covering every route, header and error
+case; `just conformance URL=…`.
+*Done when:* the Rust server passes 100 %. Any Node or PHP port must also pass before it is
 benchmarked.
-**Owner step:** run `scripts/bench.sh` on the Mac and paste the numbers into the report.
-**Exit:** the Docker image builds and passes its healthcheck; the perf report has real Mac
-numbers; every NFR-P is marked pass or fail.
-**Covers:** NFR-P1–P9, NFR-S2, NFR-S3, NFR-Q2, NFR-Q4, FR-19.
 
-### S7 · Verification (waterfall test phase) — size M · effort High
-**Scope:** execute `06-test-plan.md` end-to-end; fill in the traceability matrix with
-test names and results; run Lighthouse (owner, on the Mac) and record it; **fix defects
-only**, with no new features (new ideas go to change requests in STATUS); tag `v1.0.0`.
-**Exit:** all M requirements pass, the owner signs off, and the tag is pushed.
+**3.4 Benchmark script & performance report.** `scripts/bench.sh` (criterion, `oha`, `hyperfine`,
+binary size, RSS) and `docs/perf-report.md` with the methodology: machine, OS, rustc, tool versions,
+commit, date, warm-up, concurrency, run count, median, p95, p99, throughput, memory.
+*Done when:* the script runs cleanly in the cloud workspace. Cloud numbers are marked as such.
 
----
+**3.5 Verification & defect fixing.** Execute `06-test-plan.md` end to end and fill in the traceability
+matrix. Fix defects only; new ideas go to change requests.
+*Done when:* every **M** requirement has a passing result or a listed owner check.
 
-## Documentation — Claude Haiku 5.5
-
-Rules for every D stage: **read the actual code and data before writing**, and never
-describe features that don't exist. Keep each file ≤ ~400 lines; split anything longer.
-Use Mermaid for diagrams (GitHub renders it). Link rather than duplicate: the plan docs
-stay the source of truth for requirements.
-
-| Stage | Size / effort | Output |
-|---|---|---|
-| **D1** | S / Medium | `README.md`: what it is, a screenshot placeholder grid, a feature list, quickstart (`just run`, Docker), the performance table copied from `docs/perf-report.md`, the science in 5 bullets with the disclaimer, IP notice, license section (owner picks; suggest MIT for code, plus "IPIP items public domain; fonts SIL OFL; htmx 0BSD"). |
-| **D2** | M / Medium | `docs/technical/architecture.md` (Mermaid module diagram + request sequence for quiz and result), `docs/technical/http-api.md` (every route, params, responses, headers). |
-| **D3** | M / High | `docs/technical/scoring.md` (developer-facing: formulas, worked example with real numbers from a golden test, calibration how-to, how to change items safely and bump the code version) and `docs/science.md` (reader-facing, plain language, can link from `/about`). |
-| **D4** | S / Low–Medium | `CONTRIBUTING.md` (dev loop, stages, commit style, the content rules from 02 §8.2), `CHANGELOG.md` (Keep a Changelog, v1.0.0), `docs/deploy.md` (Docker, env vars, reverse proxy, optional push to a self-hosted Nexus registry). |
+**3.6 Owner measurements, release.** One batch for the owner, on the Mac: run `scripts/bench.sh`, run
+Lighthouse, play the quiz on a phone, paste the results. Then mark every NFR-P pass or fail and open
+the pull request. After the owner merges, the next session tags `v1.0.0`.
+*Covers:* NFR-P1–P9.
 
 ---
 
-## Copy-paste prompts
+## 6. Stage 4 · Documentation
 
-> Tip: start each in a **new chat**, choose the model **and effort** shown in the stage heading (also in STATUS.md),
-> attach the GitHub repo (or the project folder), then paste.
+Rules: **read the real code and data before writing**, and never describe a feature that does not
+exist. Copy worked-example numbers from test output, never from memory. Keep each file under about
+400 lines. Use Mermaid for diagrams. Link to the plan instead of repeating it.
 
-**Sonnet 5.5 — implementation stage (replace `S2` as needed):**
-```
-Implement Stage S2 of the Rust Sorting Hat project.
-1) Read CLAUDE.md, then docs/plan/STATUS.md, then the S2 section of docs/plan/05-stages.md
-   and ONLY the plan sections it references.
-2) Follow the development loop in docs/plan/03-architecture.md §7 (build and test in the cloud
-   workspace; the Mac shell has no Rust).
-3) Do only S2's scope. If the plan is ambiguous or wrong, stop and ask me; do not redesign.
-   Respect STATUS.md → Co-programming: never write bodies of 👤 modules; scaffold + tests + review only.
-4) Finish with the stage's exit checks, update STATUS.md (awaiting sign-off), commit or open a PR,
-   and give me a short summary plus how to verify locally.
-If you are close to running out of session budget, stop at the stage's a/b split point,
-update STATUS.md with exactly where you stopped, and tell me.
-```
+**4.1 README.** What it is, screenshots, features, quickstart (`just run`, Docker), the performance
+table from `docs/perf-report.md` with its methodology link, the science in 5 bullets with the
+disclaimer, the IP notice, licenses (match the repo's `LICENSE`; IPIP public domain, SD3 research use
+with attribution, fonts OFL, htmx 0BSD).
 
-**Haiku 5.5 — documentation stage (replace `D1` as needed):**
-```
-Write documentation stage D1 for the Rust Sorting Hat project.
-Read CLAUDE.md, docs/plan/STATUS.md and the D1 row in docs/plan/05-stages.md.
-Read the actual source code and data files that the document describes before writing anything;
-never document features that do not exist. Keep each file under ~400 lines (split if larger).
-Update STATUS.md when done and summarise what you wrote.
-```
+**4.2 Architecture & HTTP API.** `docs/technical/architecture.md` (module diagram, request sequences)
+and `docs/technical/http-api.md` (every route, parameters, responses, headers).
+
+**4.3 Scoring & science.** `docs/technical/scoring.md` (formulas, a worked example from a golden test,
+calibration how-to, how to change items and bump the code version) and `docs/science.md` for readers.
+
+**4.4 Contributing, changelog, deploy, stage close.** `CONTRIBUTING.md`, `CHANGELOG.md` (v1.0.0),
+`docs/deploy.md` (Docker, environment variables, reverse proxy, optional push to a self-hosted Nexus
+registry).
+
+---
+
+## 7. The `learn` branch 🎓
+
+The owner is learning Rust with four modules. Claude writes working versions in Stage 1, so the build
+never waits. The owner then rewrites them independently, at any pace.
+
+**Creating it (checkpoint 1.8).** Branch `learn` from the finished Stage 1 branch. In the four
+modules, replace each public function body with `todo!()`, remove private helpers that give the
+answer away, and keep signatures, doc comments and tests. Add `docs/learn/README.md` with the
+exercises below, one command per exercise, and hints that do not contain the solution. Confirm that
+the branch compiles and that only tests relying on those modules fail.
+
+| Order | Module | Teaches | Spec |
+|---|---|---|---|
+| 1 | `src/domain/age.rs` | pure functions, comparisons, boundary tests | 02 §11.1 |
+| 2 | `src/domain/stats.rs` | arrays, `f32`, iterators, numeric care | 02 §§3–4 |
+| 3 | `src/domain/code.rs` | `u128`/`u64` maths, base64, error enums, `Result` and `?` | 02 §6, §11.5 |
+| 4 | `src/bin/calibrate.rs` | randomness, Cholesky, performance, optional `rayon` | 02 §7.1, §11.4 |
+
+**Rules.**
+- On `main` and `stage/*` these are ordinary modules. Claude writes and maintains them, and keeps
+  them especially readable, since they double as the reference solution.
+- On `learn`, Claude **never writes the function bodies**. It explains, gives hints and reviews.
+- `learn` is never merged automatically. If the owner wants their version in the app, it goes through
+  a pull request that passes the same tests and benchmarks.
+- `learn` blocks nothing, and no stage waits for it.
+
+---
+
+## 8. Where the old stages went
+
+Older notes and commits may use the previous names.
+
+| Old | New | Old | New |
+|---|---|---|---|
+| S1 | 1.1 | S5 | 2.5–2.7 |
+| S2a, S2b | 1.2–1.4, 1.6 | S6 | 3.1–3.4 |
+| S2c | 1.5 (and parts of 1.4, 1.6) | S7 | 3.5–3.6 |
+| S3 | 1.7–1.8 | D1–D4 | 4.1–4.4 |
+| S4 | 2.1–2.4 | | |

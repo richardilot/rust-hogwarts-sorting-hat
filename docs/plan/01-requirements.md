@@ -98,7 +98,7 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 | C-03 | Item texts are used **verbatim** from published instruments: IPIP (public domain) for Standard, SD3 (research use with attribution) for Extended. No invented "personality" items in scored scales. |
 | C-06 | **Release blockers before any public deployment:** RB-1 SD3 authors' permission; RB-2 review of the age gate against UU PDP / COPPA by someone qualified (see `STATUS.md`). |
 | C-04 | IP guardrails in `00-overview.md` §6. |
-| C-05 | Development happens in Claude sessions in staged chunks (`05-stages.md`). Each stage must fit one working session. |
+| C-05 | Development happens in Claude sessions in staged chunks (`05-stages.md`). A stage may span several sessions, so work must be saved at every checkpoint and be resumable from the repo alone (05 §2). |
 
 ## 6. Acceptance (definition of done for the whole project)
 

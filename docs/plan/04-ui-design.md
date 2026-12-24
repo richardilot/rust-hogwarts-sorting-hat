@@ -44,7 +44,7 @@ House palettes (fan-standard colour pairs, generic and not trademarks). Set them
 | Ravenclaw | `#0e1a40` blue | `#946b2d` bronze | Air |
 | Slytherin | `#1a472a` green | `#aaaaaa` silver | Water |
 
-Every text/background pairing must be contrast-checked in S5. Example: on Hufflepuff
+Every text/background pairing must be contrast-checked in checkpoint 2.7. Example: on Hufflepuff
 yellow use `#372e29` text, never white.
 
 ### Typography (self-hosted woff2, SIL OFL; get the files via `npm pack @fontsource/<name>`)
@@ -175,7 +175,7 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
   been Confunded." (Spell names as generic words are fine. No book quotes.) Each has a
   button home.
 
-## 5. Responsive & accessibility checklist (S5 exit criteria)
+## 5. Responsive & accessibility checklist (checkpoint 2.7 exit criteria)
 - [ ] Layout works at 360, 390, 768, 1024 and 1440 px widths.
 - [ ] Touch targets ≥ 44 px. The rune scale stacks below 520 px.
 - [ ] All text contrast ≥ 4.5:1, verified per house palette.

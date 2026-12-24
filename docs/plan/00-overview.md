@@ -58,13 +58,13 @@ UI must say so honestly, and the result page cites these papers (`/about`).
 |---|---|---|---|---|
 | 1 | Requirements | **Opus 5.5** (this session) | SRS | `01-requirements.md` |
 | 2 | Design | **Opus 5.5** (this session) | Psychometric, architecture, UI design + item bank | `02`, `03`, `04`, `data/*.toml` |
-| 3 | Implementation | **Sonnet 5.5**, 7 stages | Working app | `05-stages.md` (S1–S7) |
-| 4 | Verification | **Sonnet 5.5** (stage S7) | Test report, perf report | `06-test-plan.md` |
-| 5 | Documentation | **Haiku 5.5**, 4 stages | README, technical docs | `05-stages.md` (D1–D4) |
+| 3 | Implementation | **Opus 5.6**, Stages 1–2 | Working app | `05-stages.md` |
+| 4 | Verification & release | **Opus 5.6**, Stage 3 | Test report, perf report, `v1.0.0` | `06-test-plan.md` |
+| 5 | Documentation | **Haiku 5.5**, Stage 4 | README, technical docs | `05-stages.md` |
 | 6 | Maintenance | Owner | — | `STATUS.md` change log |
 
 **Gate rule (waterfall):** a stage starts only after the previous stage's exit criteria pass
-and the owner ticks it in `STATUS.md`. Requirement changes after sign-off go into the
+and the owner merges its pull request. Checkpoints inside a stage need no approval. Requirement changes after sign-off go into the
 change-request table in `STATUS.md`. They are not slipped silently into code.
 
 ## 5. Document map
@@ -77,7 +77,8 @@ docs/plan/
   02-psychometrics.md         ← science, traits, scoring algorithm, house weights
   03-architecture.md          ← Rust crates, modules, routes, data flow, perf design
   04-ui-design.md             ← visual language, screens, components, a11y
-  05-stages.md                ← implementation & docs stages + copy-paste prompts
+  05-stages.md                ← the 4 stages, their checkpoints, save/resume rules, the one prompt
+  PROGRESS.md                 ← save file: current checkpoint and exact next action
   06-test-plan.md             ← verification plan + traceability matrix
   STATUS.md                   ← stage tracker, sign-offs, change requests
 data/
