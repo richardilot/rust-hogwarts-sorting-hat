@@ -25,3 +25,6 @@ progress { width: 100%; }
 .notice { padding: 0.5rem 1rem; border-left: 4px solid #7f0909; }
 .chip { padding: 0 0.5rem; font-size: 0.875rem; border: 1px solid; border-radius: 1rem; }
 th, td { padding: 0.25rem 1.5rem 0.25rem 0; text-align: left; }
+/* Browsers ignore clicks on content that a running view transition has captured, so a fast click
+   would be lost. No animation means no such gap. Checkpoint 2.5 designs the real card motion. */
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }

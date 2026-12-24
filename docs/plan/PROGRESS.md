@@ -13,7 +13,7 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Branch | `stage/1-playable-quiz` |
 | Current checkpoint | 1.8 Extended flow, plain result page, `learn` branch, stage close |
 | State | in progress |
-| **Next action** | Play the quiz in a headless browser with and without JavaScript, then create `learn` (05 §7) and open the pull request |
+| **Next action** | Create `learn` from this branch (05 §7), push it, tick 1.8, then open the pull request |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -76,6 +76,7 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 1.7 | The interlude's Continue button posts to `/quiz/answer` without an answer, which is valid only at that point | It needs no extra route or state |
 | 1.7 | The Extended flow, `app.js`, landing copy and plain result page were written together with 1.7 | They share the same handlers and templates; 1.8 verifies them |
 | 1.7 | A minimal `/about` page exists already | The landing page must link to it (FR-01); the real text comes in 2.4 |
+| 1.8 | Card transitions have no animation for now | Browsers ignore clicks on content captured by a running view transition, so fast clicks were lost. **For 2.5:** keep the card out of the captured content, or animate it with plain CSS |
 
 ## Questions for the owner
 
