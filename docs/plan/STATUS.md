@@ -24,8 +24,8 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 3. ~~License~~ — the owner added a `LICENSE` file to the repo.
 4. Optional: download the Open-Source Psychometrics IPIP-FFM dataset on the Mac to replace
    the provisional norms (02 §7.2).
-5. Optional, before Stage 2: a clickable mock-up of the hall, one question and the reveal, so the look is agreed before
-   it is built (ADR-004).
+5. ~~Optional, before Stage 2: a clickable mock-up of the hall, one question and the reveal~~ — **done 2026-12-25**:
+   `docs/mockup/hall-mockup.html`. It is the approved look for Stage 2 (CR-003).
 
 ## Release blockers (must clear before any PUBLIC deployment)
 
@@ -33,7 +33,7 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 |---|---|---|
 | RB-1 | SD3 is research-use-with-attribution, not public domain | Email Prof. D. L. Paulhus (UBC) for permission to use the SD3 in a public, non-commercial web app |
 | RB-2 | Age gate processes the birth month/year of possible minors (UU PDP Art. 25; COPPA for US users) | Have someone qualified review FR-21/FR-27 and the privacy notice |
-| RB-3 | IP guardrails (00 §6), plus renaming the app | Re-check before going public |
+| RB-3 | IP guardrails (00 §6), plus renaming the app | Re-check before going public. **Replace or clear the Hat and the four crest animals** (CR-003), and delete `docs/mockup/art-source/crest-reference.png` from the repo, including its git history |
 
 ## Decision log (ADR-style)
 
@@ -83,12 +83,24 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
   up to about 348 of 350 KB, so there is no slack left. The mobile Lighthouse target of 95 (NFR-P8) is at more risk.
   View Transitions are dropped.
 
+### ADR-005 — Pre-rendered art from the approved mock-up (2026-12-25, accepted by owner)
+- **Context:** the owner reviewed a clickable mock-up over several rounds and wanted a 2.5D look like an early-2000s game,
+  a Hat close to the film and game Hat, and house crests with their animals.
+- **Decision:** `docs/mockup/hall-mockup.html` is the approved look. The art is pre-rendered WebP instead of flat SVG.
+  The Hat and the four crest animals may break the "original art only" rule while the project is private (00 §6).
+- **Alternatives rejected:** flat SVG and abstract sigils (the owner wanted something richer and closer to the familiar crests); hand-sculpted original animals
+  (tried, not convincing enough); drawing the scene live with WebGL or canvas (battery, CSP, no-JS).
+- **Consequences:** the first page load may reach 1000 KB instead of 350 KB, so it is slower on weak mobile connections and
+  the Lighthouse target of 95 may be missed. RB-3 is now a real task, not only a check. This replaces ADR-004's rejection
+  of a copy of the film's Hat, and its SVG budget.
+
 ## Change requests (after design sign-off)
 
 | CR | Date | Requested by | Change | Affects | Decision |
 |---|---|---|---|---|---|
 | CR-001 | 2026-12-24 | Owner | Living Hat during the whole quiz, and a hall with a crowd as the background | FR-28, FR-29, NFR-A2, NFR-A4; 02 §5b; 03 §4; 04 §§1–6; checkpoints 2.1, 2.5–2.7 | Added to the plan at the owner's request. Starting Stage 2 signs off the details (ADR-004). |
 | CR-002 | 2026-12-24 | Owner | The disclaimer on Extended pages says "published" instead of "public-domain" items, because the SD3 is not public domain | 02 §8.3; `templates/`, `src/web` | Approved by the owner in a comment on PR #1. Done. |
+| CR-003 | 2026-12-25 | Owner | Stage 2 builds the look of the mock-up: pre-rendered art, a Hat close to the film and game Hat, shield crests with animals, a 1000 KB page limit, and a private-use exception to "original art only" | 00 §6; FR-28, NFR-P7, NFR-P8; 03 §§2, 4; 04 §§1, 3, 6; checkpoints 2.1, 2.5, 2.6; RB-3; `CLAUDE.md` | Approved by the owner 2026-12-25 (ADR-005) |
 
 ## Measurements (indicative until checkpoint 3.6)
 
@@ -105,6 +117,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 
 | ID | Severity | Req | Description | Fix commit | Status |
 |---|---|---|---|---|---|
+| D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | | open |
 
 ## Session log
 
@@ -116,3 +129,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-24 | Opus 5.6 | Plan restructure | ADR-002: 4 resumable stages, `PROGRESS.md`, one prompt, `learn` branch. ADR-003: model choice. Old stage names replaced in every document; three wrong section references in 02 §11 corrected; Rust install note updated. |
 | 2026-12-24 | Opus 5.6 | Stage 1 | Checkpoints 1.1–1.8. The quiz is playable from age gate to house, with and without JavaScript (checked in headless Edge). All 67 item texts verified; two SD3 items and the SD3 instruction corrected to the published paper. Offsets regenerated in Rust; planning figures reproduced. `learn` branch created. No deviations from the requirements; small decisions are listed in `PROGRESS.md`. |
 | 2026-12-24 | Opus 5.6 | Plan change | CR-001 / ADR-004: living Hat and hall added to documents 01–06, `PROGRESS.md` and `CLAUDE.md`. No code changed. |
+| 2026-12-25 | Opus 5.6 | Mock-up and plan change | Clickable mock-up of the hall, one question, the Hat's states and all four reveals, with its art sources. CR-003 / ADR-005 added to documents 00, 01, 03, 04, 05, `PROGRESS.md` and `CLAUDE.md`. Defect D-01 found and logged. No app code changed. |

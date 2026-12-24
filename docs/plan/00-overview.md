@@ -95,6 +95,11 @@ data/
 - **Not allowed:** official crests or logos, the film-franchise typeface or look-alike fonts
   (such as "Harry P"), film stills, actor images, quotations from the books or films, and
   the Wizarding World wordmark.
+- **Private-use exception (CR-003, approved by the owner 2026-12-25).** While the repo and any deployment are
+  private, two pieces of art may stay although they are not original designs: the Hat, modelled closely on the
+  film and game Hat, and the four crest animals, redrawn by tracing a reference picture (AI-generated, marked
+  "Grok") that is itself based on the house logos. Both must be replaced or cleared before going public (RB-3).
+  Nothing else is exempt.
 - The Extended mode's "Shadow Side" lore (02 §11.7) is written originally. It uses no character
   names and no blood-purity framing.
 - The repo stays private for now. Before going public, rename the app (for example

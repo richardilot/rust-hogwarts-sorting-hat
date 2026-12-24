@@ -1,0 +1,3 @@
+import p from 'puppeteer-core';import fs from 'fs';
+export const open=async(f,args=[])=>{const b=await p.launch({executablePath:'/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',headless:true,protocolTimeout:600000,args:['--allow-file-access-from-files','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist',...args]});const g=await b.newPage();g.on('pageerror',e=>console.log('ERR',e.message.slice(0,900)));g.on('console',m=>console.log(m.text().slice(0,600)));await g.goto('file://'+process.cwd()+'/'+f);return[b,g]};
+export const save=(f,u)=>{const d=Buffer.from(u.split(',')[1],'base64');fs.writeFileSync(f,d);return d.length};

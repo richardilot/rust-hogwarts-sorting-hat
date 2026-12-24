@@ -72,13 +72,13 @@ templates/
   index.html  about.html  start.html (age gate)  version.html (adult choice + consent)
   quiz.html  _question.html (HTMX fragment)  _interlude.html (SD3 intro)  result.html  error.html
   partials/   _dark_triad.html  _shadow.html   (Extended-only result panels)
-  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.svg.html  _hall.html
+  partials/   _house_bars.html  _radar.svg.html  _trait_row.html  _hat.html  _hall.html
 static/
   css/app.css                 one hand-written stylesheet with custom properties (04-ui-design.md)
   js/htmx.min.js              vendored 2.0.11 (+ LICENSE: 0BSD)
   js/app.js                   ≤ 2 KB: key shortcuts, copy-link, focus management. No inline JS (CSP).
   fonts/*.woff2               self-hosted OFL fonts (+ OFL.txt)
-  img/                        original SVG hall layers, sigils, favicon, og images (the Hat is inline SVG)
+  img/                        pre-rendered WebP: hall layers, Hat sprite sheet, crests, props; favicon, og images (CR-003)
 benches/scoring.rs            criterion: decode+score+explain
 tests/http.rs                 tower::ServiceExt::oneshot end-to-end tests
 .github/workflows/ci.yml      fmt, clippy -D warnings, test, build --release
@@ -161,7 +161,10 @@ restarts them, and answer fragments stay small (NFR-P3).
   reads the chosen value.
 - The Hat's lines are rendered by the server from `(mode, item position)`. The function that picks them does
   not receive the answers, so 02 §5b holds by construction.
-- Animate only `transform` and `opacity`. No animated filters or blurs, and no canvas or animation library.
+- Animate only `transform` and `opacity`, plus `background-position` in steps for the Hat's sprite sheet
+  (CR-003). No animated filters or blurs, and no canvas or animation library.
+- The art is served as ordinary hashed files from `/static/img`, never as data URIs as in the mock-up. A page loads only
+  the hall version for its screen width and the crest it shows first; the second house's crest loads lazily.
 - "Still the hall" is a checkbox read by a CSS `:has()` rule that sets `animation-play-state: paused`. It needs
   no JavaScript and stores nothing, so a full page load resets it.
 

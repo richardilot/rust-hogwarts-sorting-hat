@@ -54,6 +54,8 @@ keep them very readable. On `learn`, **never write their function bodies**: expl
   result codes (FR-27).
 - No quotations from the Harry Potter books or films. No official crests, logos or
   franchise fonts. Original art only.
+  **Only exception, while the project is private (CR-003):** the Hat and the four crest animals from
+  `docs/mockup/`. Replace or clear them before going public (RB-3).
 - During the quiz the Hat reacts the same way to every answer. It judges only at the reveal (FR-28, 02 §5b).
 - Always keep the "for fun, not a diagnosis" disclaimer.
 

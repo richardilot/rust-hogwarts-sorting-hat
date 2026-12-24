@@ -196,8 +196,9 @@ variant, × 3 intensities). Follow 02 §8.2 and §11.8 strictly. Original text o
 *Done when:* the lint test passes **per mode**. Standard copy contains none of `psychopath`,
 `narcissis`, `manipulat`, `evil`, `dark triad`, `neurotic`. Extended copy may name the constructs but
 never contains `evil`, `blood`, `pure-blood`, `mudblood` or a character name. The Hat's quiz lines contain no
-house name and no trait name.
-*Covers:* NFR-U1, FR-28 (lines).
+house name and no trait name. Defect D-01 is fixed: the source labels in `items.toml` name the inventory only, and a
+test checks that no question page shows a trait name.
+*Covers:* NFR-U1, FR-13, FR-28 (lines).
 
 **2.2 Standard result page.** `result.html`: match bars, radar SVG (`web/svg.rs`), top-3 reasons,
 second house, Hatstall callout, low-confidence notice, breakdown `<details>`, share and retake.
@@ -216,18 +217,20 @@ still missing for the SD3 critical review); the Extended section with 02 §11.9;
 disclaimer; a bad code gives a themed 400.
 *Covers:* FR-12, FR-17.
 
-**2.5 Theme: foundations, the hall, landing, age gate, quiz.** Tokens, self-hosted fonts (`npm pack` of
+**2.5 Theme: foundations, the hall, landing, age gate, quiz.** Build the look of `docs/mockup/hall-mockup.html`
+(CR-003). Make `docs/mockup/art-source/` also export its images as separate WebP files, and put them in
+`static/img`. Tokens, self-hosted fonts (`npm pack` of
 `@fontsource/cinzel`, `@fontsource/cormorant-garamond`, `@fontsource/cormorant-sc`, with the OFL
 license), the hall scene with its crowd, candles and night sky, the "Still the hall" control, parchment card,
 rune scale, progress ribbon, wax-seal button (04 §§2–4.2). Replace `transition:true` with a plain CSS card
 animation (03 §4).
 *Done when:* those screens are screenshotted at 390 px and 1440 px and inspected; CSP is unchanged; the hall
-does not restart when a question changes; a fast-click test loses no answers; the pause control works without
+does not restart when a question changes; the page weight is measured against 04 §6; a fast-click test loses no answers; the pause control works without
 JavaScript.
 *Covers:* FR-29 (scene), NFR-A4.
 
-**2.6 Theme: living Hat, reveal, sigils, house palettes.** The original animated Hat with its four states, first
-on the landing and quiz screens, then at the reveal (04 §3); four abstract sigils, favicon, reveal ceremony with
+**2.6 Theme: living Hat, reveal, crests, house palettes.** The mock-up's animated Hat with its four states, first
+on the landing and quiz screens, then at the reveal (04 §3); the four house crests, favicon, reveal ceremony with
 the Hat's verdict and the cheering crowd, banner, all result sections, midnight parchment for the SD3 block, Shadow
 Side card (04 §§3–4.3).
 *Done when:* one result per house plus one Extended result is screenshotted and inspected; each Hat state is
