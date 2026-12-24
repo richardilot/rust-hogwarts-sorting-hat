@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 1 · Playable quiz |
 | Branch | `stage/1-playable-quiz` |
-| Current checkpoint | 1.6 Calibrator & scoring benchmark |
+| Current checkpoint | 1.7 Age gate & Standard quiz flow |
 | State | in progress |
-| **Next action** | Write `src/bin/calibrate.rs` (02 §7.1, §11.4) and compare its figures with the planning simulation |
+| **Next action** | Write the `/start`, `/quiz` and `/r` handlers with their templates, then the HTTP walk tests |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -28,7 +28,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 1.3 Standard scoring
 - [x] 1.4 Result codes & quiz state
 - [x] 1.5 Extended scoring & age rule
-- [ ] 1.6 Calibrator & scoring benchmark
+- [x] 1.6 Calibrator & scoring benchmark
 - [ ] 1.7 Age gate & Standard quiz flow
 - [ ] 1.8 Extended flow, plain result page, `learn` branch, stage close
 
@@ -70,6 +70,8 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 1.3 | The `TIE_*` vectors are found by a fixed pseudo-random search instead of hand-written answers | They stay valid after recalibration |
 | 1.3 | In Extended mode the straight-lining guard looks at the 40 Standard answers only | 02 §5a defines it over the 40 answers |
 | 1.4 | `mode.rs` was written here instead of in 1.5, and the Extended scoring and Shadow code in 1.3 | Codes and quiz state need the mode, and both modes share one scoring path |
+| 1.6 | The calibrator stops at ±0.1 % instead of ±1 % | At ±1 % the shares stop right at the limit; this gives 25.0 % ± 0.1 % and moves the offsets by less than 0.011 |
+| 1.6 | No `rayon` in the calibrator | One thread already needs only 0.1 s for 1M samples |
 
 ## Questions for the owner
 

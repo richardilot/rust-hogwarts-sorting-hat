@@ -35,3 +35,20 @@ lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = true
+
+[[bench]]
+name = "scoring"
+harness = false
+
+[lib]
+bench = false
+
+[[bin]]
+name = "rust_sorting_hat"
+path = "src/main.rs"
+bench = false
+
+[[bin]]
+name = "calibrate"
+path = "src/bin/calibrate.rs"
+bench = false

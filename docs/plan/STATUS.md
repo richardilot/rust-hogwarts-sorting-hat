@@ -81,6 +81,8 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | Checkpoint | Measurement | Value | Target |
 |---|---|---|---|
 | 1.1 | Release binary size (scaffold only) | 3.0 MB | ≤ 15 MB (NFR-P4) |
+| 1.6 | Decode + score + explain, criterion median | 0.29 µs Standard, 0.36 µs Extended | ≤ 5 µs (NFR-P1) |
+| 1.6 | Calibrator, 1M samples | 0.1 s in either mode, single thread | < 1 s (NFR-P9) |
 
 ## Defects
 
