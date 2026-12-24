@@ -601,8 +601,8 @@ mod tests {
     fn broken_items_are_rejected() {
         assert_items_rejected("order = 2\n", "order = 1\n", "unique and without gaps");
         assert_items_rejected(
-            "order = 41\n\n",
-            "order = 99\n\n",
+            "order = 41\ntrait",
+            "order = 99\ntrait",
             "unique and without gaps",
         );
         assert_items_rejected("trait = \"E\"", "trait = \"A\"", "items per trait");
