@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 3 · Release |
 | Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
-| Current checkpoint | 3.2 Docker |
-| State | 3.1 done |
-| **Next action** | Write `Dockerfile` and `.dockerignore` (03 §8), build the image, check its health status and size |
+| Current checkpoint | 3.3 Conformance suite |
+| State | 3.1 and 3.2 done |
+| **Next action** | Write `examples/fixtures.rs` (golden vectors → `conformance/fixtures/*.json`) and `conformance/run.py` (HTTP contract, Python standard library only) |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -43,7 +43,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 
 **Stage 3 · Release**
 - [x] 3.1 Hardening
-- [ ] 3.2 Docker
+- [x] 3.2 Docker
 - [ ] 3.3 Conformance suite
 - [ ] 3.4 Benchmark script & performance report
 - [ ] 3.5 Verification & defect fixing
@@ -93,6 +93,7 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 3.1 | `clippy` refuses `unwrap`, `expect` and `panic!` outside tests in the whole library, instead of a one-time audit | The audit then repeats itself in CI. It was clean from the start |
 | 3.1 | The 10 s limit covers a request from its headers on. Clients that never finish their headers are not cut off by the app | `axum::serve` has no such setting. A reverse proxy does this in a public deployment; mention it in `docs/deploy.md` (4.4) |
 | 3.1 | FR-19 (preview images, priority "could") is not built | Previews work only on a public site, which RB-1 to RB-3 block, and the pictures would use the crests that RB-3 says must be replaced |
+| 3.2 | The runtime image is `distroless/cc-debian12`, as 03 §8 says. A static musl build would be about 35 MB smaller unpacked | glibc's memory allocator is much faster than musl's, and this app is about speed |
 
 ## Questions for the owner
 

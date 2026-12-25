@@ -24,6 +24,6 @@ bench:
 calibrate *ARGS:
     cargo run --release --bin calibrate -- {{ARGS}}
 
-# Build the container image (the Dockerfile arrives in checkpoint 3.2)
+# Build the container image. Run it with `docker run --rm -p 3000:3000 rust-sorting-hat`
 docker:
     docker build -t rust-sorting-hat .

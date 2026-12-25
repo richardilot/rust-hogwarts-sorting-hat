@@ -115,6 +115,8 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2.7 | Lighthouse performance, mobile, simulated (pre-check) | `/` 87, `/start` 86, `/about` 94, result 81 | target ≥ 95 (NFR-P8). The art is the cause, which CR-003 accepts. No layout shift, no blocking |
 | 2.7 | Frame rate on a phone-size screen with a 4× slower CPU | 60 fps on the landing page and during the reveal | |
 | 2.7 | Release binary size with all art and fonts | 4.8 MB | ≤ 15 MB (NFR-P4) |
+| 3.2 | Container image (arm64) | 12 MB to download, 44 MB unpacked, of which 5.4 MB is the app | < 30 MB (03 §8, which doesn't say which of the two) |
+| 3.2 | Memory of the idle container | 4 MB | |
 
 ## Defects
 
