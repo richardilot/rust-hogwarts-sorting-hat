@@ -1,7 +1,7 @@
 //! `GET /r/{code}`: the result is computed from the code alone (FR-09).
 
 use axum::{
-    extract::{Path, State},
+    extract::{Path, State, rejection::PathRejection},
     http::header::CACHE_CONTROL,
     response::IntoResponse,
 };
@@ -13,9 +13,11 @@ use crate::{
 
 pub async fn show(
     State(domain): State<&'static Domain>,
-    Path(code): Path<String>,
+    code: Result<Path<String>, PathRejection>,
 ) -> Result<impl IntoResponse, AppError> {
-    let answers = code::decode(&code).map_err(|_| AppError::BadRequest)?;
+    // The path is rejected when it is not UTF-8.
+    let Path(code) = code.map_err(|_| AppError::BadCode)?;
+    let answers = code::decode(&code).map_err(|_| AppError::BadCode)?;
     let page = ResultPage::new(domain, &answers, &score(domain, &answers));
     Ok(([(CACHE_CONTROL, "public, max-age=86400")], page))
 }

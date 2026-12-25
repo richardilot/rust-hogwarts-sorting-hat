@@ -1,7 +1,7 @@
 //! Static files, embedded in the binary by `rust-embed`.
 
 use axum::{
-    extract::{Path, RawQuery},
+    extract::{Path, RawQuery, rejection::PathRejection},
     http::{
         HeaderMap, HeaderValue, StatusCode,
         header::{CACHE_CONTROL, CONTENT_TYPE, ETAG, IF_NONE_MATCH},
@@ -36,10 +36,11 @@ pub fn asset_url(path: &str) -> String {
 
 /// `GET /static/{*path}`. Only a URL that carries the current hash may be cached for ever.
 pub async fn serve(
-    Path(path): Path<String>,
+    path: Result<Path<String>, PathRejection>,
     RawQuery(query): RawQuery,
     headers: HeaderMap,
 ) -> Result<Response, AppError> {
+    let Path(path) = path.map_err(|_| AppError::NotFound)?;
     let file = Assets::get(&path).ok_or(AppError::NotFound)?;
     let hash = short_hash(&file);
 
@@ -58,7 +59,7 @@ pub async fn serve(
         (CACHE_CONTROL, cache_control),
         (
             ETAG,
-            HeaderValue::try_from(etag).map_err(|_| AppError::NotFound)?,
+            HeaderValue::try_from(etag).map_err(|_| AppError::Internal)?,
         ),
     ];
     if unchanged {

@@ -7,7 +7,7 @@ use crate::domain::{
     Domain,
     code::QuizState,
     mode::Mode,
-    model::{Item, STANDARD_ITEMS},
+    model::{Item, STANDARD_ITEMS, STANDARD_TRAITS, Trait},
 };
 
 const MONTHS: [&str; 12] = [
@@ -31,7 +31,23 @@ pub struct IndexPage;
 
 #[derive(Template, WebTemplate)]
 #[template(path = "about.html")]
-pub struct AboutPage;
+pub struct AboutPage<'a> {
+    /// Name and plain meaning of the seven Standard traits.
+    traits: Vec<(&'a str, &'a str)>,
+}
+
+impl<'a> AboutPage<'a> {
+    pub fn new(domain: &'a Domain) -> Self {
+        let row = |t: Trait| {
+            let name = &*domain.trait_names[t.index()];
+            (name, &*domain.content.trait_copy(t).meaning)
+        };
+        let standard = Trait::ALL.into_iter().take(STANDARD_TRAITS);
+        Self {
+            traits: standard.map(row).collect(),
+        }
+    }
+}
 
 #[derive(Template, WebTemplate)]
 #[template(path = "error.html")]

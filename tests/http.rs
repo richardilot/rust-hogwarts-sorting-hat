@@ -117,6 +117,41 @@ async fn the_landing_page_leads_to_the_age_gate() {
     assert_eq!(get("/about").await.status(), StatusCode::OK);
 }
 
+// FR-12, NFR-E1
+#[tokio::test]
+async fn the_about_page_explains_the_science_and_its_limits() {
+    let html = text(get("/about").await).await;
+    for expected in [
+        "10.1371/journal.pone.0336123",
+        "10.1525/collabra.240",
+        "Extraverted Gryffindors, agreeable Hufflepuffs",
+        "Latham, L., &amp; Stephenson, Z. (2025)",
+        "Why not the DSM-5?",
+        "Big Five",
+        "HEXACO",
+        "VIA",
+        "International Personality Item Pool",
+        "Limitations",
+        "not proof of age",
+        "not affiliated with or endorsed by",
+        "This sorting is for fun.",
+    ] {
+        assert!(html.contains(expected), "{expected}");
+    }
+    // Anyone may read this page, so only the published titles may use the constructs' names.
+    let prose = html.split("<h2>References</h2>").next().unwrap();
+    for word in [
+        "machiavel",
+        "narcissis",
+        "psychopath",
+        "dark triad",
+        "manipulat",
+        "evil",
+    ] {
+        assert!(!prose.to_lowercase().contains(word), "{word}");
+    }
+}
+
 // ── Age gate and version choice ─────────────────────────────────────────────────────────────────
 
 // FR-21
@@ -430,6 +465,11 @@ async fn the_quiz_has_no_url_of_its_own() {
     assert_eq!(header_of(&response, header::LOCATION), "/start");
     let response = get("/quiz/answer").await;
     assert_eq!(response.status(), StatusCode::METHOD_NOT_ALLOWED);
+    assert!(
+        text(response)
+            .await
+            .contains("You can't start in the middle")
+    );
 }
 
 // ── Results ─────────────────────────────────────────────────────────────────────────────────────
@@ -580,5 +620,6 @@ async fn a_broken_code_is_a_bad_request() {
     ] {
         let response = get(&format!("/r/{code}")).await;
         assert_eq!(response.status(), StatusCode::BAD_REQUEST, "{code}");
+        assert!(text(response).await.contains("has been Confunded"));
     }
 }

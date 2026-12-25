@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 2 · Finished app |
 | Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
-| Current checkpoint | 2.4 About & error pages |
-| State | Stage 1 signed off. 2.1 to 2.3 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
-| **Next action** | Write `about.html` (04 §4.4, 02 §9–§11.9) and the themed 400/404/405/500 pages |
+| Current checkpoint | 2.5 Theme: foundations, the hall, landing, age gate, quiz |
+| State | Stage 1 signed off. 2.1 to 2.4 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
+| **Next action** | Export the mock-up art as WebP files into `static/img` (`docs/mockup/art-source/export.sh`), then write the hall, the fonts and `app.css` |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -36,7 +36,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 2.1 Written content & content lint
 - [x] 2.2 Standard result page
 - [x] 2.3 Extended result panels
-- [ ] 2.4 About & error pages
+- [x] 2.4 About & error pages
 - [ ] 2.5 Theme: foundations, the hall, landing, age gate, quiz
 - [ ] 2.6 Theme: living Hat, reveal, crests, house palettes
 - [ ] 2.7 Responsive, accessibility, screenshots, stage close
@@ -82,6 +82,7 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 2.2 | Match percentages are whole numbers that add up to 100; percentiles stay between 1 and 99 | Decimals suggest a precision the provisional norms don't have |
 | 2.2 | Bars are SVG `<rect width="63%">` | The CSP forbids inline styles |
 | 2.2 | The share section says that the link contains the visitor's answers | It does (FR-09), and people should know before they share it |
+| 2.4 | A themed 405 page as well as 400, 404 and 500 | Opening the address of a quiz step again gives a 405 |
 
 ## Questions for the owner
 
@@ -92,6 +93,7 @@ Collected here and asked together at the end of the stage. Real blockers are the
 |---|---|---|
 | 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
 | 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
+| 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly |
 
 ## Resume log
 

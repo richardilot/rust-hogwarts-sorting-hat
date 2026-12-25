@@ -41,7 +41,9 @@ pub fn router(domain: &'static Domain) -> Router {
         .route("/healthz", get(pages::healthz))
         .route("/static/{*path}", get(assets::serve))
         .fallback(pages::not_found)
+        .method_not_allowed_fallback(pages::method_not_allowed)
         .with_state(domain)
+        .layer(middleware::map_response(error::theme_server_errors))
         .layer(middleware::from_fn(security::reject_cross_site_posts))
         .layer(DefaultBodyLimit::max(MAX_BODY_BYTES));
 
