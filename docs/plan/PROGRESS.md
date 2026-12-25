@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 2 · Finished app |
 | Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
-| Current checkpoint | 2.7 Responsive, accessibility, screenshots, stage close |
-| State | Stage 1 signed off. 2.1 to 2.6 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
-| **Next action** | Measure the 04 §5 checklist (contrast, widths, targets, no-JS walk) and the 04 §6 weights in headless Edge, fix what fails, write the evidence into 04, open the pull request |
+| Current checkpoint | Stage 2 complete; next is 3.1 Hardening |
+| State | Stage 2 finished; its pull request is waiting for the owner |
+| **Next action** | After the owner merges the Stage 2 pull request: record the sign-off in `STATUS.md`, branch `stage/3-release` from `main`, start checkpoint 3.1 |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -39,7 +39,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 2.4 About & error pages
 - [x] 2.5 Theme: foundations, the hall, landing, age gate, quiz
 - [x] 2.6 Theme: living Hat, reveal, crests, house palettes
-- [ ] 2.7 Responsive, accessibility, screenshots, stage close
+- [x] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**
 - [ ] 3.1 Hardening
@@ -110,4 +110,4 @@ One line per session, so a gap or a repeated failure is visible.
 |---|---|---|---|
 | 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
 | 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |
-| 2026-12-25 | Opus 5.6 | 2.1 → | Stage 2 started. |
+| 2026-12-25 | Opus 5.6 | 2.1 → 2.7 | Whole stage in one session, in the worktree `.claude/worktrees/stage-2`. |

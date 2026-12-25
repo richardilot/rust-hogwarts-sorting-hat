@@ -215,7 +215,7 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
 .midnight .options button:focus-visible { outline-color: var(--gold-400); }
 .options button:active { transform: translateY(3px); box-shadow: inset 0 3px 6px rgb(90 55 10/.6), 0 0 0 2px #e6c469, 0 0 0 3px #6d4a12; }
 .options .selected { border: 3px solid #6d4a12; background: radial-gradient(ellipse at 50% 15%, #fffef6, #ffe9a8 70%, #f0c95e); }
-.mark { font-size: .9375rem; white-space: nowrap; }
+.mark { font-size: .9375rem; }
 .cardfoot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; font-size: 1rem; }
 .source { margin-left: auto; color: var(--ink-600); text-align: right; }
 .midnight .source { color: inherit; }
@@ -247,7 +247,7 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
     linear-gradient(to bottom left, transparent calc(50% - 1.5px), var(--c2) calc(50% - 1.5px), var(--c2) calc(50% + 1.5px), transparent calc(50% + 1.5px)) left bottom 10px/50% 44px no-repeat;
 }
 .lead { font: 600 1.1875rem/1.2 var(--label); }
-.sigil { display: block; width: clamp(270px, 25vw, 350px); height: auto; margin: 0 auto .1rem; filter: drop-shadow(0 12px 10px rgb(0 0 0/.55)); }
+.sigil { display: block; width: clamp(270px, 25vw, 350px); height: auto; margin: 0 auto 1.1rem; filter: drop-shadow(0 12px 10px rgb(0 0 0/.55)); }
 .banner h1 { font: 700 clamp(2.4rem, 7vw, 5rem)/1.1 var(--display); letter-spacing: .04em; margin: .35rem 0 .2rem; filter: drop-shadow(0 1px 0 #7a4a12) drop-shadow(0 2px 0 #3d2208) drop-shadow(0 4px 5px rgb(0 0 0/.6)); }
 [data-house=hufflepuff] .banner h1 { background: none; color: var(--on); -webkit-text-fill-color: currentColor; filter: drop-shadow(0 1px 0 #ffe9a6); }
 .tag { font-size: clamp(1.25rem, 2.4vw, 1.625rem); font-style: italic; line-height: 1.25; text-wrap: balance; }
@@ -277,7 +277,8 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
 .radar .web { fill: none; stroke: var(--ink-600); stroke-opacity: .4; }
 .radar .shape { fill: var(--c1); fill-opacity: .35; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
 .radar circle { fill: var(--c2); stroke: var(--line); stroke-width: 2; }
-.radar text { font: 600 17px var(--label); fill: var(--ink-900); }
+/* The outline keeps a label readable where the shape's edge runs behind it. */
+.radar text { font: 600 17px var(--label); fill: var(--ink-900); paint-order: stroke; stroke: #f0e2c3; stroke-width: 6px; stroke-linejoin: round; }
 table { border-collapse: collapse; width: 100%; line-height: 1.2; font-variant-numeric: lining-nums; }
 th { text-align: left; font-weight: 600; }
 .traits caption { text-align: left; font-style: italic; color: var(--ink-600); }
@@ -387,10 +388,13 @@ th { text-align: left; font-weight: 600; }
 .error { text-align: center; } .error p { margin-top: 1rem; }
 .parchment .ghost { box-shadow: inset 0 1px 0 rgb(255 226 150/.45), inset 0 -2px 0 rgb(0 0 0/.5), 0 3px 5px rgb(60 32 6/.45); }
 
+/* The round buttons have room for one word; screen readers still get both. */
+@media (min-width: 520px) { .more { position: absolute; clip-path: inset(50%); white-space: nowrap; } }
+
 /* ── Narrow screens ─────────────────────────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   .wide.scene { display: none; } .narrow.scene { display: block; }
-  [data-page=hall] .veil { background: linear-gradient(rgb(7 10 20/.82), rgb(7 10 20/.6) 25%, transparent 38%, transparent 55%, rgb(7 10 20/.8) 68%, rgb(7 10 20/.92)); }
+  [data-page=hall] .veil { background: linear-gradient(rgb(7 10 20/.84), rgb(7 10 20/.78) 32%, transparent 42%, transparent 55%, rgb(7 10 20/.8) 68%, rgb(7 10 20/.92)); }
   main { padding: 0 .75rem; }
   .parchment::before { inset: -11px; border-width: 30px; }
   .grid > .parchment { padding-bottom: 2rem; }
@@ -415,7 +419,7 @@ th { text-align: left; font-weight: 600; }
 @media (max-width: 519px) {
   .options { grid-template-columns: 1fr; gap: .55rem; margin: 1rem 0 .8rem; }
   .options button { flex-direction: row; justify-content: flex-start; min-height: 46px; padding: .3rem 1.1rem; border-radius: 26px; gap: .8rem; }
-  .mark { margin-left: auto; }
+  .mark { margin-left: auto; white-space: nowrap; }
   .hopes { grid-template-columns: 1fr 1fr; gap: .4rem; }
   .hopes button { min-height: 108px; }
 }

@@ -192,20 +192,29 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
   button home.
 
 ## 5. Responsive & accessibility checklist (checkpoint 2.7 exit criteria)
-- [ ] Layout works at 360, 390, 768, 1024 and 1440 px widths.
-- [ ] Touch targets ≥ 44 px. The rune scale stacks below 520 px.
-- [ ] All text contrast ≥ 4.5:1, verified per house palette.
-- [ ] Focus is visible everywhere (gold ring on dark, ink ring on parchment).
-- [ ] The answer group is `role="radiogroup"` semantics, or plain buttons with clear labels.
-      Screen readers announce the question and the position "Question 12 of 41".
-- [ ] `aria-live="polite"` on the card container. Focus moves to the new question heading
-      after a swap.
-- [ ] `prefers-reduced-motion: reduce` turns off all keyframes, transitions and the ceremony.
-- [ ] "Still the hall" pauses every ambient animation, by keyboard and with JavaScript off (NFR-A4).
-- [ ] Text contrast is measured over the brightest part of the hall, not only over plain night blue.
-- [ ] `lang="en"`, a logical heading order, no text baked into images, and the SVG chart has
-      a table alternative.
-- [ ] No-JS walkthrough of the whole quiz succeeds.
+
+Evidence of 2026-12-26: release build in headless Edge on the owner's Mac. Contrast was measured by taking each page
+without its text and comparing every line of text with the pixels behind it (1st percentile), on 15 page states at 1440 and
+390 px, including all four house palettes and Extended.
+
+- [x] Layout works at 360, 390, 768, 1024 and 1440 px widths. *No sideways scrolling on any page. At 390 × 844 all five
+      answers fit on the screen for all 67 items.*
+- [x] Touch targets ≥ 44 px. The rune scale stacks below 520 px. *Every control measured at all five widths; links inside
+      running text are exempt.*
+- [x] All text contrast ≥ 4.5:1, verified per house palette. *Lowest body text 4.63:1 (Hufflepuff). Large gold headings
+      are at least 3.17:1, where 3:1 is the limit.*
+- [x] Focus is visible everywhere (gold ring on dark, ink ring on parchment).
+- [x] The answer group is plain buttons with clear labels in a labelled group. Screen readers announce the question and
+      "Question 12 of 41". *Checked in the markup only; a VoiceOver pass is still to do in 3.5.*
+- [x] `aria-live="polite"` on the card container. Focus moves to the new question heading after a swap.
+- [x] `prefers-reduced-motion: reduce` turns off all keyframes, transitions and the ceremony. *0 running animations.*
+- [x] "Still the hall" pauses every ambient animation, by keyboard and with JavaScript off (NFR-A4). *Two screenshots 1.5 s
+      apart are identical.*
+- [x] Text contrast is measured over the brightest part of the hall, not only over plain night blue. *See above.*
+- [x] `lang="en"`, a logical heading order, no text baked into images, and the SVG chart has a table alternative.
+- [x] No-JS walkthrough of the whole quiz succeeds. *Extended, 68 answers.*
+
+Lighthouse 12 (mobile, simulated): accessibility 100 and best practices 100 on `/`, `/start`, `/about` and a result page.
 
 ## 6. Page-weight budget (NFR-P7)
 | Asset | Budget (compressed) |
@@ -217,6 +226,18 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 | Fonts (3–4 subset woff2) | ≤ 220 KB |
 | Art on one page (hall, Hat, first crest, props) | ≤ 700 KB |
 | **Total first load, any page, empty cache** | **≤ 1000 KB** |
+
+**Measured 2026-12-26** (KB transferred, empty cache):
+
+| Page | Phone (390 px) | Desktop (1440 px) |
+|---|---|---|
+| `/` | 538 | 605 |
+| `/start` | 543 | 610 |
+| `/about` | 319 | 386 |
+| Result, first load | 736 | 803 |
+| Result, scrolled to the end (second crest) | 825 | 891 |
+
+By type on the heaviest page: art 732, fonts 117, JavaScript 20, CSS 11, HTML 11.
 
 Raised from 350 KB by CR-003. Mock-up sizes: hall 170 KB wide or 55 KB narrow, Hat 256 KB, crests 86–96 KB each,
 students, props and cheering crowd about 180 KB. Later pages reuse the cached hall and Hat.
