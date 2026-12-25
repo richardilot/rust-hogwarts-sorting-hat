@@ -239,7 +239,8 @@ async fn play(answers: &Answers, htmx: bool) -> String {
         // The first letter follows the stem in lower case.
         assert!(html.contains(&item.text[1..]), "item {}", item.id);
         assert!(html.contains(&format!("{} of {total}", i + 1)));
-        assert!(html.contains(&format!("Source: {}", item.source_label)));
+        let source = item.source_label.replace('&', "&#38;");
+        assert!(html.contains(&format!("Source: {source}")));
 
         html = step(&html, &format!("v={response}"), htmx).await;
         if extended && i + 1 == STANDARD_ITEMS {

@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 2 · Finished app |
 | Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
-| Current checkpoint | 2.6 Theme: living Hat, reveal, crests, house palettes |
-| State | Stage 1 signed off. 2.1 to 2.5 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
-| **Next action** | Write `templates/_ceremony.html` and its CSS timeline (thinking 0–5.2 s, verdict 5.2–8.2 s, result 8.6 s), then inspect one result per house and one Extended result |
+| Current checkpoint | 2.7 Responsive, accessibility, screenshots, stage close |
+| State | Stage 1 signed off. 2.1 to 2.6 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
+| **Next action** | Measure the 04 §5 checklist (contrast, widths, targets, no-JS walk) and the 04 §6 weights in headless Edge, fix what fails, write the evidence into 04, open the pull request |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -38,7 +38,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 2.3 Extended result panels
 - [x] 2.4 About & error pages
 - [x] 2.5 Theme: foundations, the hall, landing, age gate, quiz
-- [ ] 2.6 Theme: living Hat, reveal, crests, house palettes
+- [x] 2.6 Theme: living Hat, reveal, crests, house palettes
 - [ ] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**
@@ -87,6 +87,9 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 2.5 | Static files are prepared once at startup, and URLs inside `app.css` get a hash too. A debug build no longer reads them from disk while running | Pictures and fonts can be cached for ever as well |
 | 2.5 | "Still the hall" scrolls with the page instead of staying fixed | On a phone it would cover text on the long pages |
 | 2.5 | The Hat's line sits inside `#card`, beside the Hat, and is `aria-hidden` | It changes with the question; the Hat itself stays outside |
+| 2.6 | The reveal is one CSS timeline of 8.6 s; `app.js` only ends it early. Without JavaScript or with reduced motion the result shows at once | 04 §4.3 asks for it, and a script error can't leave anyone stuck |
+| 2.6 | Hover effects apply only to devices that hover | On a phone the button under the last tap stayed lit on the next question, which hinted at the previous answer |
+| 2.6 | The SD3 source label is "Short Dark Triad (Jones & Paulhus, 2014)" | The wording in 04 §4.2, and it carries the attribution |
 
 ## Questions for the owner
 

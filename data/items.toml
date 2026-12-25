@@ -399,7 +399,7 @@ interlude_text = "You chose the Extended Sorting. The next 27 statements come fr
 labels = ["Disagree strongly", "Disagree", "Neither agree nor disagree", "Agree", "Agree strongly"]
 
 [sources.sd3]
-label = "Short Dark Triad (SD3)"
+label = "Short Dark Triad (Jones & Paulhus, 2014)"
 citation = "Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. Assessment, 21(1), 28–41."
 url = "https://www2.psych.ubc.ca/~dpaulhus/research/DARK_TRAITS/"
 licence = "research use with attribution; not public domain"

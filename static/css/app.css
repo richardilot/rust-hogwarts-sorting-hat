@@ -208,7 +208,9 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
   font: 600 1.0625rem/1.12 var(--body); color: var(--ink-900); transition: transform .15s, box-shadow .15s;
 }
 .key { font: 600 .875rem/1 var(--display); color: var(--ink-600); }
-.options button:hover, .options button:focus-visible { transform: translateY(-3px); box-shadow: inset 0 2px 1px #fffbe8, inset 0 -4px 5px rgb(120 78 20/.35), 0 0 0 3px #ffe08a, 0 0 0 4px #6d4a12, 0 0 18px #ffb93a, 0 10px 12px rgb(60 32 6/.5); }
+.options button:focus-visible { transform: translateY(-3px); box-shadow: inset 0 2px 1px #fffbe8, inset 0 -4px 5px rgb(120 78 20/.35), 0 0 0 3px #ffe08a, 0 0 0 4px #6d4a12, 0 0 18px #ffb93a, 0 10px 12px rgb(60 32 6/.5); }
+/* Touch screens keep :hover after a tap. The next card would then show where the last answer was. */
+@media (hover: hover) { .options button:hover { transform: translateY(-3px); box-shadow: inset 0 2px 1px #fffbe8, inset 0 -4px 5px rgb(120 78 20/.35), 0 0 0 3px #ffe08a, 0 0 0 4px #6d4a12, 0 0 18px #ffb93a, 0 10px 12px rgb(60 32 6/.5); } }
 .options button:focus-visible { outline: 3px solid var(--ink-900); outline-offset: 5px; }
 .midnight .options button:focus-visible { outline-color: var(--gold-400); }
 .options button:active { transform: translateY(3px); box-shadow: inset 0 3px 6px rgb(90 55 10/.6), 0 0 0 2px #e6c469, 0 0 0 3px #6d4a12; }
@@ -224,7 +226,8 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
 .hopes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0 1rem; }
 .hopes button { min-height: 124px; padding: .6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; border: 1px solid transparent; border-radius: 6px; background: none; font: 600 1.1875rem/1.1 var(--display); color: var(--text-on-night); }
 .hopes .key { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 48% 52% 50% 50%/52% 48% 52% 48%; font-size: 1.375rem; color: var(--on); background: radial-gradient(circle at 35% 28%, rgb(255 255 255/.35), transparent 42%), var(--c1); border: 3px solid var(--c2); box-shadow: inset 0 -5px 8px rgb(0 0 0/.35), 0 5px 9px rgb(0 0 0/.55); }
-.hopes button:hover, .hopes button:focus-visible { border-color: var(--gold-400); background: rgb(227 194 107/.1); }
+.hopes button:focus-visible { border-color: var(--gold-400); }
+@media (hover: hover) { .hopes button:hover { border-color: var(--gold-400); background: rgb(227 194 107/.1); } }
 .hopes button:last-child { grid-column: 1/-1; flex-direction: row; min-height: 52px; border-color: var(--gold-600); }
 .hopes button:last-child .key { width: 28px; height: 28px; font-size: .875rem; background: none; border: 1px solid; box-shadow: none; color: inherit; }
 .note { color: var(--text-on-night); }
@@ -316,8 +319,8 @@ th { text-align: left; font-weight: 600; }
    It needs JavaScript (for "Skip") and motion, and ends at once with "Skip" or "Still the hall". Every house gets
    the same timing and the same crowd. */
 .ceremony { display: none; position: fixed; z-index: 4; inset: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 1rem 1rem; }
-.stage { display: grid; justify-items: center; }
-.ceremony .hat { width: clamp(280px, 46vh, 440px); }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; width: 100%; }
+.ceremony .hat { width: min(clamp(280px, 46vh, 440px), 88vw); }
 .voice { display: grid; margin-top: 1.5rem; min-height: 7.4rem; }
 .voice > * { grid-area: 1/1; }
 .mutter { font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.4; text-shadow: 0 1px 10px #000; }
@@ -390,6 +393,7 @@ th { text-align: left; font-weight: 600; }
   [data-page=hall] .veil { background: linear-gradient(rgb(7 10 20/.82), rgb(7 10 20/.6) 25%, transparent 38%, transparent 55%, rgb(7 10 20/.8) 68%, rgb(7 10 20/.92)); }
   main { padding: 0 .75rem; }
   .parchment::before { inset: -11px; border-width: 30px; }
+  .grid > .parchment { padding-bottom: 2rem; }
   .still { right: .75rem; top: .6rem; }
   .seal img { width: 84px; }
   .chips { gap: .2rem 1rem; }
