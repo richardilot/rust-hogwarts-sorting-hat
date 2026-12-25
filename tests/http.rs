@@ -501,7 +501,7 @@ async fn golden_codes_show_the_expected_house() {
         let bars = between(&html, "<ul class=\"bars\">", "</ul>");
         assert_eq!(bars.matches("<li data-house=").count(), 4);
         assert_eq!(bars.matches(" %</span>").count(), 4);
-        assert_eq!(html.matches("<circle ").count(), 7);
+        assert_eq!(html.matches("<circle cx=").count(), 7);
         let reasons = between(&html, "<ul class=\"reasons\">", "</ul>");
         assert_eq!(reasons.matches("<li>").count(), 3);
         assert!(html.contains("Your second house: "));

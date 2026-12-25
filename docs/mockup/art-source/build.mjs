@@ -1,4 +1,4 @@
-import fs from 'fs';import {layers,defs} from './scene.mjs';
+import fs from 'fs';import {mockLayers,defs} from './scene.mjs';const layers=mockLayers();
 const repo=process.argv[2],out=process.argv[3],R=f=>fs.readFileSync(f,'utf8');
 const ff=(fam,pkg,w,st='normal')=>`@font-face{font-family:"${fam}";font-weight:${w};font-style:${st};font-display:swap;src:url(data:font/woff2;base64,${fs.readFileSync(`node_modules/@fontsource/${pkg}/files/${pkg}-latin-${w}-${st}.woff2`).toString('base64')}) format("woff2")}`;
 const fonts=[ff('Cinzel','cinzel',600),ff('Cinzel','cinzel',700),ff('Cormorant Garamond','cormorant-garamond',500),ff('Cormorant Garamond','cormorant-garamond',600),ff('Cormorant Garamond','cormorant-garamond',500,'italic'),ff('Cormorant Garamond','cormorant-garamond',600,'italic'),ff('Cormorant SC','cormorant-sc',600)].join('\n');

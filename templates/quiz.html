@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 {% block title %}The Sorting · The Rust Sorting Hat{% endblock %}
+{% block body_attributes %} data-page="quiz"{% endblock %}
 {% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
 {% block content %}
-{{ card|safe }}
+<div class="quiz">
+  {# The Hat stays outside #card, so it keeps moving while HTMX swaps the question (03 §4). #}
+  <div class="seat">{% include "_hat.html" %}</div>
+  {{ card|safe }}
+</div>
 {% endblock %}

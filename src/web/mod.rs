@@ -16,7 +16,10 @@ use axum::{
     routing::{get, post},
 };
 use tower_http::{
-    compression::CompressionLayer,
+    compression::{
+        CompressionLayer, Predicate,
+        predicate::{DefaultPredicate, NotForContentType},
+    },
     trace::{DefaultOnResponse, TraceLayer},
 };
 use tracing::Level;
@@ -29,6 +32,7 @@ const MAX_BODY_BYTES: usize = 4096;
 
 /// The complete application. Layers added last run first (03 §5).
 pub fn router(domain: &'static Domain) -> Router {
+    assets::prepare();
     let router = Router::new()
         .route("/", get(pages::index))
         .route("/about", get(pages::about))
@@ -47,8 +51,10 @@ pub fn router(domain: &'static Domain) -> Router {
         .layer(middleware::from_fn(security::reject_cross_site_posts))
         .layer(DefaultBodyLimit::max(MAX_BODY_BYTES));
 
+    // Pictures are left alone by default; fonts are compressed already, too.
+    let compressible = DefaultPredicate::new().and(NotForContentType::const_new("font/"));
     security::with_headers(router)
-        .layer(CompressionLayer::new())
+        .layer(CompressionLayer::new().compress_when(compressible))
         .layer(
             TraceLayer::new_for_http()
                 .make_span_with(request_span)

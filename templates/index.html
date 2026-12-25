@@ -1,7 +1,16 @@
 {% extends "base.html" %}
+{% block body_attributes %} data-page="hall"{% endblock %}
 {% block content %}
-<h1>Which House Are You, <em>Really</em>?</h1>
-<p>Forty questions from real personality science, and one very old hat. Answer honestly, and it will find the house that fits you best. It takes about 6–8 minutes, with no sign-up and nothing stored.</p>
-<p><a class="button" href="/start">Begin the Sorting</a></p>
-<p><a href="/about">How does this work?</a></p>
+<div class="landing">
+  <h1 class="foil">Which House Are You, <em>Really</em>?</h1>
+  <p class="sub">Forty questions from real personality science. One very old hat.</p>
+  <p class="sub small">Answer honestly, and it will find the house that fits you best.</p>
+  <div class="perch" aria-hidden="true">
+    {% include "_hat.html" %}
+    <img src="{{ crate::web::assets::asset_url("img/stool.webp") }}" alt="" width="400" height="309">
+  </div>
+  <a class="seal" href="/start">{% include "_seal.html" %}<span>Begin the Sorting</span></a>
+  <ul class="chips"><li>6–8 minutes</li><li>No sign-up, nothing stored</li><li>Based on published research</li></ul>
+  <p><a class="link" href="/about">How does this work?</a></p>
+</div>
 {% endblock %}

@@ -3,13 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a14">
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
   <title>{% block title %}The Rust Sorting Hat{% endblock %}</title>
+  <link rel="icon" href="{{ crate::web::assets::asset_url("img/favicon.svg") }}" type="image/svg+xml">
+  <link rel="preload" href="{{ crate::web::assets::asset_url("fonts/cinzel-700-normal.woff2") }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ crate::web::assets::asset_url("fonts/cormorant-garamond-500-normal.woff2") }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ crate::web::assets::asset_url("css/app.css") }}">
   <script src="{{ crate::web::assets::asset_url("js/htmx.min.js") }}" defer></script>
   <script src="{{ crate::web::assets::asset_url("js/app.js") }}" defer></script>
 </head>
 <body{% block body_attributes %}{% endblock %}>
+  {% block hall %}{% include "_hall.html" %}{% endblock %}
+  <label class="still"><input type="checkbox" id="still" autocomplete="off">Still the hall</label>
   <main>
     {% block content %}{% endblock %}
   </main>

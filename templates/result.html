@@ -1,10 +1,13 @@
 {% extends "base.html" %}
 {% block title %}{{ house.name() }} · The Rust Sorting Hat{% endblock %}
 {% block body_attributes %} data-page="result" data-house="{{ house.slug() }}"{% endblock %}
+{% block hall %}{% include "_hall_cheer.html" %}{% endblock %}
 {% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
 {% block content %}
 <div class="result">
+  {% include "_hat.html" %}
   <header class="banner">
+    <img class="sigil" src="{{ crate::web::assets::house_asset_url("crest", house, "") }}" alt="" width="656" height="748">
     <p class="lead">The Hat has decided. You belong in…</p>
     <h1 class="foil" id="house" tabindex="-1">{{ house.name() }}</h1>
     <p class="tag">{{ copy.tagline }}</p>
@@ -91,6 +94,7 @@
     {% if let Some(shadow) = shadow %}{% include "_shadow.html" %}{% endif %}
 
     <section class="second wide" data-house="{{ second.slug() }}">
+      <img class="sigil" src="{{ crate::web::assets::house_asset_url("crest", second, "") }}" alt="" width="656" height="748" loading="lazy">
       <div>
         <h2>Your second house: {{ second.name() }}</h2>
         <p>{{ second_copy.tagline }}</p>

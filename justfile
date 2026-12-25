@@ -6,7 +6,7 @@ default:
 run:
     cargo run --release
 
-# Run a debug build, which reads static files from disk
+# Run a debug build. Restart it to pick up changed static files
 dev:
     RUST_LOG=${RUST_LOG:-debug} cargo run
 
