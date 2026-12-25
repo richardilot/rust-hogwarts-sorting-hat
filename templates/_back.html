@@ -1,5 +1,5 @@
 {% if !progress.answers.is_empty() %}
-<form action="/quiz/back" method="post" hx-post="/quiz/back" hx-target="#card" hx-swap="outerHTML transition:true" hx-sync="#card:drop">
+<form action="/quiz/back" method="post" hx-post="/quiz/back" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
   {% include "_state.html" %}
   <button class="ghost" type="submit" data-back>← Back</button>
 </form>

@@ -95,6 +95,16 @@ impl House {
             Self::Slytherin => "Slytherin",
         }
     }
+
+    /// The name in data keys, CSS hooks and file names.
+    pub const fn slug(self) -> &'static str {
+        match self {
+            Self::Gryffindor => "gryffindor",
+            Self::Hufflepuff => "hufflepuff",
+            Self::Ravenclaw => "ravenclaw",
+            Self::Slytherin => "slytherin",
+        }
+    }
 }
 
 /// Whether agreeing with an item raises or lowers its trait.
@@ -123,6 +133,8 @@ pub struct Item {
     pub text: String,
     /// Human-readable name of the source inventory (FR-13).
     pub source_label: String,
+    /// A narrower label for the answer breakdown (FR-11).
+    pub facet: Option<String>,
     pub verified: bool,
 }
 

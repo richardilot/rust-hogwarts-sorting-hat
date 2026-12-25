@@ -297,7 +297,7 @@ is not public domain (CR-002).
 - Jonason, P. K., & Webster, G. D. (2010). The dirty dozen: A concise measure of the Dark Triad. *Psychological Assessment, 22*(2), 420–432. (Considered and rejected; see §11.2.)
 - Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. *Assessment, 21*(1), 28–41.
 - Knitter, L. A., Hoffmann, J., Eid, M., & Koch, T. (2025). Measuring the dark triad: A meta-analytical SEM study of two prominent short scales. *Frontiers in Psychology, 15*, 1469970. https://doi.org/10.3389/fpsyg.2024.1469970
-- *A critical review of the Short Dark Triad (SD3)* — University of Birmingham, peer-reviewed article (full citation to be completed in checkpoint 2.4): recommends caution in interpreting SD3 scores.
+- Latham, L., & Stephenson, Z. (2025). A critical review of the Short Dark Triad (SD3). *Personality Science, 6*, 27000710251388327. https://doi.org/10.1177/27000710251388327 (Recommends caution in interpreting SD3 scores. Citation taken from the DOI record; abstract only checked.)
 - Lee, K., & Ashton, M. C. (2005). Psychopathy, Machiavellianism, and narcissism in the Five-Factor Model and the HEXACO model of personality structure. *Personality and Individual Differences, 38*, 1571–1582. (Direction of the provisional H/A–Dark Triad correlations.)
 - Tourangeau, R., Couper, M. P., & Steiger, D. M. (2003). Humanizing self-administered surveys: Experiments on social presence in web and IVR surveys. *Computers in Human Behavior, 19*(1), 1–24. https://doi.org/10.1016/S0747-5632(02)00032-8 (Abstract only checked.)
 

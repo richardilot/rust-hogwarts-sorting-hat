@@ -1,15 +1,19 @@
 <section id="card" aria-live="polite">
   {% include "_progress.html" %}
-  <p class="stem">{{ title }}</p>
-  <h1 id="question" tabindex="-1">{{ prompt }}</h1>
-  <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML transition:true" hx-sync="#card:drop">
-    {% include "_state.html" %}
-    <div class="options" role="group" aria-labelledby="question">
-      {% for option in options %}
-      <button type="submit" name="c" value="{{ option.value }}" data-key="{{ loop.index }}"><span class="key" aria-hidden="true">{{ loop.index }}</span> {{ option.label }}</button>
-      {% endfor %}
-    </div>
-  </form>
-  <p>{{ note }}</p>
-  {% include "_back.html" %}
+  <div class="midnight qcard gilded">
+    <h1 id="question" tabindex="-1">
+      <span class="vh">Question {{ progress.number }} of {{ progress.total }}.</span>
+      <span class="stem">{{ title }}</span> <span class="statement">{{ prompt }}</span>
+    </h1>
+    <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
+      {% include "_state.html" %}
+      <div class="hopes" role="group" aria-labelledby="question">
+        {% for (option, house) in options %}
+        <button type="submit" name="c" value="{{ option.value }}" data-key="{{ loop.index }}"{% if let Some(house) = house %} data-house="{{ house.slug() }}"{% endif %}><span class="key" aria-hidden="true">{{ loop.index }}</span> <span>{{ option.label }}</span></button>
+        {% endfor %}
+      </div>
+    </form>
+    <p class="note">{{ note }}</p>
+    <div class="cardfoot">{% include "_back.html" %}</div>
+  </div>
 </section>

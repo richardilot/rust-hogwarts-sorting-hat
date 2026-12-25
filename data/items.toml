@@ -14,6 +14,7 @@
 #
 # CHANGING `order` OR ADDING/REMOVING ITEMS BREAKS EXISTING RESULT CODES -> bump the code VERSION.
 
+# FR-13: a source label is shown under the question, so it names the inventory only, never the trait.
 stem = "Generally or typically, I…"
 instruction = "Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, compared with other people you know of roughly your age."
 
@@ -26,12 +27,12 @@ citation = "Goldberg, L. R. (1992). The development of markers for the Big-Five 
 url = "https://ipip.ori.org/new_ipip-50-item-scale.htm"
 
 [sources.ipip_hexaco]
-label = "IPIP · HEXACO Honesty-Humility scales"
+label = "IPIP · HEXACO scales"
 citation = "Ashton, M. C., Lee, K., & Goldberg, L. R. (2007). The IPIP–HEXACO scales. Personality and Individual Differences, 42, 1515–1526."
 url = "https://ipip.ori.org/newHEXACO_PI_key.htm"
 
 [sources.ipip_via]
-label = "IPIP · VIA character strengths (Valor/Bravery)"
+label = "IPIP · VIA character strengths"
 citation = "IPIP proxy scales for the VIA Inventory of Strengths; Peterson, C., & Seligman, M. E. P. (2004). Character Strengths and Virtues."
 url = "https://ipip.ori.org/newVIAKey.htm"
 
@@ -398,7 +399,7 @@ interlude_text = "You chose the Extended Sorting. The next 27 statements come fr
 labels = ["Disagree strongly", "Disagree", "Neither agree nor disagree", "Agree", "Agree strongly"]
 
 [sources.sd3]
-label = "Short Dark Triad (SD3)"
+label = "Short Dark Triad (Jones & Paulhus, 2014)"
 citation = "Jones, D. N., & Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. Assessment, 21(1), 28–41."
 url = "https://www2.psych.ubc.ca/~dpaulhus/research/DARK_TRAITS/"
 licence = "research use with attribution; not public domain"

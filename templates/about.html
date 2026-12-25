@@ -1,9 +1,89 @@
 {% extends "base.html" %}
 {% block title %}How it works · The Rust Sorting Hat{% endblock %}
+{% block body_attributes %} data-page="read"{% endblock %}
 {% block content %}
-<h1>How does this work?</h1>
-<p>You rate 40 short statements about yourself. They come from the International Personality Item Pool, a public collection that researchers use to study personality.</p>
-<p>Your answers become seven trait scores, and the Hat compares them with what each house is known for. Your answers travel only in your own links: the server never saves them.</p>
-<p>The full story, with the research behind it, is still being written.</p>
-<p><a class="button" href="/start">Begin the Sorting</a></p>
+<article class="parchment read">
+  <h1>How does this work?</h1>
+  <p class="intro">Real questionnaire items, a little arithmetic and one very old hat.</p>
+
+  <h2>What this is</h2>
+  <p>Most house quizzes make up their questions. This one borrows them from personality research. You rate 40 short statements about yourself, plus one question from the Hat, and your answers become seven trait scores. The Hat then compares those scores with what each house is known for.</p>
+  <p>It is <strong>inspired by research, and made for fun</strong>. The whole test has never been validated, and it is not a psychological or medical assessment. Houses don't make anyone good or bad.</p>
+
+  <h2>Why not the DSM-5?</h2>
+  <p>People sometimes expect a personality quiz to use the DSM-5. That is a manual clinicians use to diagnose mental disorders. It is not a personality test, and it has no place in a quiz like this. Psychologists describe everyday personality with traits: things everybody has, some more and some less.</p>
+
+  <h2>The traits we measure</h2>
+  <dl class="traits-list">
+    {% for (name, meaning) in traits %}
+    <div><dt>{{ name }}</dt><dd>{{ meaning }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p>The first five are the <strong>Big Five</strong>, the best-studied description of personality. Honesty-Humility comes from the <strong>HEXACO</strong> model, which adds it as a sixth trait. Bravery is one of the <strong>VIA</strong> character strengths. All 40 statements come word for word from the <a href="https://ipip.ori.org/">International Personality Item Pool</a> (IPIP), a public-domain collection that researchers use around the world.</p>
+
+  <h2>How the Hat decides</h2>
+  <ol>
+    <li><strong>It scores your traits.</strong> Each trait is the average of five or six answers. Some statements count in reverse, so “Don't talk a lot” lowers Extraversion.</li>
+    <li><strong>It compares you with typical people.</strong> A score of 78 means “higher than about 78 out of 100”.</li>
+    <li><strong>It weighs the traits for each house.</strong> Bravery counts most for Gryffindor, Agreeableness for Hufflepuff, and Intellect &amp; Imagination for Ravenclaw. Slytherin looks for a low Honesty-Humility score: people who aim high and don't hide it.</li>
+    <li><strong>It keeps the houses fair.</strong> We simulated a million visitors and adjusted the scale until every house welcomed about a quarter of them.</li>
+    <li><strong>It listens to you, sometimes.</strong> If your top two houses are almost level, that is a Hatstall. Only then does your answer to the Hat's Question count, and only if you hoped for one of those two.</li>
+  </ol>
+  <p>The weights are <strong>judgement calls informed by published results</strong>. They were not calculated from data. Your result page marks every reason as “research” or “design hypothesis”, so you can tell which is which.</p>
+
+  <h2>What the research found</h2>
+  <p>Three peer-reviewed studies have asked whether house members differ in personality.</p>
+  <ul>
+    <li><strong>Crysel and colleagues (2015)</strong> found that Hufflepuffs were more agreeable and Ravenclaws enjoyed thinking more. Gryffindors were slightly more extraverted, and Slytherins scored higher on traits to do with power and self-interest.</li>
+    <li><strong>Jakob and colleagues (2019)</strong> repeated the idea with more people. The pattern was similar, but the differences were small, and they vanished for people who had been sorted against their wishes.</li>
+    <li><strong>Baran and colleagues (2025)</strong> used the HEXACO model. Hufflepuffs scored higher on Agreeableness and Honesty-Humility, Ravenclaws enjoyed thinking more, and Slytherins were more strategic and more competitive. The differences were clearer among people who had read the books.</li>
+  </ul>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>The differences in these studies are small to moderate, and they partly depend on fans <em>wanting</em> a house.</li>
+    <li>The figures for “typical people” are provisional, so every percentile is approximate.</li>
+    <li>The link between Bravery and Gryffindor is our own hypothesis. No study had measured it.</li>
+    <li>Everyone likes to look good, even to a hat. That is why the quiz doesn't tell you which trait a statement measures.</li>
+    <li>An animated Hat watches you during the quiz. It reacts in the same way to every answer, but we haven't tested whether it affects how people answer.</li>
+  </ul>
+
+  <h2 id="extended">The Extended Sorting</h2>
+  <p>Adults can choose a longer version. It adds the 27 statements of the SD3, a published research scale of everyday “dark” personality traits, and a story about each house's Shadow Side. It needs extra care:</p>
+  <ul>
+    <li>The figures for typical people, and the way these traits go together, are provisional estimates, so the percentiles are approximate.</li>
+    <li>Researchers still debate how well the scale works, and two of its three parts overlap strongly. Read the scores as rough hints about everyday personality. They are not a diagnosis, and they shouldn't be used for any real decision.</li>
+    <li>One of its statements is nearly the same as one in the Standard Sorting, so that answer counts a little more.</li>
+    <li>The Shadow Side is a story, not a measurement, and it never changes your house. Apart from Slytherin's, its links to traits are guesses.</li>
+    <li>We ask for a birth month and year and take your word for it. That is not proof of age.</li>
+  </ul>
+  <p>The SD3 belongs to its authors, Daniel Jones and Delroy Paulhus. It is free for research use with attribution, but it is not in the public domain.</p>
+
+  <h2>Privacy</h2>
+  <p>Nothing you enter is stored on the server. There are no accounts, no cookies and no trackers, and the pages load nothing from other websites. While you play, your answers travel inside the page itself. Your birth month and year are used once, to choose your questions, and then forgotten.</p>
+  <p>Your result link <em>is</em> your result: all your answers are packed into the code at the end. Anyone you give the link to can open the same page, including the answer breakdown.</p>
+
+  <h2>References</h2>
+  <ul class="references">
+    <li>Ashton, M. C., Lee, K., &amp; Goldberg, L. R. (2007). The IPIP–HEXACO scales. <cite>Personality and Individual Differences, 42</cite>, 1515–1526.</li>
+    <li>Baran, L., Flakus, M., &amp; Stefanek, F. (2025). Harry Potter and personality assessment: The utility of the Sorting Hat Quiz in personality traits' assessment. <cite>PLoS One, 20</cite>(11), e0336123. <a href="https://doi.org/10.1371/journal.pone.0336123">doi.org/10.1371/journal.pone.0336123</a></li>
+    <li>Conrad, F. G., Schober, M. F., Jans, M., Orlowski, R. A., Nielsen, D., &amp; Levenstein, R. (2015). Comprehension and engagement in survey interviews with virtual agents. <cite>Frontiers in Psychology, 6</cite>, 1578. <a href="https://doi.org/10.3389/fpsyg.2015.01578">doi.org/10.3389/fpsyg.2015.01578</a></li>
+    <li>Crysel, L. C., Cook, C. L., Schember, T. O., &amp; Webster, G. D. (2015). Harry Potter and the measures of personality: Extraverted Gryffindors, agreeable Hufflepuffs, clever Ravenclaws, and manipulative Slytherins. <cite>Personality and Individual Differences, 83</cite>, 174–179.</li>
+    <li>Donnellan, M. B., Oswald, F. L., Baird, B. M., &amp; Lucas, R. E. (2006). The Mini-IPIP scales. <cite>Psychological Assessment, 18</cite>(2), 192–203.</li>
+    <li>Goldberg, L. R. (1992). The development of markers for the Big-Five factor structure. <cite>Psychological Assessment, 4</cite>, 26–42.</li>
+    <li>Goldberg, L. R., et al. (2006). The International Personality Item Pool and the future of public-domain personality measures. <cite>Journal of Research in Personality, 40</cite>, 84–96.</li>
+    <li>Jakob, L., Garcia-Garzon, E., Jarke, H., &amp; Dablander, F. (2019). The science behind the magic? The relation of the Harry Potter “Sorting Hat Quiz” to personality and human values. <cite>Collabra: Psychology, 5</cite>(1), 31. <a href="https://doi.org/10.1525/collabra.240">doi.org/10.1525/collabra.240</a></li>
+    <li>Jonason, P. K., &amp; Webster, G. D. (2010). The dirty dozen: A concise measure of the Dark Triad. <cite>Psychological Assessment, 22</cite>(2), 420–432. (Considered, but not used.)</li>
+    <li>Jones, D. N., &amp; Paulhus, D. L. (2014). Introducing the Short Dark Triad (SD3): A brief measure of dark personality traits. <cite>Assessment, 21</cite>(1), 28–41.</li>
+    <li>Knitter, L. A., Hoffmann, J., Eid, M., &amp; Koch, T. (2025). Measuring the dark triad: A meta-analytical SEM study of two prominent short scales. <cite>Frontiers in Psychology, 15</cite>, 1469970. <a href="https://doi.org/10.3389/fpsyg.2024.1469970">doi.org/10.3389/fpsyg.2024.1469970</a></li>
+    <li>Latham, L., &amp; Stephenson, Z. (2025). A critical review of the Short Dark Triad (SD3). <cite>Personality Science, 6</cite>, 27000710251388327. <a href="https://doi.org/10.1177/27000710251388327">doi.org/10.1177/27000710251388327</a></li>
+    <li>Lee, K., &amp; Ashton, M. C. (2005). Psychopathy, Machiavellianism, and narcissism in the Five-Factor Model and the HEXACO model of personality structure. <cite>Personality and Individual Differences, 38</cite>, 1571–1582.</li>
+    <li>Peterson, C., &amp; Seligman, M. E. P. (2004). <cite>Character strengths and virtues</cite>. Oxford University Press.</li>
+    <li>Tourangeau, R., Couper, M. P., &amp; Steiger, D. M. (2003). Humanizing self-administered surveys: Experiments on social presence in web and IVR surveys. <cite>Computers in Human Behavior, 19</cite>(1), 1–24. <a href="https://doi.org/10.1016/S0747-5632(02)00032-8">doi.org/10.1016/S0747-5632(02)00032-8</a></li>
+  </ul>
+
+  <h2>Not affiliated</h2>
+  <p>This is an unofficial fan project. It is not affiliated with or endorsed by J.K. Rowling, Warner Bros. Entertainment or Wizarding World Digital. House names belong to their owners. The fonts are Cinzel, Cormorant Garamond and Cormorant SC, under the <a href="https://openfontlicense.org">SIL Open Font License</a>.</p>
+  <p class="actions"><a class="seal" href="/start">{% include "_seal.html" %}<span>Begin the Sorting</span></a></p>
+</article>
 {% endblock %}

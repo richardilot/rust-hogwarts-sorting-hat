@@ -1,19 +1,24 @@
 <section id="card" aria-live="polite">
   {% include "_progress.html" %}
-  {% if let Some(instruction) = instruction %}
-  <p class="instruction">{{ instruction }}</p>
-  {% endif %}
-  <h1 id="question" tabindex="-1">
-    {% if let Some(stem) = stem %}<span class="stem">{{ stem }}</span> {% endif %}{{ text }}
-  </h1>
-  <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML transition:true" hx-sync="#card:drop">
-    {% include "_state.html" %}
-    <div class="options" role="group" aria-labelledby="question">
-      {% for option in options %}
-      <button type="submit" name="v" value="{{ option.value }}" data-key="{{ loop.index }}"{% if option.selected %} class="selected"{% endif %}><span class="key" aria-hidden="true">{{ loop.index }}</span> {{ option.label }}{% if option.selected %} <span class="mark">✓ your earlier answer</span>{% endif %}</button>
-      {% endfor %}
+  <div class="{% if stem.is_some() %}parchment{% else %}midnight{% endif %} qcard">
+    {% if let Some(instruction) = instruction %}
+    <p class="instruction">{{ instruction }}</p>
+    {% endif %}
+    <h1 id="question" tabindex="-1">
+      <span class="vh">Question {{ progress.number }} of {{ progress.total }}.</span>
+      {% if let Some(stem) = stem %}<span class="stem">{{ stem }}</span> {% endif %}<span class="statement">{{ text }}</span>
+    </h1>
+    <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
+      {% include "_state.html" %}
+      <div class="options" role="group" aria-labelledby="question">
+        {% for option in options %}
+        <button type="submit" name="v" value="{{ option.value }}" data-key="{{ loop.index }}"{% if option.selected %} class="selected"{% endif %}><span class="key" aria-hidden="true">{{ loop.index }}</span> <span>{{ option.label }}</span>{% if option.selected %} <span class="mark">✓ earlier<span class="more"> answer</span></span>{% endif %}</button>
+        {% endfor %}
+      </div>
+    </form>
+    <div class="cardfoot">
+      {% include "_back.html" %}
+      <p class="source">Source: {{ source }}</p>
     </div>
-  </form>
-  {% include "_back.html" %}
-  <p class="source">Source: {{ source }}</p>
+  </div>
 </section>

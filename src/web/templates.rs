@@ -7,8 +7,7 @@ use crate::domain::{
     Domain,
     code::QuizState,
     mode::Mode,
-    model::{House, Item, STANDARD_ITEMS},
-    scoring::Profile,
+    model::{Choice, House, Item, STANDARD_ITEMS, STANDARD_TRAITS, Trait},
 };
 
 const MONTHS: [&str; 12] = [
@@ -32,7 +31,23 @@ pub struct IndexPage;
 
 #[derive(Template, WebTemplate)]
 #[template(path = "about.html")]
-pub struct AboutPage;
+pub struct AboutPage<'a> {
+    /// Name and plain meaning of the seven Standard traits.
+    traits: Vec<(&'a str, &'a str)>,
+}
+
+impl<'a> AboutPage<'a> {
+    pub fn new(domain: &'a Domain) -> Self {
+        let row = |t: Trait| {
+            let name = &*domain.trait_names[t.index()];
+            (name, &*domain.content.trait_copy(t).meaning)
+        };
+        let standard = Trait::ALL.into_iter().take(STANDARD_TRAITS);
+        Self {
+            traits: standard.map(row).collect(),
+        }
+    }
+}
 
 #[derive(Template, WebTemplate)]
 #[template(path = "error.html")]
@@ -71,20 +86,29 @@ impl<'a> QuizPage<'a> {
 }
 
 /// What every card carries: the quiz state and the position (FR-04).
-pub struct Progress {
+pub struct Progress<'a> {
     pub mode: &'static str,
     pub answers: String,
     pub number: usize,
     pub total: usize,
+    /// Where the gold part of the ribbon ends, in its own units.
+    pub filled: usize,
+    /// FR-28: chosen from the mode and the position, never from an answer (02 §5b).
+    pub hat_line: Option<&'a str>,
 }
 
-impl Progress {
-    fn new(state: &QuizState) -> Self {
+impl<'a> Progress<'a> {
+    fn new(domain: &'a Domain, state: &QuizState) -> Self {
+        let mode = state.mode();
+        let number = state.answered() + 1;
+        let total = mode.question_count();
         Self {
-            mode: state.mode().code(),
+            mode: mode.code(),
             answers: state.to_string(),
-            number: state.answered() + 1,
-            total: state.mode().question_count(),
+            number,
+            total,
+            filled: 4 + 664 * (number - 1) / (total - 1),
+            hat_line: domain.content.quiz_line(mode, number),
         }
     }
 }
@@ -102,7 +126,7 @@ pub struct AnswerOption<'a> {
 pub enum Card<'a> {
     #[template(path = "_question.html")]
     Question {
-        progress: Progress,
+        progress: Progress<'a>,
         /// Shown on the first item of each block only.
         instruction: Option<&'a str>,
         /// SD3 items are whole sentences and have no stem.
@@ -113,17 +137,18 @@ pub enum Card<'a> {
     },
     #[template(path = "_interlude.html")]
     Interlude {
-        progress: Progress,
+        progress: Progress<'a>,
         title: &'a str,
         text: &'a str,
     },
     #[template(path = "_hat_question.html")]
     HatQuestion {
-        progress: Progress,
+        progress: Progress<'a>,
         title: &'a str,
         prompt: &'a str,
         note: &'a str,
-        options: Vec<AnswerOption<'a>>,
+        /// `None` is "Let the Hat decide".
+        options: Vec<(AnswerOption<'a>, Option<House>)>,
     },
 }
 
@@ -134,7 +159,7 @@ impl<'a> Card<'a> {
         if let Some(item) = domain.items.get(position) {
             let instruction = (position == 0).then_some(&*domain.standard_scale.instruction);
             return Self::Question {
-                progress: Progress::new(state),
+                progress: Progress::new(domain, state),
                 instruction,
                 stem: Some(&domain.stem),
                 text: lower_first(&item.text),
@@ -151,7 +176,7 @@ impl<'a> Card<'a> {
         if let Some(item) = dark_item {
             let instruction = (dark_position == 0).then_some(&*domain.dark_scale.instruction);
             return Self::Question {
-                progress: Progress::new(state),
+                progress: Progress::new(domain, state),
                 instruction,
                 stem: None,
                 text: item.text.clone(),
@@ -161,13 +186,20 @@ impl<'a> Card<'a> {
         }
 
         let question = &domain.hat_question;
-        let options = question.options.iter().map(|(choice, label)| AnswerOption {
-            value: choice.to_byte(),
-            label,
-            selected: false,
+        let options = question.options.iter().map(|(choice, label)| {
+            let option = AnswerOption {
+                value: choice.to_byte(),
+                label,
+                selected: false,
+            };
+            let house = match choice {
+                Choice::Prefer(house) => Some(*house),
+                Choice::HatDecides => None,
+            };
+            (option, house)
         });
         Self::HatQuestion {
-            progress: Progress::new(state),
+            progress: Progress::new(domain, state),
             title: &question.title,
             prompt: &question.prompt,
             note: &question.note,
@@ -178,7 +210,7 @@ impl<'a> Card<'a> {
     /// FR-23: the pause between the 40 Standard items and the SD3 block.
     pub fn interlude(domain: &'a Domain, state: &QuizState) -> Self {
         Self::Interlude {
-            progress: Progress::new(state),
+            progress: Progress::new(domain, state),
             title: &domain.interlude.title,
             text: &domain.interlude.text,
         }
@@ -203,34 +235,5 @@ fn lower_first(text: &str) -> String {
     match chars.next() {
         Some(first) => first.to_lowercase().chain(chars).collect(),
         None => String::new(),
-    }
-}
-
-/// The plain Stage 1 result. The full page arrives in checkpoint 2.2.
-#[derive(Template, WebTemplate)]
-#[template(path = "result.html")]
-pub struct ResultPage {
-    pub house: &'static str,
-    /// House name and rounded match, sorted house first.
-    pub matches: Vec<(&'static str, String)>,
-    /// Changes the disclaimer, as in `QuizPage`.
-    pub extended: bool,
-}
-
-impl ResultPage {
-    pub fn new(profile: &Profile) -> Self {
-        let row = |house: House| {
-            let pct = profile.match_pct[house.index()];
-            (house.name(), format!("{pct:.1}"))
-        };
-        let others = profile.ranked.into_iter().filter(|&h| h != profile.sorted);
-        Self {
-            house: profile.sorted.name(),
-            extended: profile.mode == Mode::Extended,
-            matches: std::iter::once(profile.sorted)
-                .chain(others)
-                .map(row)
-                .collect(),
-        }
     }
 }

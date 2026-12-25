@@ -8,8 +8,8 @@ where work stopped, see `PROGRESS.md`.
 | Stage | Model | Effort | Status | Sign-off (owner, date) | Notes |
 |---|---|---|---|---|---|
 | Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
-| 1 · Playable quiz | Opus 5.6 | Low | 🟡 awaiting sign-off | | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
-| 2 · Finished app | Opus 5.6 | Medium | ⏳ not started | | Checkpoints 2.1–2.7. Ends with screenshots for the owner. |
+| 1 · Playable quiz | Opus 5.6 | Low | ✅ signed off | owner, 2026-12-25 (PR #1 merged, Stage 2 started) | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
+| 2 · Finished app | Opus 5.6 | Medium | 🟡 awaiting sign-off | | Finished 2026-12-26. Checkpoints 2.1–2.7. Screenshots in `docs/screenshots/stage-2`. |
 | 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ⏳ not started | | Checkpoints 3.1–3.6 |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
 
@@ -112,12 +112,15 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 1.8 | Release binary size | 3.4 MB | ≤ 15 MB (NFR-P4) |
 | 1.6 | Decode + score + explain, criterion median | 0.29 µs Standard, 0.36 µs Extended | ≤ 5 µs (NFR-P1) |
 | 1.6 | Calibrator, 1M samples | 0.1 s in either mode, single thread | < 1 s (NFR-P9) |
+| 2.7 | Lighthouse performance, mobile, simulated (pre-check) | `/` 87, `/start` 86, `/about` 94, result 81 | target ≥ 95 (NFR-P8). The art is the cause, which CR-003 accepts. No layout shift, no blocking |
+| 2.7 | Frame rate on a phone-size screen with a 4× slower CPU | 60 fps on the landing page and during the reveal | |
+| 2.7 | Release binary size with all art and fonts | 4.8 MB | ≤ 15 MB (NFR-P4) |
 
 ## Defects
 
 | ID | Severity | Req | Description | Fix commit | Status |
 |---|---|---|---|---|---|
-| D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | | open |
+| D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | the commit titled `2.1:` | fixed 2026-12-25; `no_question_page_names_a_trait` guards it |
 
 ## Session log
 
@@ -130,3 +133,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-24 | Opus 5.6 | Stage 1 | Checkpoints 1.1–1.8. The quiz is playable from age gate to house, with and without JavaScript (checked in headless Edge). All 67 item texts verified; two SD3 items and the SD3 instruction corrected to the published paper. Offsets regenerated in Rust; planning figures reproduced. `learn` branch created. No deviations from the requirements; small decisions are listed in `PROGRESS.md`. |
 | 2026-12-24 | Opus 5.6 | Plan change | CR-001 / ADR-004: living Hat and hall added to documents 01–06, `PROGRESS.md` and `CLAUDE.md`. No code changed. |
 | 2026-12-25 | Opus 5.6 | Mock-up and plan change | Clickable mock-up of the hall, one question, the Hat's states and all four reveals, with its art sources. CR-003 / ADR-005 added to documents 00, 01, 03, 04, 05, `PROGRESS.md` and `CLAUDE.md`. Defect D-01 found and logged. No app code changed. |
+| 2026-12-26 | Opus 5.6 | Stage 2 | Checkpoints 2.1–2.7. Written content with a lint test, full result pages, about and error pages, and the mock-up's look on every page. D-01 fixed. The missing SD3 review citation is completed. No deviations from the requirements; one content question for the owner is in `PROGRESS.md`. |

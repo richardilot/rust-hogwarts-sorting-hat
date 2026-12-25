@@ -8,7 +8,7 @@ use axum::{
 };
 use common::*;
 use rust_sorting_hat::domain::{
-    model::{Answers, STANDARD_ITEMS},
+    model::{Answers, STANDARD_ITEMS, Trait},
     testdata,
 };
 
@@ -117,6 +117,41 @@ async fn the_landing_page_leads_to_the_age_gate() {
     assert_eq!(get("/about").await.status(), StatusCode::OK);
 }
 
+// FR-12, NFR-E1
+#[tokio::test]
+async fn the_about_page_explains_the_science_and_its_limits() {
+    let html = text(get("/about").await).await;
+    for expected in [
+        "10.1371/journal.pone.0336123",
+        "10.1525/collabra.240",
+        "Extraverted Gryffindors, agreeable Hufflepuffs",
+        "Latham, L., &amp; Stephenson, Z. (2025)",
+        "Why not the DSM-5?",
+        "Big Five",
+        "HEXACO",
+        "VIA",
+        "International Personality Item Pool",
+        "Limitations",
+        "not proof of age",
+        "not affiliated with or endorsed by",
+        "This sorting is for fun.",
+    ] {
+        assert!(html.contains(expected), "{expected}");
+    }
+    // Anyone may read this page, so only the published titles may use the constructs' names.
+    let prose = html.split("<h2>References</h2>").next().unwrap();
+    for word in [
+        "machiavel",
+        "narcissis",
+        "psychopath",
+        "dark triad",
+        "manipulat",
+        "evil",
+    ] {
+        assert!(!prose.to_lowercase().contains(word), "{word}");
+    }
+}
+
 // ── Age gate and version choice ─────────────────────────────────────────────────────────────────
 
 // FR-21
@@ -204,7 +239,8 @@ async fn play(answers: &Answers, htmx: bool) -> String {
         // The first letter follows the stem in lower case.
         assert!(html.contains(&item.text[1..]), "item {}", item.id);
         assert!(html.contains(&format!("{} of {total}", i + 1)));
-        assert!(html.contains(&format!("Source: {}", item.source_label)));
+        let source = item.source_label.replace('&', "&#38;");
+        assert!(html.contains(&format!("Source: {source}")));
 
         html = step(&html, &format!("v={response}"), htmx).await;
         if extended && i + 1 == STANDARD_ITEMS {
@@ -290,6 +326,85 @@ async fn a_question_shows_its_scale_and_source_but_not_its_trait() {
     for name in &DOMAIN.trait_names {
         assert!(!html.contains(name.as_str()), "{name}");
     }
+}
+
+/// Defect D-01: neither the full trait names nor the words in them may appear on any question,
+/// apart from the published wording of the item itself.
+#[tokio::test]
+async fn no_question_page_names_a_trait() {
+    let copy = |t| &DOMAIN.content.trait_copy(t).short;
+    let names = Trait::ALL
+        .into_iter()
+        .flat_map(|t| [&DOMAIN.trait_names[t.index()], copy(t)]);
+    let mut hints: Vec<String> = names
+        .flat_map(|name| name.split([' ', '-']))
+        .filter(|word| word.len() > 1)
+        .map(str::to_lowercase)
+        .collect();
+    hints.push("valor".to_owned());
+
+    for mode in ["s", "x"] {
+        let items = if mode == "s" { 40 } else { 67 };
+        for (answered, item) in DOMAIN.items.iter().chain(&DOMAIN.dark_items).enumerate() {
+            if answered >= items {
+                break;
+            }
+            // Go back from the next question, which shows this item again.
+            let digits = "3".repeat(answered + 1);
+            let html = text(post("/quiz/back", &format!("m={mode}&a={digits}")).await).await;
+            assert!(html.contains(&item.text[1..]), "item {}", item.id);
+            let rest = html.replace(&item.text[1..], "").to_lowercase();
+            for hint in &hints {
+                assert!(!rest.contains(hint.as_str()), "{hint:?} beside {}", item.id);
+            }
+        }
+    }
+}
+
+// FR-28, 02 §5b: whatever was answered, the next card is the same.
+#[tokio::test]
+async fn the_next_card_does_not_depend_on_the_answer() {
+    for (mode, items) in [("s", 40), ("x", 67)] {
+        for answered in 0..items {
+            let before = "3".repeat(answered);
+            let mut cards = Vec::new();
+            for v in 1..=5 {
+                let body = format!("m={mode}&a={before}&v={v}");
+                let html = text(post_htmx("/quiz/answer", &body).await).await;
+                // Only the hidden state may differ.
+                cards.push(html.replace(&format!("name=\"a\" value=\"{before}{v}\""), ""));
+            }
+            assert!(
+                cards.iter().all(|card| card == &cards[0]),
+                "{mode} {answered}"
+            );
+        }
+    }
+}
+
+// FR-29, NFR-A4, 03 §4
+#[tokio::test]
+async fn the_hall_and_its_pause_control_are_outside_the_card() {
+    let result = result_path(&testdata::lion(&DOMAIN));
+    let quiz = text(post("/start/version", "v=s").await).await;
+    let mut pages = vec![quiz];
+    for path in ["/", "/start", "/about", &result, "/no-such-page"] {
+        pages.push(text(get(path).await).await);
+    }
+    for html in &pages {
+        assert_eq!(
+            html.matches("<div class=\"hall\" aria-hidden=\"true\">")
+                .count(),
+            1
+        );
+        assert!(html.contains("type=\"checkbox\" id=\"still\""));
+    }
+    let card = between(&pages[0], "id=\"card\"", "</section>");
+    assert!(!card.contains("class=\"hall\"") && !card.contains("class=\"hat\""));
+    // The fragment brings the Hat's line, never the Hat or the hall.
+    let fragment = text(post_htmx("/quiz/answer", "m=s&a=333333333&v=3").await).await;
+    assert!(!fragment.contains("class=\"spr\"") && !fragment.contains("class=\"hall\""));
+    assert!(fragment.contains("A quarter of the way."));
 }
 
 // FR-05
@@ -397,6 +512,11 @@ async fn the_quiz_has_no_url_of_its_own() {
     assert_eq!(header_of(&response, header::LOCATION), "/start");
     let response = get("/quiz/answer").await;
     assert_eq!(response.status(), StatusCode::METHOD_NOT_ALLOWED);
+    assert!(
+        text(response)
+            .await
+            .contains("You can't start in the middle")
+    );
 }
 
 // ── Results ─────────────────────────────────────────────────────────────────────────────────────
@@ -423,11 +543,116 @@ async fn golden_codes_show_the_expected_house() {
             "public, max-age=86400"
         );
         let html = text(response).await;
-        assert!(html.contains(&format!("<h1>{house}</h1>")));
-        assert_eq!(html.matches(" %</td>").count(), 4);
+        assert!(html.contains(&format!(">{house}</h1>")));
+        // FR-08: four match bars, seven chart points, three reasons, the second house.
+        let bars = between(&html, "<ul class=\"bars\">", "</ul>");
+        assert_eq!(bars.matches("<li data-house=").count(), 4);
+        assert_eq!(bars.matches(" %</span>").count(), 4);
+        assert_eq!(html.matches("<circle cx=").count(), 7);
+        let reasons = between(&html, "<ul class=\"reasons\">", "</ul>");
+        assert_eq!(reasons.matches("<li>").count(), 3);
+        assert!(html.contains("Your second house: "));
+        assert!(!html.contains(&format!("Your second house: {house}")));
+        // FR-11: one row per item.
+        let items = if answers.dark().is_some() { 67 } else { 40 };
+        let rows = between(&html, "<details", "</details>");
+        assert_eq!(rows.matches("<tr><th scope=\"row\">").count(), items);
+        // FR-16
+        assert!(html.contains("data-copy") && html.contains("href=\"/start\""));
         assert!(html.contains("This sorting is for fun."));
         assert_disclaimer(&html, answers.dark().is_some());
         assert_eq!(text(get(&path).await).await, html, "a reload is identical");
+    }
+}
+
+#[track_caller]
+fn between<'a>(html: &'a str, from: &str, to: &str) -> &'a str {
+    let start = html.find(from).expect(from);
+    html[start..].split(to).next().unwrap()
+}
+
+async fn result_html(answers: &Answers) -> String {
+    text(get(&result_path(answers)).await).await
+}
+
+// FR-10
+#[tokio::test]
+async fn a_hatstall_is_explained() {
+    let granted = result_html(&testdata::tie_wish(&DOMAIN)).await;
+    assert!(granted.contains("A Hatstall!") && granted.contains("took your wish into account"));
+    let not_granted = result_html(&testdata::tie_nowish(&DOMAIN)).await;
+    assert!(not_granted.contains("A Hatstall!"));
+    assert!(!not_granted.contains("took your wish into account"));
+    let clear = result_html(&testdata::lion(&DOMAIN)).await;
+    assert!(!clear.contains("Hatstall"));
+}
+
+// FR-20
+#[tokio::test]
+async fn uniform_answers_get_a_low_confidence_notice() {
+    let html = result_html(&testdata::neutral()).await;
+    assert!(html.contains("The Hat squints.") && html.contains("Low confidence"));
+    let html = result_html(&testdata::eagle(&DOMAIN)).await;
+    assert!(!html.contains("The Hat squints.") && !html.contains("Low confidence"));
+}
+
+// FR-25, FR-26, NFR-E1
+#[tokio::test]
+async fn extended_results_add_both_panels() {
+    let d = &*DOMAIN;
+    for (answers, shadow, kind, summary) in [
+        (testdata::x_serpent(d), "Dominion", "Dark", "careful eye"),
+        (
+            testdata::x_badger(d),
+            "Blind Loyalty",
+            "Obsession",
+            "is faint",
+        ),
+        (
+            testdata::x_lion_borrowed(d),
+            "The Borrowed Courage",
+            "Dark",
+            "is faint",
+        ),
+    ] {
+        let html = result_html(&answers).await;
+        let triad = between(&html, "id=\"dark-traits\"", "</section>");
+        assert_eq!(triad.matches("<li>").count(), 3);
+        assert!(triad.contains("everyday (subclinical) traits, not a diagnosis"));
+        for name in ["Machiavellianism", "Narcissism", "Psychopathy"] {
+            assert!(triad.contains(name));
+        }
+        let panel = between(&html, "id=\"shadow\"", "</section>");
+        assert!(panel.contains("Lore, not science") && panel.contains(summary));
+        assert!(panel.contains(&format!("{kind}</span> {shadow}</p>")));
+    }
+}
+
+// FR-25, FR-26, NFR-U1: Standard result pages show neither panel, nor any of the words.
+#[tokio::test]
+async fn standard_results_stay_free_of_the_dark_traits() {
+    let d = &*DOMAIN;
+    for answers in [
+        testdata::neutral(),
+        testdata::lion(d),
+        testdata::badger(d),
+        testdata::eagle(d),
+        testdata::serpent(d),
+    ] {
+        let html = result_html(&answers).await.to_lowercase();
+        for word in [
+            "id=\"shadow\"",
+            "lore, not science",
+            "dark triad",
+            "machiavel",
+            "narcissis",
+            "psychopath",
+            "manipulat",
+            "evil",
+            "neurotic",
+        ] {
+            assert!(!html.contains(word), "{word}");
+        }
     }
 }
 
@@ -442,5 +667,6 @@ async fn a_broken_code_is_a_bad_request() {
     ] {
         let response = get(&format!("/r/{code}")).await;
         assert_eq!(response.status(), StatusCode::BAD_REQUEST, "{code}");
+        assert!(text(response).await.contains("has been Confunded"));
     }
 }

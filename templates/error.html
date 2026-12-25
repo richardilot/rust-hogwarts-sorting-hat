@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block title %}{{ title }} · The Rust Sorting Hat{% endblock %}
+{% block body_attributes %} data-page="read"{% endblock %}
 {% block content %}
-<h1>{{ title }}</h1>
-<p>{{ message }}</p>
-<p><a href="/">Back to the entrance</a></p>
+<section class="parchment error">
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <p class="actions"><a class="ghost" href="/">Back to the entrance</a></p>
+</section>
 {% endblock %}
