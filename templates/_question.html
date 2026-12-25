@@ -12,7 +12,7 @@
       {% include "_state.html" %}
       <div class="options" role="group" aria-labelledby="question">
         {% for option in options %}
-        <button type="submit" name="v" value="{{ option.value }}" data-key="{{ loop.index }}"{% if option.selected %} class="selected"{% endif %}><span class="key" aria-hidden="true">{{ loop.index }}</span> <span>{{ option.label }}</span>{% if option.selected %} <span class="mark">✓ your earlier answer</span>{% endif %}</button>
+        <button type="submit" name="v" value="{{ option.value }}" data-key="{{ loop.index }}"{% if option.selected %} class="selected"{% endif %}><span class="key" aria-hidden="true">{{ loop.index }}</span> <span>{{ option.label }}</span>{% if option.selected %} <span class="mark">✓ earlier answer</span>{% endif %}</button>
         {% endfor %}
       </div>
     </form>

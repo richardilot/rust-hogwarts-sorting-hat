@@ -22,6 +22,8 @@ pub struct ResultPage<'a> {
     copy: &'a HouseCopy,
     /// Changes the disclaimer, as in `QuizPage`.
     extended: bool,
+    /// What the Hat mutters before it shouts (04 §4.3).
+    thoughts: [&'a str; 3],
     low_effort: bool,
     hatstall: Option<Hatstall>,
     matches: Vec<Match>,
@@ -104,6 +106,7 @@ impl<'a> ResultPage<'a> {
             house,
             copy: content.house(house),
             extended: profile.mode == Mode::Extended,
+            thoughts: thoughts(domain, profile),
             low_effort: profile.low_effort,
             hatstall: profile.hatstall.then(|| Hatstall {
                 first: first.name(),
@@ -121,6 +124,28 @@ impl<'a> ResultPage<'a> {
             breakdown: breakdown(domain, answers),
         }
     }
+}
+
+/// Two thoughts about the strongest reasons, then the closing line. This is the first moment the
+/// Hat judges (FR-28).
+fn thoughts<'a>(domain: &'a Domain, profile: &Profile) -> [&'a str; 3] {
+    let hat = &domain.content.hat;
+    let copy = domain.content.house(profile.sorted);
+    let about = |place: usize| {
+        let (t, _) = profile.top_reasons[place]?;
+        Some(&*copy.link(t)?.hat)
+    };
+    let first = if profile.low_effort {
+        &hat.uniform
+    } else {
+        about(0).unwrap_or(&hat.fallback[0])
+    };
+    let closing = if profile.hatstall {
+        &hat.hatstall
+    } else {
+        &copy.closing
+    };
+    [first, about(1).unwrap_or(&hat.fallback[1]), closing]
 }
 
 /// The sorted house first, then the others from best to worst.

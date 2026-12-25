@@ -45,6 +45,22 @@
         element.style.translate = `${-x * depth}px ${-y * depth * 0.4}px`;
   });
 
+  // The reveal is a CSS timeline (04 §4.3). This only ends it: with "Skip", with "Still the hall", or
+  // when the result has unfurled, so that nothing can start it again.
+  const ceremony = find(".ceremony");
+  const settle = () => {
+    if (document.body.classList.contains("settled")) return;
+    document.body.classList.add("settled");
+    scrollTo(0, 0);
+    if (document.activeElement !== still) find("#house").focus({ preventScroll: true });
+  };
+  if (ceremony) {
+    find(".skip").addEventListener("click", settle);
+    still.addEventListener("change", settle);
+    find(".banner").addEventListener("animationend", settle);
+    if (calm()) document.body.classList.add("settled");
+  }
+
   // FR-16. The clipboard exists only on https and localhost, so the button stays hidden elsewhere.
   const copy = find("[data-copy]");
   if (copy && navigator.clipboard) {

@@ -128,7 +128,7 @@ footer { max-width: 62rem; margin: 0 auto; padding: 1rem 1.25rem 1.5rem; font-si
   background: linear-gradient(#263056, #0c1226); box-shadow: inset 0 1px 0 rgb(255 226 150/.45), inset 0 -2px 0 rgb(0 0 0/.5), 0 4px 8px rgb(0 0 0/.5);
   font: 600 1.0625rem/1.1 var(--label);
 }
-.ghost { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
+.ghost { display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
 .ghost:hover { background: linear-gradient(#35427a, #141c3a); }
 .ghost:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgb(0 0 0/.6); }
 .still input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--gold-400); border-radius: 2px; display: grid; place-items: center; cursor: pointer; }
@@ -192,7 +192,7 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
 .ticks.done { stroke: var(--gold-400); } .line.done { stroke: var(--gold-400); stroke-width: 3; }
 .ribbon .hat-icon { fill: var(--gold-400); }
 .beside-hat { height: 148px; display: flex; align-items: center; }
-.says { margin-left: calc(50% + 116px); max-width: 15rem; font-style: italic; font-size: 1.3125rem; line-height: 1.25; text-shadow: 0 1px 10px #000; }
+.says { margin-left: calc(50% + 116px); max-width: 15rem; font-style: italic; font-size: 1.3125rem; line-height: 1.25; text-wrap: balance; text-shadow: 0 1px 10px #000; }
 .qcard { text-align: center; animation: risein .2s ease-out; }
 @keyframes risein { from { transform: translateY(14px); opacity: .4; } }
 .instruction { margin-bottom: 1rem; font-style: italic; color: var(--ink-600); text-wrap: balance; }
@@ -213,7 +213,7 @@ summary.ghost { list-style: none; } summary.ghost::-webkit-details-marker { disp
 .midnight .options button:focus-visible { outline-color: var(--gold-400); }
 .options button:active { transform: translateY(3px); box-shadow: inset 0 3px 6px rgb(90 55 10/.6), 0 0 0 2px #e6c469, 0 0 0 3px #6d4a12; }
 .options .selected { border: 3px solid #6d4a12; background: radial-gradient(ellipse at 50% 15%, #fffef6, #ffe9a8 70%, #f0c95e); }
-.mark { font-size: .9375rem; }
+.mark { font-size: .9375rem; white-space: nowrap; }
 .cardfoot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; font-size: 1rem; }
 .source { margin-left: auto; color: var(--ink-600); text-align: right; }
 .midnight .source { color: inherit; }
@@ -311,8 +311,62 @@ th { text-align: left; font-weight: 600; }
 .share { margin: 2.5rem auto 1rem; max-width: 40rem; text-align: center; }
 .share p { margin-top: .75rem; }
 
-/* ── The ceremony (04 §4.3). Only with JavaScript, because "Skip" needs it, and only with motion. ─ */
-.ceremony { display: none; }
+/* ── The ceremony (04 §4.3) ───────────────────────────────────────────────────────────────────
+   0 s the Hat thinks aloud · 3.3 s it twists · 5.2 s it shouts and the hall cheers · 8.2 s calm · 8.6 s the result.
+   It needs JavaScript (for "Skip") and motion, and ends at once with "Skip" or "Still the hall". Every house gets
+   the same timing and the same crowd. */
+.ceremony { display: none; position: fixed; z-index: 4; inset: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 4rem 1rem 1rem; }
+.stage { display: grid; justify-items: center; }
+.ceremony .hat { width: clamp(280px, 46vh, 440px); }
+.voice { display: grid; margin-top: 1.5rem; min-height: 7.4rem; }
+.voice > * { grid-area: 1/1; }
+.mutter { font-style: italic; font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.4; text-shadow: 0 1px 10px #000; }
+.shout { font: 700 clamp(2.5rem, 9vw, 6.5rem)/1.1 var(--display); letter-spacing: .04em; }
+.shout span { display: inline-block; }
+.skip { position: absolute; left: 1rem; top: .75rem; }
+.sparks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.spark { fill: #cfe2ff; opacity: 0; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  body[data-house]:not(.settled):not(:has(#still:checked)) {
+    & .still { z-index: 6; }
+    & .ceremony { display: flex; animation: leave .01s 8.6s forwards; }
+    & .result, & footer { animation: arrive .01s 8.6s both; }
+    & .banner { animation: unfurl .9s ease-out 8.6s both; }
+    & .ceremony .spr { animation: hJudge 1.9s step-end infinite, hVerdict 3.2s step-end 3.3s forwards; }
+    & .mutter { animation: leave .01s 5.2s forwards; }
+    & .mutter p { animation: type .9s steps(28) .2s both; }
+    & .mutter p:nth-child(2) { animation-delay: 1.4s; }
+    & .mutter p:nth-child(3) { animation-delay: 2.6s; }
+    & .shout span { animation: boom .4s cubic-bezier(.2, 1.6, .5, 1) 5.2s both; }
+    & .spark { animation: spark 1.2s ease-out 5.2s 2; }
+    & :is(.w1, .w2, .w3) { animation-delay: 5.4s; } & :is(.w4, .w5, .w6) { animation-delay: 5.65s; }
+    & :is(.w7, .w8, .w9) { animation-delay: 5.9s; } & :is(.w10, .w11) { animation-delay: 6.1s; }
+    & .veil { animation: dim 8.6s linear; }
+    & .houselight { animation: warm 8.6s linear; }
+    /* The crowd: up, cheer, sit down. */
+    & .rise { animation: rise 3s cubic-bezier(.3, 1.3, .6, 1) 5.2s; }
+    & .d1 { animation-delay: 5.28s; } & .d2 { animation-delay: 5.36s; } & .d3 { animation-delay: 5.24s; } & .d4 { animation-delay: 5.42s; }
+    & .who { animation: hop .5s ease-in-out 5.2s 6 alternate; }
+    & :is(.d1, .d3) .who { animation-delay: 5.45s; }
+    & .rest { animation: away 3s step-end 5.2s; }
+    & .ch0 { animation: flipA .6s step-end 5.2s 5; }
+    & .ch1 { animation: flipB .6s step-end 5.2s 5; }
+  }
+}
+@keyframes leave { to { opacity: 0; visibility: hidden; } }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes unfurl { from { clip-path: polygon(0 0, 100% 0, 100% 0, 50% 0, 0 0); } }
+@keyframes type { from { opacity: 0; clip-path: inset(0 100% 0 0); } 1% { opacity: 1; } to { clip-path: inset(0); } }
+@keyframes boom { from { transform: scale(.6); opacity: 0; } }
+@keyframes spark { 0% { transform: scale(0); opacity: 0; } 35% { transform: scale(1) rotate(20deg); opacity: 1; } 100% { transform: translateY(26px) scale(0) rotate(60deg); opacity: 0; } }
+@keyframes dim { 0%, 58% { opacity: .75; } 61%, 94% { opacity: .35; } }
+@keyframes warm { 0%, 60% { opacity: 0; } 63%, 94% { opacity: .34; } }
+@keyframes rise { 15%, 88% { transform: translateY(-34px); } }
+@keyframes hop { to { transform: translateY(-8px); } }
+@keyframes away { from, to { opacity: 0; } }
+@keyframes flipA { 0% { opacity: 1; } 50%, to { opacity: 0; } }
+@keyframes flipB { 0% { opacity: 0; } 50%, to { opacity: 1; } }
 
 /* ── Reading pages ──────────────────────────────────────────────────────────────────────────── */
 .read, .error { max-width: 46rem; margin: 4.75rem auto 1.5rem; }

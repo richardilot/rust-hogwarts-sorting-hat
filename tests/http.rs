@@ -360,6 +360,52 @@ async fn no_question_page_names_a_trait() {
     }
 }
 
+// FR-28, 02 §5b: whatever was answered, the next card is the same.
+#[tokio::test]
+async fn the_next_card_does_not_depend_on_the_answer() {
+    for (mode, items) in [("s", 40), ("x", 67)] {
+        for answered in 0..items {
+            let before = "3".repeat(answered);
+            let mut cards = Vec::new();
+            for v in 1..=5 {
+                let body = format!("m={mode}&a={before}&v={v}");
+                let html = text(post_htmx("/quiz/answer", &body).await).await;
+                // Only the hidden state may differ.
+                cards.push(html.replace(&format!("name=\"a\" value=\"{before}{v}\""), ""));
+            }
+            assert!(
+                cards.iter().all(|card| card == &cards[0]),
+                "{mode} {answered}"
+            );
+        }
+    }
+}
+
+// FR-29, NFR-A4, 03 §4
+#[tokio::test]
+async fn the_hall_and_its_pause_control_are_outside_the_card() {
+    let result = result_path(&testdata::lion(&DOMAIN));
+    let quiz = text(post("/start/version", "v=s").await).await;
+    let mut pages = vec![quiz];
+    for path in ["/", "/start", "/about", &result, "/no-such-page"] {
+        pages.push(text(get(path).await).await);
+    }
+    for html in &pages {
+        assert_eq!(
+            html.matches("<div class=\"hall\" aria-hidden=\"true\">")
+                .count(),
+            1
+        );
+        assert!(html.contains("type=\"checkbox\" id=\"still\""));
+    }
+    let card = between(&pages[0], "id=\"card\"", "</section>");
+    assert!(!card.contains("class=\"hall\"") && !card.contains("class=\"hat\""));
+    // The fragment brings the Hat's line, never the Hat or the hall.
+    let fragment = text(post_htmx("/quiz/answer", "m=s&a=333333333&v=3").await).await;
+    assert!(!fragment.contains("class=\"spr\"") && !fragment.contains("class=\"hall\""));
+    assert!(fragment.contains("A quarter of the way."));
+}
+
 // FR-05
 #[tokio::test]
 async fn going_back_marks_the_earlier_answer() {

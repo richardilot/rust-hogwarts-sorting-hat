@@ -1,0 +1,11 @@
+{# 04 §4.3. A CSS timeline in app.css; without JavaScript or with reduced motion it never shows. #}
+<div class="ceremony">
+  <div class="stage" aria-hidden="true">
+    <div class="hat"><div class="spr"></div>{% include "_sparks.html" %}</div>
+    <div class="voice">
+      <div class="mutter">{% for thought in thoughts %}<p>{{ thought }}</p>{% endfor %}</div>
+      <p class="shout"><span class="foil">{{ house.name() }}!</span></p>
+    </div>
+  </div>
+  <button class="ghost skip" type="button">Skip ›</button>
+</div>
