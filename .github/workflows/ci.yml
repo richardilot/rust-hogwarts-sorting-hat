@@ -24,6 +24,11 @@ jobs:
       - run: cargo clippy --all-targets --locked -- -D warnings
       - run: cargo test --locked
       - run: cargo build --release --locked
+      - name: Conformance suite
+        run: |
+          RUST_LOG=warn target/release/rust_sorting_hat &
+          curl --silent --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3000/healthz
+          python3 conformance/run.py http://127.0.0.1:3000
       # NFR-Q3: the domain must stay free of web dependencies.
       - name: Domain purity
         run: "! grep -rnE 'axum|askama' src/domain"

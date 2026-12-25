@@ -1,0 +1,296 @@
+{
+  "dark": {
+    "items": [
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "It's not wise to tell your secrets."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I like to use clever manipulation to get my way."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "Whatever it takes, you must get the important people on your side."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "Avoid direct conflict with others because they may be useful in the future."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "It's wise to keep track of information that you can use against people later."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "You should wait for the right time to get back at people."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "There are things you should hide from other people to preserve your reputation."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "Make sure your plans benefit yourself, not others."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "Most people can be manipulated."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "People see me as a natural leader."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I hate being the center of attention."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "Many group activities tend to be dull without me."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I know that I am special because everyone keeps telling me so."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I like to get acquainted with important people."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I feel embarrassed if someone compliments me."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I have been compared to famous people."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I am an average person."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I insist on getting the respect I deserve."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I like to get revenge on authorities."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I avoid dangerous situations."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "Payback needs to be quick and nasty."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "People often say I'm out of control."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "It's true that I can be mean to others."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "People who mess with me always regret it."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I have never gotten into trouble with the law."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I enjoy having sex with people I hardly know."
+      },
+      {
+        "source": "Short Dark Triad (Jones & Paulhus, 2014)",
+        "text": "I'll say anything to get what I want."
+      }
+    ],
+    "labels": [
+      "Disagree strongly",
+      "Disagree",
+      "Neither agree nor disagree",
+      "Agree",
+      "Agree strongly"
+    ]
+  },
+  "questions": {
+    "s": 41,
+    "x": 68
+  },
+  "standard": {
+    "items": [
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am the life of the party."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Sympathize with others' feelings."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am always prepared."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am relaxed most of the time."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Have a vivid imagination."
+      },
+      {
+        "source": "IPIP · HEXACO scales",
+        "text": "Don't pretend to be more than I am."
+      },
+      {
+        "source": "IPIP · VIA character strengths",
+        "text": "Can face my fears."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Don't talk a lot."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Feel little concern for others."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Leave my belongings around."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Get stressed out easily."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Have difficulty understanding abstract ideas."
+      },
+      {
+        "source": "IPIP · HEXACO scales",
+        "text": "Use flattery to get ahead."
+      },
+      {
+        "source": "IPIP · VIA character strengths",
+        "text": "Do not stand up for my beliefs."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Start conversations."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Take time out for others."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Get chores done right away."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Seldom feel blue."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am quick to understand things."
+      },
+      {
+        "source": "IPIP · HEXACO scales",
+        "text": "Don't think that I'm better than other people."
+      },
+      {
+        "source": "IPIP · VIA character strengths",
+        "text": "Speak up in protest when I hear someone say mean things."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Keep in the background."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Insult people."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Make a mess of things."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Worry about things."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am not interested in abstract ideas."
+      },
+      {
+        "source": "IPIP · HEXACO scales",
+        "text": "Would like to have more power than other people."
+      },
+      {
+        "source": "IPIP · VIA character strengths",
+        "text": "Avoid dealing with awkward situations."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Don't mind being the center of attention."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Make people feel at ease."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Follow a schedule."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Get upset easily."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am full of ideas."
+      },
+      {
+        "source": "IPIP · HEXACO scales",
+        "text": "Admire a really clever scam."
+      },
+      {
+        "source": "IPIP · VIA character strengths",
+        "text": "Don't hesitate to express an unpopular opinion."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am quiet around strangers."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Am not interested in other people's problems."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Shirk my duties."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Get irritated easily."
+      },
+      {
+        "source": "IPIP · Big-Five Factor Markers (50-item)",
+        "text": "Do not have a good imagination."
+      }
+    ],
+    "labels": [
+      "Very inaccurate",
+      "Moderately inaccurate",
+      "Neither accurate nor inaccurate",
+      "Moderately accurate",
+      "Very accurate"
+    ]
+  }
+}
