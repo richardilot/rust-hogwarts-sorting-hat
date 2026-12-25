@@ -4,7 +4,9 @@ pub mod assets;
 pub mod error;
 pub mod form;
 pub mod handlers;
+pub mod result_page;
 pub mod security;
+pub mod svg;
 pub mod templates;
 
 use axum::{

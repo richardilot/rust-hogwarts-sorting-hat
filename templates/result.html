@@ -1,19 +1,127 @@
 {% extends "base.html" %}
-{% block title %}{{ house }} · The Rust Sorting Hat{% endblock %}
+{% block title %}{{ house.name() }} · The Rust Sorting Hat{% endblock %}
+{% block body_attributes %} data-page="result" data-house="{{ house.slug() }}"{% endblock %}
 {% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
 {% block content %}
-<p>The Hat has decided. You belong in…</p>
-<h1>{{ house }}</h1>
-<h2>Your match with each house</h2>
-<table>
-  <thead>
-    <tr><th scope="col">House</th><th scope="col">Match</th></tr>
-  </thead>
-  <tbody>
-    {% for (name, pct) in matches %}
-    <tr><th scope="row">{{ name }}</th><td>{{ pct }} %</td></tr>
-    {% endfor %}
-  </tbody>
-</table>
-<p><a class="button" href="/start">Take it again</a></p>
+<div class="result">
+  <header class="banner">
+    <p class="lead">The Hat has decided. You belong in…</p>
+    <h1 class="foil" id="house" tabindex="-1">{{ house.name() }}</h1>
+    <p class="tag">{{ copy.tagline }}</p>
+  </header>
+
+  {% if low_effort %}
+  <p class="callout" id="low-confidence">The Hat squints. Your answers were remarkably… uniform. The sorting may say more about your clicking finger than your character. Try again, answering honestly?</p>
+  {% endif %}
+
+  <div class="grid">
+    <section class="parchment">
+      <h2>Your match with each house</h2>
+      {% if low_effort %}<p class="confidence">Low confidence: your answers were nearly all the same.</p>{% endif %}
+      {% if let Some(tie) = hatstall %}
+      <p class="hatstall"><strong>A Hatstall!</strong> The Hat hesitated between {{ tie.first }} and {{ tie.second }}{% if tie.wish_granted %}, and took your wish into account.{% else %}. In the end it went with the slightly stronger match.{% endif %}</p>
+      {% endif %}
+      <ul class="bars">
+        {% for row in matches %}
+        <li data-house="{{ row.house.slug() }}"{% if loop.first %} class="won"{% endif %}>
+          <div><span>{{ row.house.name() }}{% if loop.first %} (your house){% endif %}</span><span class="pct">{{ row.percent }} %</span></div>
+          <svg class="track" aria-hidden="true"><rect width="{{ row.percent }}%" height="100%"/></svg>
+        </li>
+        {% endfor %}
+      </ul>
+      <h2>What you bring</h2>
+      <ul class="strengths">
+        {% for strength in copy.strengths %}<li>{{ strength }}</li>{% endfor %}
+      </ul>
+      <h2>One thing to watch</h2>
+      <p>{{ copy.watch_out }}</p>
+    </section>
+
+    <section class="parchment">
+      <h2>Why the Hat chose {{ house.name() }}</h2>
+      <ul class="reasons">
+        {% for reason in reasons %}
+        <li>
+          {% match reason %}
+          {% when Reason::Trait { name, percentile, text, research, everyday_label } %}
+          <h3>{{ name }}</h3>
+          <svg class="meter" aria-hidden="true"><rect width="{{ percentile }}%" height="100%"/></svg>
+          <p>{% if *percentile >= 50 %}Higher than about {{ percentile }} %{% else %}Lower than about {{ 100 - percentile }} %{% endif %} of people. {{ text }}</p>
+          {% if *everyday_label %}<p class="evidence">An everyday (subclinical) trait, not a diagnosis.</p>{% endif %}
+          <p class="evidence">{% if let Some(studies) = research %}Research: {{ studies }}{% else %}Design hypothesis: our own idea, not a research finding.{% endif %}</p>
+          {% when Reason::Also(line) %}
+          <h3>You might also recognise this</h3>
+          <p>{{ line }}</p>
+          {% endmatch %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="parchment wide">
+      <h2>Welcome to {{ house.name() }}</h2>
+      <div class="columns">
+        {% for paragraph in copy.description %}<p>{{ paragraph }}</p>{% endfor %}
+      </div>
+    </section>
+
+    <section class="parchment wide">
+      <h2>Your trait profile</h2>
+      <div class="profile">
+        {% include "_radar.html" %}
+        <table class="traits">
+          <caption>Compared with 100 typical people. These figures are estimates.</caption>
+          <tbody>
+            {% for row in traits %}
+            <tr>
+              <th scope="row">{{ row.name }}<small>{{ row.meaning }}</small></th>
+              <td>
+                <span class="pct">{{ row.percentile }} of 100</span>
+                <svg class="meter" aria-hidden="true"><rect width="{{ row.percentile }}%" height="100%"/></svg>
+                <span class="own">{{ row.description }}</span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {% if let Some(rows) = dark_traits %}{% include "_dark_triad.html" %}{% endif %}
+    {% if let Some(shadow) = shadow %}{% include "_shadow.html" %}{% endif %}
+
+    <section class="second wide" data-house="{{ second.slug() }}">
+      <div>
+        <h2>Your second house: {{ second.name() }}</h2>
+        <p>{{ second_copy.tagline }}</p>
+      </div>
+    </section>
+
+    <details class="parchment wide breakdown">
+      <summary>Answer breakdown: all {{ breakdown.len() }} statements</summary>
+      <p>Agreeing with a “reversed” statement lowers the trait, so its score is turned around. Scores run from 1 to 5.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Statement</th><th scope="col">Trait</th><th scope="col">Direction</th><th scope="col">Your answer</th><th scope="col">Score</th></tr>
+        </thead>
+        <tbody>
+          {% for row in breakdown %}
+          <tr><th scope="row">{{ row.text }}</th><td>{{ row.trait_name }}{% if let Some(facet) = row.facet %} ({{ facet }}){% endif %}</td><td>{% if row.reversed %}Reversed{% else %}Direct{% endif %}</td><td>{{ row.answer }}</td><td>{{ row.score }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </details>
+  </div>
+
+  <section class="share">
+    <h2>Keep it or share it</h2>
+    <p>This page's address is your result. It works for anyone you send it to, and it contains your answers.</p>
+    <p class="actions">
+      <button class="ghost" type="button" data-copy hidden>Copy link</button>
+      <a class="ghost" href="/start">Take it again</a>
+      <a class="ghost" href="/about">How does this work?</a>
+    </p>
+    <p id="copied" role="status"></p>
+  </section>
+</div>
 {% endblock %}

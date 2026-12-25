@@ -1,0 +1,11 @@
+<svg class="radar" viewBox="-25 -5 450 365" role="img" aria-labelledby="radar-title radar-desc">
+  <title id="radar-title">Radar chart of your seven traits</title>
+  <desc id="radar-desc">The further a corner is from the centre, the higher the score. The table beside the chart lists the same numbers.</desc>
+  <g class="web">
+    {% for ring in radar.rings %}<polygon points="{{ ring }}"/>{% endfor %}
+    {% for axis in radar.axes %}<line x1="200" y1="178" x2="{{ axis.end.x }}" y2="{{ axis.end.y }}"/>{% endfor %}
+  </g>
+  <polygon class="shape" points="{{ radar.shape }}"/>
+  {% for axis in radar.axes %}<circle cx="{{ axis.value.x }}" cy="{{ axis.value.y }}" r="4.5"/>{% endfor %}
+  {% for axis in radar.axes %}<text x="{{ axis.label.x }}" y="{{ axis.label.y }}" text-anchor="middle">{{ traits[loop.index0].short }}</text>{% endfor %}
+</svg>

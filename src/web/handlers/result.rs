@@ -8,7 +8,7 @@ use axum::{
 
 use crate::{
     domain::{Domain, code, scoring::score},
-    web::{error::AppError, templates::ResultPage},
+    web::{error::AppError, result_page::ResultPage},
 };
 
 pub async fn show(
@@ -16,6 +16,6 @@ pub async fn show(
     Path(code): Path<String>,
 ) -> Result<impl IntoResponse, AppError> {
     let answers = code::decode(&code).map_err(|_| AppError::BadRequest)?;
-    let page = ResultPage::new(&score(domain, &answers));
+    let page = ResultPage::new(domain, &answers, &score(domain, &answers));
     Ok(([(CACHE_CONTROL, "public, max-age=86400")], page))
 }

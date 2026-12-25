@@ -7,8 +7,7 @@ use crate::domain::{
     Domain,
     code::QuizState,
     mode::Mode,
-    model::{House, Item, STANDARD_ITEMS},
-    scoring::Profile,
+    model::{Item, STANDARD_ITEMS},
 };
 
 const MONTHS: [&str; 12] = [
@@ -203,34 +202,5 @@ fn lower_first(text: &str) -> String {
     match chars.next() {
         Some(first) => first.to_lowercase().chain(chars).collect(),
         None => String::new(),
-    }
-}
-
-/// The plain Stage 1 result. The full page arrives in checkpoint 2.2.
-#[derive(Template, WebTemplate)]
-#[template(path = "result.html")]
-pub struct ResultPage {
-    pub house: &'static str,
-    /// House name and rounded match, sorted house first.
-    pub matches: Vec<(&'static str, String)>,
-    /// Changes the disclaimer, as in `QuizPage`.
-    pub extended: bool,
-}
-
-impl ResultPage {
-    pub fn new(profile: &Profile) -> Self {
-        let row = |house: House| {
-            let pct = profile.match_pct[house.index()];
-            (house.name(), format!("{pct:.1}"))
-        };
-        let others = profile.ranked.into_iter().filter(|&h| h != profile.sorted);
-        Self {
-            house: profile.sorted.name(),
-            extended: profile.mode == Mode::Extended,
-            matches: std::iter::once(profile.sorted)
-                .chain(others)
-                .map(row)
-                .collect(),
-        }
     }
 }

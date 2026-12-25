@@ -9,7 +9,7 @@
   <script src="{{ crate::web::assets::asset_url("js/htmx.min.js") }}" defer></script>
   <script src="{{ crate::web::assets::asset_url("js/app.js") }}" defer></script>
 </head>
-<body>
+<body{% block body_attributes %}{% endblock %}>
   <main>
     {% block content %}{% endblock %}
   </main>

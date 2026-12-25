@@ -1,0 +1,17 @@
+<section class="shadow wide" id="shadow">
+  <p class="badge">Lore, not science</p>
+  <h2>The Shadow Side</h2>
+  <p class="shadow-name"><span class="chip">{{ shadow.kind }}</span> {{ shadow.name }}</p>
+  <ol class="intensity" aria-label="Strength of your shadow">
+    {% for name in INTENSITIES %}
+    <li{% if loop.index0 <= shadow.step %} class="lit"{% endif %}{% if loop.index0 == shadow.step %} aria-current="true"{% endif %}>{{ name }}</li>
+    {% endfor %}
+  </ol>
+  <p class="summary">{{ shadow.summary }}</p>
+  <p>{{ shadow.text }}</p>
+  <div class="basis">
+    <h3>What this is based on</h3>
+    <p>{{ shadow.anchor }} {{ shadow.evidence }}</p>
+    <p>This story never changes your house.</p>
+  </div>
+</section>

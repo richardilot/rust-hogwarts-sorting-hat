@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 2 · Finished app |
 | Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
-| Current checkpoint | 2.2 Standard result page |
-| State | Stage 1 signed off. 2.1 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
-| **Next action** | Write `src/web/svg.rs` (radar geometry) and the full Standard `result.html` from `domain.content` |
+| Current checkpoint | 2.4 About & error pages |
+| State | Stage 1 signed off. 2.1 to 2.3 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
+| **Next action** | Write `about.html` (04 §4.4, 02 §9–§11.9) and the themed 400/404/405/500 pages |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -34,8 +34,8 @@ Tick a box only in the same commit that makes its "Done when" line true.
 
 **Stage 2 · Finished app**
 - [x] 2.1 Written content & content lint
-- [ ] 2.2 Standard result page
-- [ ] 2.3 Extended result panels
+- [x] 2.2 Standard result page
+- [x] 2.3 Extended result panels
 - [ ] 2.4 About & error pages
 - [ ] 2.5 Theme: foundations, the hall, landing, age gate, quiz
 - [ ] 2.6 Theme: living Hat, reveal, crests, house palettes
@@ -79,6 +79,9 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 1.8 | Card transitions have no animation for now | Browsers ignore clicks on content captured by a running view transition, so fast clicks were lost. **For 2.5:** keep the card out of the captured content, or animate it with plain CSS |
 | 2.1 | Trait texts have a high, a middle and a low version, split at the outer thirds | "High" or "low" would be wrong for someone near the average |
 | 2.1 | The Hat's two thoughts at the reveal belong to the house–trait links; a third line is the house's closing thought | They then always match the reasons shown below them |
+| 2.2 | Match percentages are whole numbers that add up to 100; percentiles stay between 1 and 99 | Decimals suggest a precision the provisional norms don't have |
+| 2.2 | Bars are SVG `<rect width="63%">` | The CSP forbids inline styles |
+| 2.2 | The share section says that the link contains the visitor's answers | It does (FR-09), and people should know before they share it |
 
 ## Questions for the owner
 

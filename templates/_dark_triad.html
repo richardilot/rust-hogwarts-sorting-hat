@@ -1,0 +1,15 @@
+<section class="midnight wide" id="dark-traits">
+  <h2>Your darker traits</h2>
+  <p>Researchers call these three the Dark Triad. Everybody has some of each. These are <strong>everyday (subclinical) traits, not a diagnosis</strong>, and the figures are rough estimates.</p>
+  <ul class="triad">
+    {% for row in rows %}
+    <li>
+      <h3>{{ row.name }}</h3>
+      <p class="pct">{% if row.percentile >= 50 %}Higher than about {{ row.percentile }} %{% else %}Lower than about {{ 100 - row.percentile }} %{% endif %} of people</p>
+      <svg class="meter" aria-hidden="true"><rect width="{{ row.percentile }}%" height="100%"/></svg>
+      <p>{{ row.meaning }} {{ row.description }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="evidence">Measured with the Short Dark Triad (Jones &amp; Paulhus, 2014).</p>
+</section>

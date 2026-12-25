@@ -456,11 +456,116 @@ async fn golden_codes_show_the_expected_house() {
             "public, max-age=86400"
         );
         let html = text(response).await;
-        assert!(html.contains(&format!("<h1>{house}</h1>")));
-        assert_eq!(html.matches(" %</td>").count(), 4);
+        assert!(html.contains(&format!(">{house}</h1>")));
+        // FR-08: four match bars, seven chart points, three reasons, the second house.
+        let bars = between(&html, "<ul class=\"bars\">", "</ul>");
+        assert_eq!(bars.matches("<li data-house=").count(), 4);
+        assert_eq!(bars.matches(" %</span>").count(), 4);
+        assert_eq!(html.matches("<circle ").count(), 7);
+        let reasons = between(&html, "<ul class=\"reasons\">", "</ul>");
+        assert_eq!(reasons.matches("<li>").count(), 3);
+        assert!(html.contains("Your second house: "));
+        assert!(!html.contains(&format!("Your second house: {house}")));
+        // FR-11: one row per item.
+        let items = if answers.dark().is_some() { 67 } else { 40 };
+        let rows = between(&html, "<details", "</details>");
+        assert_eq!(rows.matches("<tr><th scope=\"row\">").count(), items);
+        // FR-16
+        assert!(html.contains("data-copy") && html.contains("href=\"/start\""));
         assert!(html.contains("This sorting is for fun."));
         assert_disclaimer(&html, answers.dark().is_some());
         assert_eq!(text(get(&path).await).await, html, "a reload is identical");
+    }
+}
+
+#[track_caller]
+fn between<'a>(html: &'a str, from: &str, to: &str) -> &'a str {
+    let start = html.find(from).expect(from);
+    html[start..].split(to).next().unwrap()
+}
+
+async fn result_html(answers: &Answers) -> String {
+    text(get(&result_path(answers)).await).await
+}
+
+// FR-10
+#[tokio::test]
+async fn a_hatstall_is_explained() {
+    let granted = result_html(&testdata::tie_wish(&DOMAIN)).await;
+    assert!(granted.contains("A Hatstall!") && granted.contains("took your wish into account"));
+    let not_granted = result_html(&testdata::tie_nowish(&DOMAIN)).await;
+    assert!(not_granted.contains("A Hatstall!"));
+    assert!(!not_granted.contains("took your wish into account"));
+    let clear = result_html(&testdata::lion(&DOMAIN)).await;
+    assert!(!clear.contains("Hatstall"));
+}
+
+// FR-20
+#[tokio::test]
+async fn uniform_answers_get_a_low_confidence_notice() {
+    let html = result_html(&testdata::neutral()).await;
+    assert!(html.contains("The Hat squints.") && html.contains("Low confidence"));
+    let html = result_html(&testdata::eagle(&DOMAIN)).await;
+    assert!(!html.contains("The Hat squints.") && !html.contains("Low confidence"));
+}
+
+// FR-25, FR-26, NFR-E1
+#[tokio::test]
+async fn extended_results_add_both_panels() {
+    let d = &*DOMAIN;
+    for (answers, shadow, kind, summary) in [
+        (testdata::x_serpent(d), "Dominion", "Dark", "careful eye"),
+        (
+            testdata::x_badger(d),
+            "Blind Loyalty",
+            "Obsession",
+            "is faint",
+        ),
+        (
+            testdata::x_lion_borrowed(d),
+            "The Borrowed Courage",
+            "Dark",
+            "is faint",
+        ),
+    ] {
+        let html = result_html(&answers).await;
+        let triad = between(&html, "id=\"dark-traits\"", "</section>");
+        assert_eq!(triad.matches("<li>").count(), 3);
+        assert!(triad.contains("everyday (subclinical) traits, not a diagnosis"));
+        for name in ["Machiavellianism", "Narcissism", "Psychopathy"] {
+            assert!(triad.contains(name));
+        }
+        let panel = between(&html, "id=\"shadow\"", "</section>");
+        assert!(panel.contains("Lore, not science") && panel.contains(summary));
+        assert!(panel.contains(&format!("{kind}</span> {shadow}</p>")));
+    }
+}
+
+// FR-25, FR-26, NFR-U1: Standard result pages show neither panel, nor any of the words.
+#[tokio::test]
+async fn standard_results_stay_free_of_the_dark_traits() {
+    let d = &*DOMAIN;
+    for answers in [
+        testdata::neutral(),
+        testdata::lion(d),
+        testdata::badger(d),
+        testdata::eagle(d),
+        testdata::serpent(d),
+    ] {
+        let html = result_html(&answers).await.to_lowercase();
+        for word in [
+            "id=\"shadow\"",
+            "lore, not science",
+            "dark triad",
+            "machiavel",
+            "narcissis",
+            "psychopath",
+            "manipulat",
+            "evil",
+            "neurotic",
+        ] {
+            assert!(!html.contains(word), "{word}");
+        }
     }
 }
 
