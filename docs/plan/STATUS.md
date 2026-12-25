@@ -8,8 +8,8 @@ where work stopped, see `PROGRESS.md`.
 | Stage | Model | Effort | Status | Sign-off (owner, date) | Notes |
 |---|---|---|---|---|---|
 | Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
-| 1 · Playable quiz | Opus 5.6 | Low | 🟡 awaiting sign-off | | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
-| 2 · Finished app | Opus 5.6 | Medium | ⏳ not started | | Checkpoints 2.1–2.7. Ends with screenshots for the owner. |
+| 1 · Playable quiz | Opus 5.6 | Low | ✅ signed off | owner, 2026-12-25 (PR #1 merged, Stage 2 started) | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
+| 2 · Finished app | Opus 5.6 | Medium | 🔨 in progress | | Checkpoints 2.1–2.7. Ends with screenshots for the owner. |
 | 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ⏳ not started | | Checkpoints 3.1–3.6 |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
 
@@ -117,7 +117,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 
 | ID | Severity | Req | Description | Fix commit | Status |
 |---|---|---|---|---|---|
-| D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | | open |
+| D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | the commit titled `2.1:` | fixed 2026-12-25; `no_question_page_names_a_trait` guards it |
 
 ## Session log
 

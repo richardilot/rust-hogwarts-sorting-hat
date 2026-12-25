@@ -7,6 +7,7 @@ use std::{collections::HashMap, fmt};
 use serde::Deserialize;
 
 use super::{
+    content::{Content, RawContent},
     mode::Mode,
     model::{
         Choice, DARK_ITEMS, HOUSES, Item, Key, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait,
@@ -16,6 +17,7 @@ use super::{
 
 const ITEMS_TOML: &str = include_str!("../../data/items.toml");
 const SCORING_TOML: &str = include_str!("../../data/scoring.toml");
+const CONTENT_TOML: &str = include_str!("../../data/content.toml");
 
 const STANDARD_COUNTS: [usize; STANDARD_TRAITS] = [6, 6, 6, 6, 6, 5, 5];
 const DARK_COUNTS: [usize; 3] = [9, 9, 9];
@@ -38,12 +40,12 @@ impl fmt::Display for DataError {
 
 impl std::error::Error for DataError {}
 
-fn invalid<T>(message: impl Into<String>) -> Result<T, DataError> {
+pub(super) fn invalid<T>(message: impl Into<String>) -> Result<T, DataError> {
     Err(DataError::Invalid(message.into()))
 }
 
 /// Returns an error with this message unless the condition holds.
-fn ensure(condition: bool, message: impl Into<String>) -> Result<(), DataError> {
+pub(super) fn ensure(condition: bool, message: impl Into<String>) -> Result<(), DataError> {
     if condition { Ok(()) } else { invalid(message) }
 }
 
@@ -80,6 +82,7 @@ struct RawItem {
     key: String,
     text: String,
     source: String,
+    facet: Option<String>,
     verified: bool,
 }
 
@@ -230,26 +233,39 @@ pub struct Domain {
     pub shadow: ShadowRules,
     pub standard: ModeScoring,
     pub extended: ModeScoring,
+    pub content: Content,
 }
 
 impl Domain {
     /// Loads and validates the embedded data files.
     pub fn load() -> Result<Self, DataError> {
-        Self::from_toml(ITEMS_TOML, SCORING_TOML)
+        Self::from_toml(ITEMS_TOML, SCORING_TOML, CONTENT_TOML)
     }
 
-    fn from_toml(items: &str, scoring: &str) -> Result<Self, DataError> {
+    /// The real items and scoring with other copy.
+    #[cfg(test)]
+    pub(super) fn with_content(content: &str) -> Result<Self, DataError> {
+        Self::from_toml(ITEMS_TOML, SCORING_TOML, content)
+    }
+
+    fn from_toml(items: &str, scoring: &str, content: &str) -> Result<Self, DataError> {
         let parse_error = |file: &str, error: toml::de::Error| {
             DataError::Parse(format!("{file}: {}", error.message()))
         };
         let items: RawItems = toml::from_str(items).map_err(|e| parse_error("items.toml", e))?;
         let scoring: RawScoring =
             toml::from_str(scoring).map_err(|e| parse_error("scoring.toml", e))?;
-        Self::validate(items, scoring)
+        let content: RawContent =
+            toml::from_str(content).map_err(|e| parse_error("content.toml", e))?;
+        Self::validate(items, scoring, content)
     }
 
     /// The only way to build a `Domain`, so an unchecked one cannot exist.
-    fn validate(raw: RawItems, scoring: RawScoring) -> Result<Self, DataError> {
+    fn validate(
+        raw: RawItems,
+        scoring: RawScoring,
+        content: RawContent,
+    ) -> Result<Self, DataError> {
         validate_tuning(&scoring.tuning, &scoring.extended.shadow)?;
         let trait_names = trait_names(&scoring)?;
         let options = hat_options(raw.hat_question.options)?;
@@ -274,6 +290,7 @@ impl Domain {
         )?;
 
         Ok(Self {
+            content: Content::validate(content, &standard, &extended)?,
             stem: raw.stem,
             items: item_block(
                 raw.items,
@@ -421,6 +438,7 @@ fn item_block(
             key,
             text: item.text,
             source_label: source.label.clone(),
+            facet: item.facet,
             verified: item.verified,
         });
     }
@@ -530,6 +548,7 @@ mod tests {
         Domain::from_toml(
             &ITEMS_TOML.replacen(items.0, items.1, 1),
             &SCORING_TOML.replacen(scoring.0, scoring.1, 1),
+            CONTENT_TOML,
         )
     }
 
@@ -619,7 +638,7 @@ mod tests {
     #[test]
     fn a_missing_item_is_rejected() {
         let last = ITEMS_TOML.rfind("[[dark_items]]").unwrap();
-        let error = Domain::from_toml(&ITEMS_TOML[..last], SCORING_TOML).unwrap_err();
+        let error = Domain::from_toml(&ITEMS_TOML[..last], SCORING_TOML, CONTENT_TOML).unwrap_err();
         assert!(error.to_string().contains("expected 27 items, found 26"));
     }
 

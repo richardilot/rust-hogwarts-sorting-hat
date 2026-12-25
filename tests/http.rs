@@ -8,7 +8,7 @@ use axum::{
 };
 use common::*;
 use rust_sorting_hat::domain::{
-    model::{Answers, STANDARD_ITEMS},
+    model::{Answers, STANDARD_ITEMS, Trait},
     testdata,
 };
 
@@ -289,6 +289,39 @@ async fn a_question_shows_its_scale_and_source_but_not_its_trait() {
     }
     for name in &DOMAIN.trait_names {
         assert!(!html.contains(name.as_str()), "{name}");
+    }
+}
+
+/// Defect D-01: neither the full trait names nor the words in them may appear on any question,
+/// apart from the published wording of the item itself.
+#[tokio::test]
+async fn no_question_page_names_a_trait() {
+    let copy = |t| &DOMAIN.content.trait_copy(t).short;
+    let names = Trait::ALL
+        .into_iter()
+        .flat_map(|t| [&DOMAIN.trait_names[t.index()], copy(t)]);
+    let mut hints: Vec<String> = names
+        .flat_map(|name| name.split([' ', '-']))
+        .filter(|word| word.len() > 1)
+        .map(str::to_lowercase)
+        .collect();
+    hints.push("valor".to_owned());
+
+    for mode in ["s", "x"] {
+        let items = if mode == "s" { 40 } else { 67 };
+        for (answered, item) in DOMAIN.items.iter().chain(&DOMAIN.dark_items).enumerate() {
+            if answered >= items {
+                break;
+            }
+            // Go back from the next question, which shows this item again.
+            let digits = "3".repeat(answered + 1);
+            let html = text(post("/quiz/back", &format!("m={mode}&a={digits}")).await).await;
+            assert!(html.contains(&item.text[1..]), "item {}", item.id);
+            let rest = html.replace(&item.text[1..], "").to_lowercase();
+            for hint in &hints {
+                assert!(!rest.contains(hint.as_str()), "{hint:?} beside {}", item.id);
+            }
+        }
     }
 }
 

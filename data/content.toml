@@ -1,0 +1,305 @@
+# User-facing copy: houses, traits, the Hat's lines and the Shadow Side.
+# Written in checkpoint 2.1. Rules: docs/plan/02-psychometrics.md §5b, §8.2 and §11.8.
+#
+# Everything here is original text. A test (src/domain/content.rs) checks the wording rules:
+#   Standard copy   [houses] except links to M/N/P, [traits] E–B, [hat], [quiz_lines]
+#   Extended copy   links to M/N/P, [traits] M/N/P, [shadow], [shadow_intensity]
+
+# ── Houses ──────────────────────────────────────────────────────────────────────────────────────
+# also       three lines that fill empty places among the "Why the Hat chose you" reasons (02 §8.1)
+# closing    the Hat's last thought before it shouts. It must not give the house away.
+# links.<T>  one per trait with a non-zero weight for the house.
+#   text     why this trait fits the house. The page puts the percentile in front of it.
+#   hat      what the Hat mutters when this trait is one of the two strongest reasons.
+#   research the studies behind the link. Leave it out for a design hypothesis (02 §4.1, §11.4).
+
+[houses.gryffindor]
+tagline = "First through the door, and holding it open behind you."
+description = [
+  "Gryffindor is the house for people who act. Not because they feel no fear, but because something matters more to them than the fear does. When everyone is waiting for somebody to say something, a Gryffindor has usually said it already.",
+  "It is a loud, warm, generous place to belong. People here cheer hard, argue hard and forgive quickly, and nobody has to face the difficult thing alone.",
+]
+strengths = ["You step up while others are still deciding", "You say the thing that needs saying", "You make people around you a little braver"]
+watch_out = "Not every door needs charging. Some of them have handles."
+closing = "Yes. I know exactly who has a seat for you."
+also = [
+  "You have said “I'll do it” before you quite knew what “it” was.",
+  "A dare is hard to walk past, even when it is only the stairs that are daring you.",
+  "You would rather try and trip than spend the evening wondering.",
+]
+[houses.gryffindor.links.E]
+text = "You bring people along with you. A bold idea goes further when somebody says it out loud."
+hat = "Good company, too. The quiet corners hardly know you."
+research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
+[houses.gryffindor.links.ES]
+text = "You stay steady when a plan falls over, which is usually when a brave friend is needed most."
+hat = "Steady hands. The floor could shake and you'd ask who else felt it."
+[houses.gryffindor.links.B]
+text = "You act while your knees are still knocking. That is the whole of courage, and Gryffindor prizes it above everything."
+hat = "Hmm. You hear a strange noise and walk towards it."
+
+[houses.hufflepuff]
+tagline = "Kind on purpose, and stronger for it."
+description = [
+  "Hufflepuff is the house for people who turn up. They learn your name, save you a chair and remember what you were worried about last week. It looks effortless from outside. It is a choice, made again every day.",
+  "Fairness counts here, and so does hard work that nobody claps for. If you want people who will still be beside you when the party is over, this is where they sit.",
+]
+strengths = ["You make room for people", "You keep your word when nobody is checking", "You stay until the work is done"]
+watch_out = "You carry other people's bags as well as your own. Put one down sometimes."
+closing = "Well, that settles it. They will be glad of you."
+also = [
+  "You save the last biscuit for whoever looks as if they need it.",
+  "People tell you things. You have never quite worked out why.",
+  "You would rather win together than shine alone.",
+]
+[houses.hufflepuff.links.A]
+text = "You notice how people feel and you do something about it. Hufflepuff is built out of exactly that."
+hat = "Ah. You noticed the quiet one at the end of the bench."
+research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
+[houses.hufflepuff.links.C]
+text = "You finish things. Loyalty is lovely, and turning up on time with the work done is lovelier."
+hat = "Everything folded, everything finished. My brim is quite impressed."
+research = "Jakob et al. 2019"
+[houses.hufflepuff.links.ES]
+text = "You feel things deeply. That is how you spot a friend's bad day before they have said a word."
+hat = "You feel the weather in a room before anyone opens a window."
+research = "Baran et al. 2025"
+[houses.hufflepuff.links.H]
+text = "You are the same person whoever is watching. In a house that runs on trust, that is gold."
+hat = "And no showing off in here at all. How restful."
+research = "Baran et al. 2025"
+
+[houses.ravenclaw]
+tagline = "Curious enough to get lost, clever enough to draw the map."
+description = [
+  "Ravenclaw is the house for people who cannot leave a good question alone. They read the footnotes. They ask “but why?” one more time than is strictly polite, and they are delighted when the answer turns out to be strange.",
+  "You don't need top marks to belong here. You need a mind that likes to play. Odd ideas get a fair hearing, and being wrong is only the first draft of being right.",
+]
+strengths = ["You follow a question all the way down", "You see patterns that others walk past", "You make strange ideas sound possible"]
+watch_out = "An idea can't save you a seat at supper. Come up for air, and for people."
+closing = "Oh, I know who will enjoy you."
+also = [
+  "You have looked up one small thing and surfaced two hours later, happy and knowing far too much about owls.",
+  "You own at least one book you bought because of its footnotes.",
+  "When somebody says “nobody knows”, you hear an invitation.",
+]
+[houses.ravenclaw.links.C]
+text = "You put your ideas in order, so they are still there when you want them."
+hat = "Neatly shelved, too. Mostly."
+[houses.ravenclaw.links.O]
+text = "You chase ideas because they are fun, not because someone set them. Ravenclaw would call that a good evening."
+hat = "Goodness, it's busy in here. Is that a library?"
+research = "Jakob et al. 2019"
+
+[houses.slytherin]
+tagline = "Eyes on the summit, and a plan for the weather."
+description = [
+  "Slytherin is the house for people who want something and are honest enough with themselves to say so. They look three steps ahead, notice which way the wind is blowing and keep going after others have called it a day.",
+  "Ambition is not a bad word here. Slytherins look after their own fiercely, and the ones who do best know that a summit is dull without good company.",
+]
+strengths = ["You know what you want", "You think a few moves ahead", "You keep your nerve when it counts"]
+watch_out = "You know what you want and you go after it. Just make sure the people you climb with stay on your side."
+closing = "Good. I know just the place for that."
+also = [
+  "You have a plan. You also have the plan for when that plan goes wrong.",
+  "You remember who helped you, and you make sure it was worth their while.",
+  "“Good enough” has never once sounded good enough to you.",
+]
+[houses.slytherin.links.E]
+text = "You are at ease in a crowd, and you know a room full of people is a room full of possibilities."
+hat = "You walked in and learned who everybody was. Clever."
+[houses.slytherin.links.A]
+text = "You don't agree just to keep the peace. People always know they are getting your real opinion."
+hat = "You don't nod along to be nice, do you? Refreshing."
+research = "Lee & Ashton 2005"
+[houses.slytherin.links.H]
+text = "You know your worth and you don't hide it. Slytherin likes people who aim high and say so."
+hat = "You know what you want, and you don't blush about it."
+research = "Baran et al. 2025"
+[houses.slytherin.links.B]
+text = "You keep your nerve when the stakes go up, so your plans survive meeting real life."
+hat = "Cool under pressure. I barely felt a flutter."
+research = "Baran et al. 2025"
+# Extended mode only
+[houses.slytherin.links.M]
+text = "You think several moves ahead and choose your moment. Slytherin has always had time for a strategist."
+hat = "Oh, a plan. And a plan behind the plan."
+research = "Crysel et al. 2015; Baran et al. 2025"
+[houses.slytherin.links.N]
+text = "You expect to stand out and you enjoy it when you do. Slytherin gives that appetite somewhere to go."
+hat = "You were wondering when I'd get to you. Quite right, too."
+research = "Crysel et al. 2015; Baran et al. 2025"
+[houses.slytherin.links.P]
+text = "You move fast, you don't rattle easily and you play for high stakes. Slytherin rarely sends that away."
+hat = "Risk makes you grin. I can feel it from up here."
+research = "Crysel et al. 2015; Baran et al. 2025"
+
+# ── Traits ──────────────────────────────────────────────────────────────────────────────────────
+# short    the label on the chart
+# meaning  what the trait is, in plain words
+# high, middle, low   what the visitor's own score says
+
+[traits.E]
+short = "Extraversion"
+meaning = "How much energy you draw from people and noise."
+high = "Company charges you up, and you help to charge the room."
+middle = "You like a good crowd, and you like the walk home afterwards."
+low = "You do your best thinking with the volume turned down."
+[traits.A]
+short = "Agreeableness"
+meaning = "How readily you warm to others and give way."
+high = "You reach for kindness first, and people feel it."
+middle = "You are kind by default, and firm when it counts."
+low = "You say what you think, and nobody has to guess."
+[traits.C]
+short = "Conscientiousness"
+meaning = "How much you like order, plans and finished things."
+high = "You make the list, and then you do the list."
+middle = "You can be organised when something deserves it."
+low = "You travel light and work things out on the way."
+[traits.ES]
+short = "Stability"
+meaning = "How calm you stay when things go sideways."
+high = "It takes a lot to knock you off your feet."
+middle = "You wobble now and then, and you come back level."
+low = "You feel things deeply and you notice risks early."
+[traits.O]
+short = "Imagination"
+meaning = "How much you enjoy ideas, puzzles and make-believe."
+high = "Your head is full of doors, and you open all of them."
+middle = "You like a good idea best when it has a use."
+low = "You trust what is real, practical and in front of you."
+[traits.H]
+short = "Honesty-Humility"
+meaning = "How modest and straightforward you are with people."
+high = "What people see is what they get, with no fanfare."
+middle = "You are fair with people, and you know your own worth."
+low = "You aim high, and you don't mind who knows it."
+[traits.B]
+short = "Bravery"
+meaning = "How willing you are to act while you are afraid."
+high = "Fear gets a vote with you, but never the last word."
+middle = "You pick your battles, and then you turn up for them."
+low = "You look before you leap, which is how people land well."
+
+# Extended mode only
+[traits.M]
+short = "Machiavellianism"
+meaning = "How strategically you think about people and power."
+high = "You plan your moves with people and keep some cards close to your chest."
+middle = "You can play a long game, though you don't always bother."
+low = "You would rather say it plainly than play a long game."
+[traits.N]
+short = "Narcissism"
+meaning = "How much you enjoy admiration and being in the lead."
+high = "You like the spotlight, and you believe you have earned it."
+middle = "Praise is nice, and you manage well without it."
+low = "You are happy to let somebody else take the bow."
+[traits.P]
+short = "Psychopathy"
+meaning = "How drawn you are to risk, impulse and a quick comeback."
+high = "You act fast, push at limits and don't scare easily."
+middle = "You have a bold streak, and a brake that works."
+low = "You think before you leap, and you go easy on people."
+
+# ── The Hat at the reveal ───────────────────────────────────────────────────────────────────────
+# Two thoughts come from the strongest reasons (links.<T>.hat), then the house's closing line.
+
+[hat]
+# Used in order when the profile has fewer than two positive reasons.
+fallback = ["Hmm. You are not easy to read. I rather like that.", "Let me look behind the curtains in here."]
+# Replaces the closing line after a Hatstall.
+hatstall = "Now this is difficult. Two houses, and both of them are right."
+# Replaces the first thought when the answers were nearly uniform (02 §5a).
+uniform = "Curious. Every drawer in here has the same label."
+
+# ── The Hat during the quiz ─────────────────────────────────────────────────────────────────────
+# 02 §5b: these depend on the mode and the position only. They never praise, tease, hint at a house
+# or a trait, or comment on an answer. `at` is the number of the question on screen.
+
+[[quiz_lines.standard]]
+at = 1
+line = "There you are. Take your time, I'm a hat."
+[[quiz_lines.standard]]
+at = 11
+line = "A quarter of the way. Still awake under here."
+[[quiz_lines.standard]]
+at = 21
+line = "Halfway. Somebody trim that candle, please."
+[[quiz_lines.standard]]
+at = 31
+line = "Ten to go. My stitching is holding up nicely."
+[[quiz_lines.standard]]
+at = 41
+line = "One last thing, and it's a proper question."
+
+[[quiz_lines.extended]]
+at = 1
+line = "There you are. Take your time, I'm a hat."
+[[quiz_lines.extended]]
+at = 18
+line = "A quarter of the way. Still awake under here."
+[[quiz_lines.extended]]
+at = 35
+line = "Halfway. Somebody trim that candle, please."
+[[quiz_lines.extended]]
+at = 52
+line = "Three quarters done. My stitching is holding up nicely."
+[[quiz_lines.extended]]
+at = 68
+line = "One last thing, and it's a proper question."
+
+# ── The Shadow Side ─────────────────────────────────────────────────────────────────────────────
+# EXTENDED MODE ONLY. Lore, not science (02 §11.7). Always hypothetical, always in-world.
+# kind      "Dark" (driven by dominance or harm) or "Obsession" (driven by fixation)
+# anchor    the closest measured traits, and how good the evidence for the link is
+
+[shadow_intensity]
+faint = "Your shadow is faint. The dark would have to work hard for you."
+stirring = "Something in you would hear the call, and argue with it."
+strong = "The Hat would keep a careful eye on you."
+
+[shadow.gryffindor]
+kind = "Dark"
+name = "Glory & Recklessness"
+anchor = "High Psychopathy (the SD3 scale includes recklessness), with high Bravery and Extraversion."
+evidence = "Design hypothesis. No study has tested this link."
+faint = "If the dark ever came calling, it would offer you a fight worth singing about. You would ask who gets hurt, and then you would close the door."
+stirring = "If the dark ever came calling, it would come as a dare. Part of you would already be lacing your boots, chasing the rush and the roar of the crowd. The other part would remember that being feared is not the same as being brave."
+strong = "If the dark ever came calling, it would promise you glory, and you would be halfway over the wall before it finished the sentence. The danger was never that you'd be frightened into it. It is that you might enjoy the battle too much to ask what it was for."
+
+[shadow.gryffindor_borrowed]
+kind = "Dark"
+name = "The Borrowed Courage"
+anchor = "Sorted into Gryffindor with a Bravery score below the average."
+evidence = "Design hypothesis. No study has tested this link."
+faint = "If the dark ever came calling, it would offer you somewhere safe to stand, right behind the strongest person in the room. You would thank it politely and go and find your friends instead."
+stirring = "If the dark ever came calling, it would whisper that you need never be afraid again, as long as you stood close to someone fearsome. You would be tempted. Then you would notice how much smaller you feel in somebody else's shadow."
+strong = "If the dark ever came calling, it would lend you its courage, and you might not ask what it costs. Standing beside the strongest wand feels like bravery. The Hat would remind you that your own, however shaky, is the only kind you get to keep."
+
+[shadow.hufflepuff]
+kind = "Obsession"
+name = "Blind Loyalty"
+anchor = "High Agreeableness and Conscientiousness."
+evidence = "Weak support: Jakob et al. (2019) linked Hufflepuff to valuing tradition and conformity. The rest is a design hypothesis."
+faint = "If the dark ever came calling, it would have to come dressed as a friend in need. Even then you would ask it to say sorry to the people it hurt, and that would be the end of that."
+stirring = "If the dark ever came calling, it would not ask you to be cruel. It would ask you to be loyal. You would stay a little too long out of kindness, until you saw who was paying for it."
+strong = "If the dark ever came calling, it would arrive as someone you adore, asking for one small favour, and then another. You would guard your circle at any cost and never add up the bill. The Hat would ask you to save some of that loyalty for what is right."
+
+[shadow.ravenclaw]
+kind = "Obsession"
+name = "Forbidden Knowledge"
+anchor = "High Intellect & Imagination and high Machiavellianism."
+evidence = "Design hypothesis. No study has tested this link."
+faint = "If the dark ever came calling, it would leave a locked book on your desk. You would study the lock with great interest, write a short note about it and hand the book in."
+stirring = "If the dark ever came calling, it would come as a question nobody is supposed to ask. You would tell yourself that you only want to understand it. That would be true for quite a few chapters."
+strong = "If the dark ever came calling, it would not need to tempt you. It would only have to say that nobody has ever worked this out. You would read past every warning to outwit death itself, and look up years later to find the library empty and your friends long gone."
+
+[shadow.slytherin]
+kind = "Dark"
+name = "Dominion"
+anchor = "High Machiavellianism and Narcissism, with low Honesty-Humility."
+evidence = "The link between these traits and Slytherin is backed by research (Crysel et al. 2015; Baran et al. 2025). The story is lore."
+faint = "If the dark ever came calling, it would offer you a crown. You would check the price, look at the company it keeps and decide that you can climb perfectly well without it."
+stirring = "If the dark ever came calling, it would speak your language: a place near the top, and a long list of people who once doubted you. You would weigh it up for longer than you'd like to admit. Then you would notice that nobody at that table gets to leave."
+strong = "If the dark ever came calling, it would find you already sitting in the good chair. Power, and a hunger for superiority that calls itself ambition: you would know the bargain by heart. The Hat would only ask who is still standing beside you once you've won."

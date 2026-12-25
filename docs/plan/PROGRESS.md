@@ -9,11 +9,11 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 2 · Finished app (not started) |
-| Branch | none yet; create `stage/2-finished-app` from `main` |
-| Current checkpoint | 2.1 Written content & content lint (Stage 2, not started) |
-| State | Stage 1 merged (PR #1). The look for Stage 2 is approved: `docs/mockup/hall-mockup.html` (CR-003) |
-| **Next action** | Record the Stage 1 sign-off in `STATUS.md`, update `main`, branch `stage/2-finished-app`, then start checkpoint 2.1: fix defect D-01 and write `data/content.toml` |
+| Stage | 2 · Finished app |
+| Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
+| Current checkpoint | 2.2 Standard result page |
+| State | Stage 1 signed off. 2.1 done. The look is `docs/mockup/hall-mockup.html` (CR-003) |
+| **Next action** | Write `src/web/svg.rs` (radar geometry) and the full Standard `result.html` from `domain.content` |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -33,7 +33,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 1.8 Extended flow, plain result page, `learn` branch, stage close
 
 **Stage 2 · Finished app**
-- [ ] 2.1 Written content & content lint
+- [x] 2.1 Written content & content lint
 - [ ] 2.2 Standard result page
 - [ ] 2.3 Extended result panels
 - [ ] 2.4 About & error pages
@@ -77,6 +77,8 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 1.7 | The Extended flow, `app.js`, landing copy and plain result page were written together with 1.7 | They share the same handlers and templates; 1.8 verifies them |
 | 1.7 | A minimal `/about` page exists already | The landing page must link to it (FR-01); the real text comes in 2.4 |
 | 1.8 | Card transitions have no animation for now | Browsers ignore clicks on content captured by a running view transition, so fast clicks were lost. **For 2.5:** keep the card out of the captured content, or animate it with plain CSS |
+| 2.1 | Trait texts have a high, a middle and a low version, split at the outer thirds | "High" or "low" would be wrong for someone near the average |
+| 2.1 | The Hat's two thoughts at the reveal belong to the house–trait links; a third line is the house's closing thought | They then always match the reasons shown below them |
 
 ## Questions for the owner
 
@@ -96,3 +98,4 @@ One line per session, so a gap or a repeated failure is visible.
 |---|---|---|---|
 | 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
 | 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |
+| 2026-12-25 | Opus 5.6 | 2.1 → | Stage 2 started. |
