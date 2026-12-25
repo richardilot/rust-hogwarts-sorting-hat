@@ -9,8 +9,8 @@ where work stopped, see `PROGRESS.md`.
 |---|---|---|---|---|---|
 | Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
 | 1 · Playable quiz | Opus 5.6 | Low | ✅ signed off | owner, 2026-12-25 (PR #1 merged, Stage 2 started) | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
-| 2 · Finished app | Opus 5.6 | Medium | 🟡 awaiting sign-off | | Finished 2026-12-26. Checkpoints 2.1–2.7. Screenshots in `docs/screenshots/stage-2`. |
-| 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ⏳ not started | | Checkpoints 3.1–3.6 |
+| 2 · Finished app | Opus 5.6 | Medium | ✅ signed off | owner, 2026-12-26 (PR #3 merged, Stage 3 started) | Finished 2026-12-26. Checkpoints 2.1–2.7. Screenshots in `docs/screenshots/stage-2`. |
+| 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | 🔨 in progress | | Checkpoints 3.1–3.6 |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
 
 Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · ✅ signed off · ⛔ blocked

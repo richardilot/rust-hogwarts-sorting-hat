@@ -9,11 +9,11 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 2 · Finished app |
-| Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
-| Current checkpoint | Stage 2 complete; next is 3.1 Hardening |
-| State | Stage 2 finished; its pull request is waiting for the owner |
-| **Next action** | After the owner merges the Stage 2 pull request: record the sign-off in `STATUS.md`, branch `stage/3-release` from `main`, start checkpoint 3.1 |
+| Stage | 3 · Release |
+| Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
+| Current checkpoint | 3.2 Docker |
+| State | 3.1 done |
+| **Next action** | Write `Dockerfile` and `.dockerignore` (03 §8), build the image, check its health status and size |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -42,7 +42,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**
-- [ ] 3.1 Hardening
+- [x] 3.1 Hardening
 - [ ] 3.2 Docker
 - [ ] 3.3 Conformance suite
 - [ ] 3.4 Benchmark script & performance report
@@ -90,6 +90,9 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 2.6 | The reveal is one CSS timeline of 8.6 s; `app.js` only ends it early. Without JavaScript or with reduced motion the result shows at once | 04 §4.3 asks for it, and a script error can't leave anyone stuck |
 | 2.6 | Hover effects apply only to devices that hover | On a phone the button under the last tap stayed lit on the next question, which hinted at the previous answer |
 | 2.6 | The SD3 source label is "Short Dark Triad (Jones & Paulhus, 2014)" | The wording in 04 §4.2, and it carries the attribution |
+| 3.1 | `clippy` refuses `unwrap`, `expect` and `panic!` outside tests in the whole library, instead of a one-time audit | The audit then repeats itself in CI. It was clean from the start |
+| 3.1 | The 10 s limit covers a request from its headers on. Clients that never finish their headers are not cut off by the app | `axum::serve` has no such setting. A reverse proxy does this in a public deployment; mention it in `docs/deploy.md` (4.4) |
+| 3.1 | FR-19 (preview images, priority "could") is not built | Previews work only on a public site, which RB-1 to RB-3 block, and the pictures would use the crests that RB-3 says must be replaced |
 
 ## Questions for the owner
 
@@ -111,3 +114,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
 | 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |
 | 2026-12-25 | Opus 5.6 | 2.1 → 2.7 | Whole stage in one session, in the worktree `.claude/worktrees/stage-2`. |
+| 2026-12-26 | Opus 5.6 | 3.1 → | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |

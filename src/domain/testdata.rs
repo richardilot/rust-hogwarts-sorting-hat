@@ -1,5 +1,7 @@
 //! Golden answer sets (06 §2), shared by unit tests, HTTP tests and benchmarks.
 
+#![allow(clippy::expect_used)] // Never reached by a request.
+
 use super::{
     Domain,
     model::{Answers, Choice, DARK_ITEMS, House, Item, STANDARD_ITEMS, Trait},

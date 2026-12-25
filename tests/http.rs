@@ -7,6 +7,7 @@ use axum::{
     http::{Request, StatusCode, header},
 };
 use common::*;
+use futures_util::StreamExt;
 use rust_sorting_hat::domain::{
     model::{Answers, STANDARD_ITEMS, Trait},
     testdata,
@@ -473,6 +474,21 @@ async fn a_body_over_4_kb_is_refused() {
         let response = post(path, &body).await;
         assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
     }
+}
+
+// 03 §5: a client that stops halfway through its form does not hold the request open for ever.
+#[tokio::test(start_paused = true)]
+async fn a_stalled_body_times_out_after_ten_seconds() {
+    let mut request = form_request("/quiz/answer", "");
+    let start = futures_util::stream::iter([Ok::<_, std::io::Error>("m=s&a=")]);
+    let never = futures_util::stream::pending();
+    *request.body_mut() = Body::from_stream(start.chain(never));
+
+    let started = tokio::time::Instant::now();
+    let response = send(request).await;
+    assert_eq!(started.elapsed().as_secs(), 10);
+    assert_eq!(response.status(), StatusCode::REQUEST_TIMEOUT);
+    assert!(text(response).await.contains("The Hat dozed off waiting"));
 }
 
 // NFR-S4
