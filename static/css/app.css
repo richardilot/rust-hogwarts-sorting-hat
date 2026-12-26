@@ -131,8 +131,8 @@ footer { max-width: 62rem; margin: 0 auto; padding: 1rem 1.25rem 1.5rem; font-si
 .ghost { display: inline-flex; white-space: nowrap; align-items: center; justify-content: center; text-align: center; text-decoration: none; }
 .ghost:hover { background: linear-gradient(#35427a, #141c3a); }
 .ghost:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgb(0 0 0/.6); }
-.still input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--gold-400); border-radius: 2px; display: grid; place-items: center; cursor: pointer; }
-.still input:checked::after { content: "✓"; font: 700 16px/1 Georgia, serif; color: var(--gold-400); }
+:is(.still, .option) input { appearance: none; width: 18px; height: 18px; margin: 0; border: 1.5px solid var(--gold-400); border-radius: 2px; display: grid; place-items: center; cursor: pointer; }
+:is(.still, .option) input:checked::after { content: "✓"; font: 700 16px/1 Georgia, serif; color: var(--gold-400); }
 .still:has(:focus-visible) { outline: 3px solid var(--gold-400); outline-offset: 3px; }
 .still input:focus-visible { outline: none; }
 
@@ -314,6 +314,7 @@ th { text-align: left; font-weight: 600; }
 .breakdown tbody th { font-weight: 500; }
 .share { margin: 2.5rem auto 1rem; max-width: 40rem; text-align: center; }
 .share p { margin-top: .75rem; }
+.option { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
 
 /* ── The ceremony (04 §4.3) ───────────────────────────────────────────────────────────────────
    0 s the Hat thinks aloud · 3.3 s it twists · 5.2 s it shouts and the hall cheers · 8.2 s calm · 8.6 s the result.
@@ -443,9 +444,9 @@ body:has(#still:checked) .qcard { animation: none; }
   html { background: #fbf5e6; font-size: 13px; }
   body { display: block; min-height: 0; line-height: 1.35; color: var(--ink-900); }
   main { padding: 0; }
-  .hall, .still, .share, .breakdown, .result > .hat, .ceremony { display: none !important; }
+  .hall, .still, .share, .result > .hat, body:not(:has(#with-answers:checked)) .breakdown, .ceremony { display: none !important; }
 
-  .result { max-width: none; padding: 13mm 14mm 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .result { max-width: none; padding: 13mm 14mm 10mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .banner { margin: 0; padding: 1.25rem 1rem 4.5rem; }
   .banner::after { background: none; }
   .sigil { width: 180px; filter: none; }
@@ -459,7 +460,10 @@ body:has(#still:checked) .qcard { animation: none; }
   .parchment::before { content: none; }
   .profile { grid-template-columns: 68mm 1fr; align-items: start; }
   .radar text { stroke: #fffdf6; }
-  h2, h3 { break-after: avoid; }
+  .grid > .breakdown { break-before: page; break-inside: auto; margin: 0; padding: 0; border: 0; background: none; }
+  .breakdown summary { min-height: 0; }
+  .breakdown summary::before { content: none !important; }
+  h2, h3, summary { break-after: avoid; }
   li, tr { break-inside: avoid; }
-  footer { padding: 6mm 14mm 13mm; color: var(--ink-600); break-inside: avoid; }
+  footer { padding: 0 14mm 10mm; color: var(--ink-600); break-inside: avoid; }
 }

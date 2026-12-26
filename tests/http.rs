@@ -587,6 +587,7 @@ async fn golden_codes_show_the_expected_house() {
         assert_eq!(rows.matches("<tr><th scope=\"row\">").count(), items);
         // FR-16
         assert!(html.contains("data-print hidden") && html.contains("data-copy hidden"));
+        assert!(html.contains("id=\"with-answers\""));
         assert!(html.contains("href=\"/start\""));
         assert!(html.contains("This sorting is for fun."));
         assert_disclaimer(&html, answers.dark().is_some());

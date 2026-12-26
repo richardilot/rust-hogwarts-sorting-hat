@@ -64,16 +64,31 @@
   // FR-16: the print window offers "Save as PDF". The print styles are at the end of app.css.
   const print = find("[data-print]");
   if (print) {
-    print.hidden = false;
+    print.hidden = find("[data-print-option]").hidden = false;
     print.addEventListener("click", () => window.print());
-  }
+    // A closed answer breakdown would print as a heading only.
+    const breakdown = find(".breakdown");
+    let open;
+    addEventListener("beforeprint", () => {
+      open = breakdown.open;
+      breakdown.open ||= find("#with-answers").checked;
+    });
+    addEventListener("afterprint", () => (breakdown.open = open));
 
-  // FR-16. The clipboard exists only on https and localhost, so the button stays hidden elsewhere.
-  const copy = find("[data-copy]");
-  if (copy && navigator.clipboard) {
+    // The clipboard API needs https or localhost, so copying a selected field comes first.
+    const copy = find("[data-copy]");
     copy.hidden = false;
     copy.addEventListener("click", async () => {
-      await navigator.clipboard.writeText(location.origin + location.pathname);
+      const address = location.origin + location.pathname;
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.className = "vh";
+      copy.after(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      copy.focus();
+      if (!copied) await navigator.clipboard.writeText(address);
       find("#copied").textContent = "Copied. Send it by owl, or any way you like.";
     });
   }

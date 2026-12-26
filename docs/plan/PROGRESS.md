@@ -101,6 +101,7 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 3.4 | The benchmark uses the default settings, with request logging and compression on | That is what visitors get |
 | 3.6 | "Save as PDF" opens the browser's print window. No PDF library, and nothing is made on the server | It keeps the stack and the statelessness, and every phone and computer can do it |
 | 3.6 | The PDF page has no margin of its own; the content has padding instead | Browsers print the page's address in the margin, and the address contains every answer |
+| 3.6 | "Copy link" copies a selected text field first and uses the clipboard API only if that fails | The API doesn't exist over plain http, so the button was hidden or broke on a phone in the home network |
 
 ## Questions for the owner
 

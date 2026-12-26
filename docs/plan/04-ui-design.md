@@ -177,7 +177,8 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
      badge sits top-right. Reduced-motion: no smoke drift.
    - *Answer breakdown* → `<details>` with a table (FR-11). In Extended mode it adds the 27 SD3
      rows.
-   - *Share* → "Save as PDF" (the browser's print window with our print styles, CR-005), "Copy link"
+   - *Share* → "Save as PDF" (the browser's print window with our print styles, CR-005) with
+     an "Include my answers in the PDF" tick box, off by default, "Copy link"
      (the URL is the code) and "Take it again".
    - The disclaimer box and a link to `/about`.
 
