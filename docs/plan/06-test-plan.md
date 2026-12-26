@@ -77,7 +77,7 @@ bigger difference means a bug in one of the two.
 | FR-28 | HTTP: for every item, the card returned for `v` = 1…5 is identical once the hidden answer state is masked. Content lint: quiz lines name no house or trait. Manual: Hat states | `the_next_card_does_not_depend_on_the_answer`, `quiz_lines_are_neutral`; Hat states inspected in 2.6 | pass |
 | FR-29 | HTTP: hall markup present and `aria-hidden`, outside `#card`. Manual: cheer per house; scene does not restart between questions | `the_hall_and_its_pause_control_are_outside_the_card`; headless Edge: the hall's 93 animations keep running between questions; cheer inspected in 2.6 | pass |
 | NFR-S4 | HTTP: cross-site POST → 403; same-origin POST → 200 | `cross_site_posts_are_refused`, `rejects_other_sites` | pass |
-| NFR-P1…P9 | `docs/perf-report.md` | Trial run: P1–P6 and P9 within limits. P7: heaviest page 919 KB. P8: 81–94 in 2.7, accepted by CR-003 | final run in 3.6 |
+| NFR-P1…P9 | `docs/perf-report.md` | Final run of 2026-12-27: P1–P7 and P9 within limits. P8: 86 and 81, below the target of 95, accepted by CR-003 | pass; P8 accepted |
 | NFR-Q1 | CI green on `main` | CI on `main` and on the stage's pull request | CI |
 | NFR-Q2 | `grep -rn "unwrap()\|expect(" src/web` reviewed; `forbid(unsafe_code)` present | `clippy` refuses `unwrap`, `expect` and `panic!` outside tests; `forbid(unsafe_code)` in all three crates | pass |
 | NFR-Q3 | `src/domain` has no `axum`/`askama` imports (grep in CI) | Domain purity step in CI | pass |
