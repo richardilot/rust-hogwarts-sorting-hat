@@ -117,6 +117,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2.7 | Release binary size with all art and fonts | 4.8 MB | ≤ 15 MB (NFR-P4) |
 | 3.2 | Container image (arm64) | 12 MB to download, 44 MB unpacked, of which 5.4 MB is the app | < 30 MB (03 §8, which doesn't say which of the two) |
 | 3.2 | Memory of the idle container | 4 MB | |
+| 3.4 | Full benchmark, trial run | every limit of NFR-P1 to P6 and P9 is met; see `docs/perf-report.md` | |
 
 ## Defects
 

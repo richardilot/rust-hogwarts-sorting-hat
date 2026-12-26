@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 3 · Release |
 | Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
-| Current checkpoint | 3.4 Benchmark script & performance report |
-| State | 3.1 to 3.3 done |
-| **Next action** | Write `scripts/bench.sh`, run it once as a trial, and write `docs/perf-report.md` from its output |
+| Current checkpoint | 3.5 Verification & defect fixing |
+| State | 3.1 to 3.4 done |
+| **Next action** | Go through `06-test-plan.md` §3 row by row, fill in the matrix, check the app in headless Edge, fix defects |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -45,7 +45,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 3.1 Hardening
 - [x] 3.2 Docker
 - [x] 3.3 Conformance suite
-- [ ] 3.4 Benchmark script & performance report
+- [x] 3.4 Benchmark script & performance report
 - [ ] 3.5 Verification & defect fixing
 - [ ] 3.6 Owner measurements, release
 
@@ -97,6 +97,8 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 3.3 | The HTTP contract is a Python script that uses only the standard library, instead of `hurl` | `hurl` isn't installed, 05 allows an equivalent, and every Mac and CI machine with Python can run it. It also plays the quiz, which `hurl` files can hardly do |
 | 3.3 | The fixtures are written by a Cargo *example*, not a program in `src/bin` | Its JSON library stays out of the app's dependencies. A test fails when the committed fixtures are out of date |
 | 3.3 | 40 pseudo-random answer sets on top of the golden vectors, and CI runs the suite too | A port could get 10 vectors right by luck |
+| 3.4 | Pages use the fastest brotli level, and zstd is off | The default level took 57 MiB under load, against a limit of 57 (60 MB). Now 29 MiB and nearly twice the throughput, for about 7 KB more on a first visit. The table is in `docs/perf-report.md` |
+| 3.4 | The benchmark uses the default settings, with request logging and compression on | That is what visitors get |
 
 ## Questions for the owner
 
