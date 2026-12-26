@@ -8,15 +8,15 @@ branch and folder. Everything a session needs to start or resume is in this file
 | Field | Value |
 |---|---|
 | Branch | `stage/cr-007-share-card`, in the worktree `.claude/worktrees/cr-007`. Built on `stage/3-release` |
-| Current checkpoint | W.4, waiting for CR-006 |
-| State | English card finished and verified. PR #4 is merged; the CR-006 pull request isn't, so W.4 can't start. Draft pull request open |
-| **Next action** | Once CR-006 is merged into `main`: `git fetch`, merge `origin/main` into this branch, then W.4 below, starting with the labels in `templates/_share_card.html` |
+| Current checkpoint | complete |
+| State | Finished in three languages and joined with CR-006. PR #6 is ready for the owner |
+| **Next action** | none here; see `PROGRESS.md` |
 | Failing or unfinished | nothing |
 
 - [x] W.1 Card content, with privacy tests
 - [x] W.2 The picture, story and post size
 - [x] W.3 Share and save buttons
-- [ ] W.4 Join with CR-006, translations, documents, close
+- [x] W.4 Join with CR-006, translations, documents, close
 
 **Model and effort:** Opus 5.6, Medium. **Prompt, to start and to resume:**
 
@@ -126,6 +126,8 @@ Indonesian run longer. Copy SC-1 to SC-8 into 01 (new FR), 03, 04 and 06; add th
 | W.3 | On the result page, scrolling still loads the second crest with the page's address as referrer, as before this change | It goes only to the app itself, and logs show the route pattern only. The card's buttons cause no such request |
 | W.3 | The conformance check "static files are cached for ever" asks for pictures only in `app.css`, not in every stylesheet | `share-card.css` has none. Its caching, hash and ETag are still checked |
 | W.3 | "What you bring" stands between the matches and the reasons. The crest is smaller: 330 px in a story and 190 px in a post | Same order as the result page. The room goes to the text, which stays at 32 to 36 px; Dutch and Indonesian will need some of it in W.4 |
+| W.4 | The card may use the word "keberanian" (Indonesian) or "moed" (Dutch) inside a sentence | They name the trait Bravery, but they are also the plain words for courage. The tests forbid them as a label, and every other trait name everywhere |
+| W.4 | The file name uses the house name of the language, such as `ravenklauw-story.png` | SC-7 |
 
 ## Evidence
 
@@ -136,5 +138,8 @@ names, one PNG and nothing else handed to a stubbed share window, cancelling, a 
 no result code in any request, a blocked script, and no JavaScript. The conformance
 suite passes 22 of 22. Served sizes: `share-card.js` 3.8 KB,
 `share-card-button.js` 0.4 KB, `share-card.css` 0.5 KB, `app.js` unchanged.
+
+W.4, the same day: 60 pictures, 20 per language, all complete. No reason had to be dropped; the smallest main text is
+31.5 px (Indonesian Ravenclaw post). Conformance 26 of 26. The heaviest page weighs 923 KB, or 928 KB with a picture.
 
 Not tested: a real share window on a phone, and Safari or Firefox.
