@@ -109,7 +109,7 @@ Collected here and asked together at the end of the stage. Real blockers are the
 |---|---|---|
 | 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
 | 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
-| 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly |
+| 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly. **Owner, 2026-12-26: yes, keep them out** |
 
 ## Resume log
 
