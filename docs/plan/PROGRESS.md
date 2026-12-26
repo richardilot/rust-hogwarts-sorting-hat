@@ -109,7 +109,7 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 3.6 | The PDF page has no margin of its own; the content has padding instead | Browsers print the page's address in the margin, and the address contains every answer |
 | 3.6 | "Copy link" copies a selected text field first and uses the clipboard API only if that fails | The API doesn't exist over plain http, so the button was hidden or broke on a phone in the home network |
 | CR-006 | The language is in the path, and nothing chooses it automatically | No cookies are allowed, and a shared link should show the same page to everybody |
-| CR-006 | "Rust Sorting Hat" and "Hatstall" stay English in every language | The first is the app's name, the second a term fans know |
+| CR-006 | The app's name and "Hatstall" stay English in every language | The first is a name, the second a term fans know. The owner renamed the app to "The Witch and Wizard Sorting Hat" on 2026-12-27: `common.app` in the three `ui.toml` files. The project, repo and program keep "Rust Sorting Hat" |
 | CR-006 | The Dutch stem is "Over het algemeen geldt: ik…" | The published Dutch items leave out "ik" and start with the verb, so the sentence stays correct |
 | CR-006 | After a language switch, the mark on an earlier answer is gone. On the version page the switcher leads back to the age gate | Neither page has an address, and the birth month must not be passed on (FR-27) |
 | CR-006 | Errors are now rendered by one middleware | Only there is the language of the address known |

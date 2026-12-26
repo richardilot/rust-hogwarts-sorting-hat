@@ -1,7 +1,7 @@
 # Indonesian translation of data/ui.toml (CR-006).
 
 [common]
-app = "The Rust Sorting Hat"
+app = "The Witch and Wizard Sorting Hat"
 languages = "Bahasa"
 still = "Tenangkan aula"
 begin = "Mulai Seleksi"

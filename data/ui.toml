@@ -3,7 +3,7 @@
 # The long text of /about is in templates/about/.
 
 [common]
-app = "The Rust Sorting Hat"
+app = "The Witch and Wizard Sorting Hat"
 languages = "Language"
 still = "Still the hall"
 begin = "Begin the Sorting"
