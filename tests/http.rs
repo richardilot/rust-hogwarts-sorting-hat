@@ -41,7 +41,8 @@ async fn pages_carry_the_security_headers_and_no_cookies() {
         assert!(csp.contains("frame-ancestors 'none'"));
         assert!(!csp.contains("unsafe"));
         assert_eq!(header_of(&response, "x-content-type-options"), "nosniff");
-        assert_eq!(header_of(&response, "referrer-policy"), "no-referrer");
+        // CR-004: with "no-referrer", a phone on the home network could not pass the age gate.
+        assert_eq!(header_of(&response, "referrer-policy"), "same-origin");
         assert!(response.headers().contains_key("permissions-policy"));
         assert_eq!(
             header_of(&response, "cross-origin-opener-policy"),

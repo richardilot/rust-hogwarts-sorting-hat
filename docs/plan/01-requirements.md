@@ -83,7 +83,7 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 | NFR-Q4 | **Portability contract:** a language-neutral conformance suite (JSON golden fixtures + HTTP contract tests) defines the app's behaviour. Any re-implementation, such as a Node/PHP port for the benchmark, must pass it 100 % before its numbers are compared. Architecture: a modular monolith (pure domain + web layer), deliberately **not** microservices, since a network hop would cost more than scoring itself. |
 | NFR-S1 | Stateless: **no cookies, no database, no server-side answer storage, no third-party requests** (fonts and JS are self-hosted). Age inputs follow FR-27. |
 | NFR-S4 | All POST routes reject cross-site requests: `Sec-Fetch-Site` must be `same-origin`/`none` (or absent), and `Origin`, if present, must match the host. This is CSRF defence-in-depth for a cookie-less app. |
-| NFR-S2 | Security headers: CSP `default-src 'self'` (no inline scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` locked down, `frame-ancestors 'none'`. |
+| NFR-S2 | Security headers: CSP `default-src 'self'` (no inline scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` (CR-004), `Permissions-Policy` locked down, `frame-ancestors 'none'`. |
 | NFR-S3 | All inputs are strictly validated (answer digits 1–5, length bounds, code version and range). Request body limit is 4 KB. |
 | NFR-A1 | WCAG 2.2 AA: contrast ≥ 4.5:1 for text, visible focus, radio-group semantics, `aria-live` on HTMX swaps, and nothing conveyed by colour alone. |
 | NFR-A2 | `prefers-reduced-motion` disables the candle flicker, the Hat animation, the crowd and parallax. The Hat and hall stay visible as a still picture. |

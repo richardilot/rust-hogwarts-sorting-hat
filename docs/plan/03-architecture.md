@@ -174,7 +174,7 @@ restarts them, and answer fragments stay small (NFR-P3).
 2. `CompressionLayer` (br, gzip)
 3. Security headers (`SetResponseHeaderLayer` ×N): CSP
    `default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`,
-   `X-Content-Type-Options`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`,
+   `X-Content-Type-Options`, `Referrer-Policy: same-origin` (CR-004), `Permissions-Policy: camera=(), microphone=(), geolocation=()`,
    `Cross-Origin-Opener-Policy: same-origin`
 4. `DefaultBodyLimit::max(4096)`
 4a. Same-origin guard for POSTs (NFR-S4): reject with 403 if `Sec-Fetch-Site` is `cross-site`/`same-site`, or if `Origin` is present and doesn't match `Host`.

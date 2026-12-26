@@ -13,8 +13,8 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
 | Current checkpoint | 3.6 Owner measurements, release |
 | State | 3.1 to 3.5 done. A draft pull request is open |
-| **Next action** | Benchmark and Lighthouse are done. Once the owner approves CR-004: apply it (`security.rs`, its tests, `conformance/run.py`, NFR-S2, 03 §5). Then add the owner's phone and VoiceOver results, tick 3.6, update the pull request's text and mark it ready |
-| Failing or unfinished | D-03: a phone on the home network gets a 403 at the age gate. Apply CR-004 once the owner approves it, before the final benchmark |
+| **Next action** | Benchmark, Lighthouse and CR-004 are done. Add the owner's phone and VoiceOver results, tick 3.6, update the pull request's text and mark it ready |
+| Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
 

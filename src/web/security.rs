@@ -21,7 +21,7 @@ const HEADERS: [(HeaderName, &str); 5] = [
          frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
     ),
     (X_CONTENT_TYPE_OPTIONS, "nosniff"),
-    (REFERRER_POLICY, "no-referrer"),
+    (REFERRER_POLICY, "same-origin"),
     (
         HeaderName::from_static("permissions-policy"),
         "camera=(), microphone=(), geolocation=()",
@@ -61,8 +61,9 @@ fn is_same_origin(headers: &HeaderMap, uri: &Uri) -> bool {
     let Some(origin) = headers.get(ORIGIN) else {
         return true;
     };
-    // Our own `Referrer-Policy: no-referrer` makes browsers send `Origin: null` with plain form
-    // posts. That says nothing about the origin, so then `Sec-Fetch-Site` has to vouch for it.
+    // Some privacy settings make browsers hide the origin. "null" says nothing about where the form
+    // came from, so then `Sec-Fetch-Site` has to vouch for it. Our own `Referrer-Policy` must not
+    // cause this: over plain http, browsers do not send `Sec-Fetch-Site` (D-03).
     if origin == "null" {
         return vouched_for;
     }

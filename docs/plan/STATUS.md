@@ -101,7 +101,7 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 | CR-001 | 2026-12-24 | Owner | Living Hat during the whole quiz, and a hall with a crowd as the background | FR-28, FR-29, NFR-A2, NFR-A4; 02 §5b; 03 §4; 04 §§1–6; checkpoints 2.1, 2.5–2.7 | Added to the plan at the owner's request. Starting Stage 2 signs off the details (ADR-004). |
 | CR-002 | 2026-12-24 | Owner | The disclaimer on Extended pages says "published" instead of "public-domain" items, because the SD3 is not public domain | 02 §8.3; `templates/`, `src/web` | Approved by the owner in a comment on PR #1. Done. |
 | CR-003 | 2026-12-25 | Owner | Stage 2 builds the look of the mock-up: pre-rendered art, a Hat close to the film and game Hat, shield crests with animals, a 1000 KB page limit, and a private-use exception to "original art only" | 00 §6; FR-28, NFR-P7, NFR-P8; 03 §§2, 4; 04 §§1, 3, 6; checkpoints 2.1, 2.5, 2.6; RB-3; `CLAUDE.md` | Approved by the owner 2026-12-25 (ADR-005) |
-| CR-004 | 2026-12-26 | Claude | `Referrer-Policy: same-origin` instead of `no-referrer`. Browsers then name the origin in our own form posts, so the cross-site check works over plain `http://` too. Other sites still receive no referrer | NFR-S2; 03 §5; `src/web/security.rs`, its tests, `conformance/run.py` | **Proposed**, fixes D-03. Tried locally: it works |
+| CR-004 | 2026-12-26 | Claude | `Referrer-Policy: same-origin` instead of `no-referrer`. Browsers then name the origin in our own form posts, so the cross-site check works over plain `http://` too. Other sites still receive no referrer | NFR-S2; 03 §5; `src/web/security.rs`, its tests, `conformance/run.py` | Approved by the owner 2026-12-27. Done; fixes D-03 |
 
 ## Measurements (indicative until checkpoint 3.6)
 
@@ -127,7 +127,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 |---|---|---|---|---|---|
 | D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | the commit titled `2.1:` | fixed 2026-12-25; `no_question_page_names_a_trait` guards it |
 | D-02 | Major | FR-18, 3.2 | The container image stopped building after 3.3, because `Cargo.toml` names an example that the build could not see. Found by building it again at the end of 3.5. | the commit titled `3.5: fix the container build` | fixed 2026-12-26; CI now builds the image and tests the container |
-| D-03 | Major | NFR-S4, FR-21 | Over plain `http://` on any address but localhost, such as a phone on the home network, the age gate answers 403. `no-referrer` makes browsers send `Origin: null`, and they send `Sec-Fetch-Site` only over HTTPS or to localhost, so nothing vouches for the request. HTTPS and localhost are not affected. | | open, waiting for CR-004 |
+| D-03 | Major | NFR-S4, FR-21 | Over plain `http://` on any address but localhost, such as a phone on the home network, the age gate answers 403. `no-referrer` makes browsers send `Origin: null`, and they send `Sec-Fetch-Site` only over HTTPS or to localhost, so nothing vouches for the request. HTTPS and localhost are not affected. | the commit titled `3.6: same-origin referrer policy` | fixed 2026-12-27 |
 
 ## Session log
 

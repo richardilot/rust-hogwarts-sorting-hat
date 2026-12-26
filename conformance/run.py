@@ -25,7 +25,7 @@ SECURITY_HEADERS = {
     "content-security-policy": ["default-src 'self'", "script-src 'self'", "style-src 'self'",
                                 "frame-ancestors 'none'", "base-uri 'none'", "form-action 'self'"],
     "x-content-type-options": ["nosniff"],
-    "referrer-policy": ["no-referrer"],
+    "referrer-policy": ["same-origin"],
     "permissions-policy": ["camera=()", "microphone=()", "geolocation=()"],
     "cross-origin-opener-policy": ["same-origin"],
 }
