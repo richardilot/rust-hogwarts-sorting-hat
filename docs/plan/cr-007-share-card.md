@@ -8,12 +8,12 @@ branch and folder. Everything a session needs to start or resume is in this file
 | Field | Value |
 |---|---|
 | Branch | `stage/cr-007-share-card`, in the worktree `.claude/worktrees/cr-007`. Built on `stage/3-release` |
-| Current checkpoint | W.1 |
-| State | Plan written, no code yet |
-| **Next action** | W.1: write `src/web/share_card.rs` with the `ShareCard` struct and its privacy tests |
+| Current checkpoint | W.2 |
+| State | The card's text is in the page, hidden, with privacy tests |
+| **Next action** | W.2: write `static/js/share-card.js` (draws the `<template>` of `_share_card.html`), then load it from `app.js` |
 | Failing or unfinished | nothing |
 
-- [ ] W.1 Card content, with privacy tests
+- [x] W.1 Card content, with privacy tests
 - [ ] W.2 The picture, story and post size
 - [ ] W.3 Share and save buttons
 - [ ] W.4 Join with CR-006, translations, documents, close
@@ -114,3 +114,6 @@ Indonesian run longer. Copy SC-1 to SC-8 into 01 (new FR), 03, 04 and 06; add th
 
 | Checkpoint | Decision | Why |
 |---|---|---|
+| W.1 | `ShareCard` renders its own template, and `result.html` prints it with one line instead of an `include` | An included template can read every field of the result page. This one can't reach a trait or a score, even by accident |
+| W.1 | The low-confidence note and the Hatstall note are not on the card | SC-3 names the first; SC-2 doesn't list the second |
+| W.1 | The privacy test also covers an all-dark Slytherin and 400 pseudo-random answer sets, and allows no number besides the four matches | A score or percentile then can't hide under any wording |

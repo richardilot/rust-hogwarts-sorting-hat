@@ -5,7 +5,7 @@
 use askama::Template;
 use askama_web::WebTemplate;
 
-use super::svg::Radar;
+use super::{share_card::ShareCard, svg::Radar};
 use crate::domain::{
     Domain,
     content::HouseCopy,
@@ -35,6 +35,8 @@ pub struct ResultPage<'a> {
     dark_traits: Option<Vec<TraitRow<'a>>>,
     shadow: Option<ShadowPanel<'a>>,
     breakdown: Vec<BreakdownRow<'a>>,
+    /// CR-007: the picture to share.
+    card: ShareCard<'a>,
 }
 
 /// FR-10: the two houses the Hat could not choose between.
@@ -44,9 +46,9 @@ struct Hatstall {
     wish_granted: bool,
 }
 
-struct Match {
-    house: House,
-    percent: u8,
+pub(super) struct Match {
+    pub(super) house: House,
+    pub(super) percent: u8,
 }
 
 enum Reason<'a> {
@@ -122,6 +124,7 @@ impl<'a> ResultPage<'a> {
             dark_traits: profile.dark.map(|scores| trait_rows(domain, dark, &scores)),
             shadow: profile.shadow.map(|shadow| shadow_panel(domain, &shadow)),
             breakdown: breakdown(domain, answers),
+            card: ShareCard::new(domain, profile),
         }
     }
 }
@@ -149,7 +152,7 @@ fn thoughts<'a>(domain: &'a Domain, profile: &Profile) -> [&'a str; 3] {
 }
 
 /// The sorted house first, then the others from best to worst.
-fn matches(profile: &Profile) -> Vec<Match> {
+pub(super) fn matches(profile: &Profile) -> Vec<Match> {
     let percents = whole_percents(&profile.match_pct);
     let others = profile.ranked.into_iter().filter(|&h| h != profile.sorted);
     std::iter::once(profile.sorted)
