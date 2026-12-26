@@ -40,7 +40,7 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 | FR-13 | S | Each question shows a small footnote with the source inventory (e.g. "IPIP · Big-Five Factor Markers"). It does **not** show the trait name or keying, to avoid biasing answers. |
 | FR-14 | M | Without JavaScript the full quiz still works through plain HTML form posts (progressive enhancement). With JS, HTMX swaps only the question card. |
 | FR-15 | S | Keyboard shortcuts: keys `1`–`5` answer, `Backspace` goes back. |
-| FR-16 | S | A "Copy share link" button and a "Take it again" link on the result page. |
+| FR-16 | S | A "Copy share link" button, a "Save as PDF" button and a "Take it again" link on the result page. The PDF shows neither the separate answers nor the address, which contains them (CR-005). |
 | FR-17 | M | Invalid or tampered result codes and quiz state give a themed 400/404 page, never a panic. |
 | FR-18 | M | `/healthz` returns `200 ok` (for Docker and uptime checks). |
 | FR-19 | C | An Open Graph meta image per house, so shared links preview nicely. |

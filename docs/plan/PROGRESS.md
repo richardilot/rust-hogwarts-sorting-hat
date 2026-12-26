@@ -13,7 +13,7 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
 | Current checkpoint | 3.6 Owner measurements, release |
 | State | 3.1 to 3.5 done. A draft pull request is open |
-| **Next action** | Benchmark, Lighthouse and CR-004 are done. Add the owner's phone and VoiceOver results, tick 3.6, update the pull request's text and mark it ready |
+| **Next action** | Benchmark, Lighthouse, CR-004 and the PDF button (CR-005) are done. Add the owner's phone and VoiceOver results, tick 3.6, update the pull request's text and mark it ready |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -99,6 +99,8 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 3.3 | 40 pseudo-random answer sets on top of the golden vectors, and CI runs the suite too | A port could get 10 vectors right by luck |
 | 3.4 | Pages use the fastest brotli level, and zstd is off | The default level took 57 MiB under load, against a limit of 57 (60 MB). Now 29 MiB and nearly twice the throughput, for about 7 KB more on a first visit. The table is in `docs/perf-report.md` |
 | 3.4 | The benchmark uses the default settings, with request logging and compression on | That is what visitors get |
+| 3.6 | "Save as PDF" opens the browser's print window. No PDF library, and nothing is made on the server | It keeps the stack and the statelessness, and every phone and computer can do it |
+| 3.6 | The PDF page has no margin of its own; the content has padding instead | Browsers print the page's address in the margin, and the address contains every answer |
 
 ## Questions for the owner
 

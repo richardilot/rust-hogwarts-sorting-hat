@@ -431,3 +431,35 @@ th { text-align: left; font-weight: 600; }
 /* NFR-A4: a plain checkbox, so it needs no JavaScript. Ambient motion freezes in place; one-off entrances are skipped. */
 body:has(#still:checked) :is(.hall *, .spr) { animation-play-state: paused !important; transition: none !important; }
 body:has(#still:checked) .qcard { animation: none; }
+
+/* ── A result on paper or as a PDF (FR-16, CR-005) ──────────────────────────────────────────── */
+@media print {
+  /* Without a margin the browser has no room for its own footer, which would print the address, and
+     the address contains every answer. The padding below makes the margin instead. */
+  @page { margin: 0; }
+  /* The banner, the bars and the dark panels need their colours, whatever the print window says. */
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { background: #fbf5e6; font-size: 13px; }
+  body { display: block; min-height: 0; line-height: 1.35; color: var(--ink-900); }
+  main { padding: 0; }
+  .hall, .still, .share, .breakdown, .result > .hat, .ceremony { display: none !important; }
+
+  .result { max-width: none; padding: 13mm 14mm 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .banner { margin: 0; padding: 1.25rem 1rem 4.5rem; }
+  .banner::after { background: none; }
+  .sigil { width: 180px; filter: none; }
+  .banner h1 { font-size: 34pt; }
+  .foil { background: none; color: #f0cb68; -webkit-text-fill-color: currentColor; filter: none !important; }
+  .callout { background: none; color: inherit; }
+
+  .grid { display: block; margin-top: 0; }
+  .grid > * { margin-top: 6mm; padding: 6mm 7mm; box-shadow: none; break-inside: avoid; }
+  .parchment { background: #fffdf6; border: 1px solid var(--gold-600); }
+  .parchment::before { content: none; }
+  .profile { grid-template-columns: 68mm 1fr; align-items: start; }
+  .radar text { stroke: #fffdf6; }
+  h2, h3 { break-after: avoid; }
+  li, tr { break-inside: avoid; }
+  footer { padding: 6mm 14mm 13mm; color: var(--ink-600); break-inside: avoid; }
+}

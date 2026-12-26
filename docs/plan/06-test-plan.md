@@ -62,7 +62,7 @@ bigger difference means a bug in one of the two.
 | FR-13 | HTTP: source footnote present, trait name absent on question pages | `no_question_page_names_a_trait`, and the source line on each question in the walks | pass |
 | FR-14 | HTTP: full walk without `HX-Request` header | `a_standard_walk_ends_at_the_expected_result` without HTMX; a browser without JavaScript in 2.7 | pass |
 | FR-15 | Manual: keys 1–5 and Backspace | headless Edge: a whole Extended quiz by keyboard, and Backspace | pass |
-| FR-16 | Manual: copy link works; retake link | headless Edge: copy link and Take it again | pass |
+| FR-16 | Manual: copy link works; retake link | headless Edge: copy link, Take it again, and PDFs of four results without answers or address | pass |
 | FR-17 | HTTP: malformed codes/states → 400/404 themed, no panic | `invalid_quiz_state_is_a_bad_request`, `a_broken_code_is_a_bad_request`, `arbitrary_text_never_panics_and_only_canonical_codes_decode` | pass |
 | FR-18 | HTTP: `/healthz` 200 | `healthz_is_ok`; the container's health status | pass |
 | FR-19 | Manual: OG preview (if implemented) | Not built (priority C). See `PROGRESS.md`, 3.1 | deferred |

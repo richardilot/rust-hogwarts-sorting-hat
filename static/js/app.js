@@ -61,6 +61,13 @@
     if (calm()) document.body.classList.add("settled");
   }
 
+  // FR-16: the print window offers "Save as PDF". The print styles are at the end of app.css.
+  const print = find("[data-print]");
+  if (print) {
+    print.hidden = false;
+    print.addEventListener("click", () => window.print());
+  }
+
   // FR-16. The clipboard exists only on https and localhost, so the button stays hidden elsewhere.
   const copy = find("[data-copy]");
   if (copy && navigator.clipboard) {
