@@ -14,7 +14,7 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Current checkpoint | 3.6 Owner measurements, release |
 | State | 3.1 to 3.5 done. A draft pull request is open |
 | **Next action** | When the owner says the Mac is idle and on mains power: run `just perf`, replace the tables in `docs/perf-report.md`, add the owner's Lighthouse, phone and VoiceOver results, mark NFR-P1 to P9, tick 3.6 and mark the pull request ready |
-| Failing or unfinished | nothing |
+| Failing or unfinished | D-03: a phone on the home network gets a 403 at the age gate. Apply CR-004 once the owner approves it, before the final benchmark |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
 
