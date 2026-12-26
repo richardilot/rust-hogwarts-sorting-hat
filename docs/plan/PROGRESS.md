@@ -12,8 +12,8 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Stage | 3 · Release |
 | Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
 | Current checkpoint | 3.6 Owner measurements, release |
-| State | 3.1 to 3.5 done. A draft pull request is open |
-| **Next action** | Benchmark, Lighthouse, CR-004 and the PDF button (CR-005) are done. Add the owner's phone and VoiceOver results, tick 3.6, update the pull request's text and mark it ready |
+| State | Stage 3 complete. Pull request #4 is ready for the owner to merge |
+| **Next action** | After the owner merges PR #4: record the sign-off in `STATUS.md`, tag the merge commit on `main` as `v1.0.0` and push the tag, delete the merged branch, then start Stage 4 at 4.1 on a new branch from `main` |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -47,7 +47,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 3.3 Conformance suite
 - [x] 3.4 Benchmark script & performance report
 - [x] 3.5 Verification & defect fixing
-- [ ] 3.6 Owner measurements, release
+- [x] 3.6 Owner measurements, release
 
 **Stage 4 · Documentation**
 - [ ] 4.1 README
@@ -123,4 +123,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
 | 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |
 | 2026-12-25 | Opus 5.6 | 2.1 → 2.7 | Whole stage in one session, in the worktree `.claude/worktrees/stage-2`. |
-| 2026-12-26 | Opus 5.6 | 3.1 → | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |
+| 2026-12-26 | Opus 5.6 | 3.1 → 3.6 | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |

@@ -85,7 +85,7 @@ bigger difference means a bug in one of the two.
 | NFR-S1 | HTTP: no `Set-Cookie` on any route; manual: no third-party requests in DevTools | `pages_carry_the_security_headers_and_no_cookies`; headless Edge: 948 requests, all to the app itself | pass |
 | NFR-S2 | HTTP: header assertions on `/`, `/quiz`, `/r/..` | `pages_carry_the_security_headers_and_no_cookies`; conformance: headers on every response | pass |
 | NFR-S3 | HTTP: invalid inputs, 4 KB body limit | `a_body_over_4_kb_is_refused`, `a_stalled_body_times_out_after_ten_seconds` | pass |
-| NFR-A1–A3 | 04 §5 checklist with evidence | 04 §5 checklist; headless Edge: no sideways scrolling from 360 to 1440 px, no motion with reduced motion | pass; VoiceOver: owner |
+| NFR-A1–A3 | 04 §5 checklist with evidence | 04 §5 checklist; headless Edge: no sideways scrolling from 360 to 1440 px, no motion with reduced motion | pass; VoiceOver: pass (owner, 2026-12-27) |
 | NFR-A4 | Browser: the pause control stops all ambient motion, by keyboard and without JS | headless Edge: by keyboard, with and without JavaScript, two screenshots 1.5 s apart are identical | pass |
 | NFR-U1 | Content-lint test; owner read-through | `standard_copy_follows_the_tone_rules`, `extended_copy_follows_the_tone_rules` | pass; read-through: owner |
 | NFR-E1 | HTTP: disclaimer on `/`, result, `/about` | `the_landing_page_leads_to_the_age_gate`, `golden_codes_show_the_expected_house`, `the_about_page_explains_the_science_and_its_limits` | pass |
