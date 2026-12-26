@@ -40,7 +40,7 @@ This replaces the WhatsApp *link* that CR-005 postponed. A link contains every a
 | ID | Requirement |
 |---|---|
 | SC-1 | The result page offers a picture in two sizes: **story** 1080 × 1920 and **post** 1080 × 1350 (PNG, at most 2 MB). |
-| SC-2 | It shows, in this order: crest and house name, the four house percentages, "Why the Hat chose …", "Welcome to …", and one line saying that it is an unofficial fan project, for fun and not a diagnosis. |
+| SC-2 | It shows, in this order: crest and house name, the four house percentages, "What you bring" (added by the owner, 2026-12-27), "Why the Hat chose …", "Welcome to …", and one line saying that it is an unofficial fan project, for fun and not a diagnosis. |
 | SC-3 | **Never on the picture, in its file name, in its metadata or in the text shared with it:** answers, the result code, the page address, trait names, trait scores or percentiles, the trait profile, the Dark Triad, the Shadow Side, the mode (Standard or Extended), the low-confidence note, age. |
 | SC-4 | "Why the Hat chose …" uses the Hat's sentences only, without trait name, bar, percentile or research line. A reason that comes from Machiavellianism, Narcissism or Psychopathy is replaced by the next "You might also recognise this" line of that house. |
 | SC-5 | The picture is made in the visitor's own browser. Nothing is sent to the server, and no new route exists. |
@@ -125,11 +125,12 @@ Indonesian run longer. Copy SC-1 to SC-8 into 01 (new FR), 03, 04 and 06; add th
 | W.3 | The section "Show your friends" stands above "Keep it or share it" | It is the safe way to share, so it comes first |
 | W.3 | On the result page, scrolling still loads the second crest with the page's address as referrer, as before this change | It goes only to the app itself, and logs show the route pattern only. The card's buttons cause no such request |
 | W.3 | The conformance check "static files are cached for ever" asks for pictures only in `app.css`, not in every stylesheet | `share-card.css` has none. Its caching, hash and ETag are still checked |
+| W.3 | "What you bring" stands between the matches and the reasons. The crest is smaller: 330 px in a story and 190 px in a post | Same order as the result page. The room goes to the text, which stays at 32 to 36 px; Dutch and Indonesian will need some of it in W.4 |
 
 ## Evidence
 
 2026-12-27, release build, headless Edge, 20 pictures (`docs/screenshots/cr-007/`): four houses, a Hatstall, an all-dark
-Slytherin and the longest texts per house, in both shapes. Every text was complete and between y = 544 and 1650 in a
+Slytherin and the longest texts per house, in both shapes. Every text was complete and between y = 436 and 1650 in a
 story. PNG files hold only picture data (`IHDR`, `IDAT`, `IEND`). The button checks passed eight times in a row: keyboard,
 names, one PNG and nothing else handed to a stubbed share window, cancelling, a real failure, saving over plain `http`,
 no result code in any request, a blocked script, and no JavaScript. The conformance

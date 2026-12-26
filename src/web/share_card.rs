@@ -18,6 +18,8 @@ use crate::domain::{
 pub struct ShareCard<'a> {
     house: House,
     matches: Vec<Match>,
+    /// "What you bring": the same three lines for everybody in the house.
+    strengths: &'a [String; 3],
     /// Only the Hat's own sentences (SC-4).
     reasons: Vec<&'a str>,
     /// The first paragraph of "Welcome to …", split after its first sentence. A post shows only that.
@@ -30,6 +32,7 @@ impl<'a> ShareCard<'a> {
         Self {
             house: profile.sorted,
             matches: matches(profile),
+            strengths: &copy.strengths,
             reasons: reasons(domain, profile),
             welcome: split_first_sentence(&copy.description[0]),
         }
@@ -232,6 +235,9 @@ mod tests {
                 "<template",
                 &format!("<h1>{name}</h1>"),
                 "Your match with each house",
+                "What you bring",
+                &copy.strengths[0],
+                &copy.strengths[2],
                 &format!("Why the Hat chose {name}"),
                 card.reasons[0],
                 card.reasons[2],

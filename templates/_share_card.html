@@ -1,7 +1,7 @@
 <section class="share card-maker" hidden>
   <link rel="stylesheet" href="{{ crate::web::assets::asset_url("css/share-card.css") }}">
   <h2>Show your friends</h2>
-  <p>Make a picture for a story or a chat. It shows your house, your match with each house and a few words from the Hat. Your answers, your scores and this page's address stay out of it.</p>
+  <p>Make a picture for a story or a chat. It shows your house, your match with each house, what you bring and a few words from the Hat. Your answers, your scores and this page's address stay out of it.</p>
   <p class="actions"><button class="ghost" type="button" data-make-card="{{ crate::web::assets::asset_url("js/share-card.js") }}">Make a picture</button></p>
   <div class="card-panel" hidden>
     <fieldset>
@@ -23,6 +23,10 @@
     <ul>
       {% for row in matches %}<li data-house="{{ row.house.slug() }}"><span>{{ row.house.name() }}</span> <b>{{ row.percent }} %</b></li>{% endfor %}
     </ul>
+    <h2>What you bring</h2>
+    <ol>
+      {% for strength in strengths %}<li>{{ strength }}</li>{% endfor %}
+    </ol>
     <h2>Why the Hat chose {{ house.name() }}</h2>
     <ol>
       {% for reason in reasons %}<li>{{ reason }}</li>{% endfor %}

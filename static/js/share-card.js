@@ -4,8 +4,8 @@ const MARGIN = 96;
 const SMALLEST = 30;
 // In a story, apps cover the outer 250 px with their own buttons, so no text goes there.
 const SHAPES = {
-  story: { height: 1920, bottom: 1658, crest: 430, crestTop: 70 },
-  post: { height: 1350, bottom: 1290, crest: 250, crestTop: 56 },
+  story: { height: 1920, bottom: 1658, crest: 330, crestTop: 64 },
+  post: { height: 1350, bottom: 1290, crest: 190, crestTop: 54 },
 };
 const GOLD = "#e3c26b";
 const display = (size, weight = 600) => `${weight} ${size}px Cinzel, "Times New Roman", serif`;
@@ -84,7 +84,8 @@ function read(content, section) {
     matches: rows.map((row) => [...row.children].map((part) => part.textContent).concat(colour(row.dataset.house, "--light"))),
     house: texts("h1")[0],
     titles: texts("h2"),
-    reasons: texts("li:not([data-house])"),
+    strengths: texts("ol:first-of-type li"),
+    reasons: texts("ol:last-of-type li"),
     welcome: { story: texts("p")[0], post: texts("p span")[0] },
     notice: texts("footer")[0],
     ready: Promise.all([crest.decode(), ...fonts.map((font) => document.fonts.load(font))]),
@@ -177,19 +178,21 @@ function compose(pen, card, y, size, paint) {
     if (share) bar(Math.max(18, room * share), colour);
   }
 
-  y += size * 0.7;
-  heading(card.titles[1], size, GOLD);
-  for (const reason of card.reasons) {
-    y += size * 0.15;
-    pen.fillStyle = GOLD;
-    pen.beginPath();
-    pen.arc(MARGIN + 8, y + size * 0.9, size * 0.13, 0, 7);
-    if (paint) pen.fill();
-    paragraph(reason, size, "#efe6d2", MARGIN + 40, "left");
-  }
+  [card.strengths, card.reasons].forEach((list, i) => {
+    y += size * 0.7;
+    heading(card.titles[i + 1], size, GOLD);
+    for (const words of list) {
+      y += size * 0.15;
+      pen.fillStyle = GOLD;
+      pen.beginPath();
+      pen.arc(MARGIN + 8, y + size * 0.9, size * 0.13, 0, 7);
+      if (paint) pen.fill();
+      paragraph(words, size, "#efe6d2", MARGIN + 40, "left");
+    }
+  });
 
   y += size * 0.7;
-  heading(card.titles[2], size, GOLD);
+  heading(card.titles[3], size, GOLD);
   paragraph(card.welcome, size, "#efe6d2");
   y += size * 0.5;
   paragraph(card.notice, Math.max(SMALLEST, size * 0.75), "#c3c9d6");
