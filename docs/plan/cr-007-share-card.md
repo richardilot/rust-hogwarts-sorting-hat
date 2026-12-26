@@ -8,14 +8,14 @@ branch and folder. Everything a session needs to start or resume is in this file
 | Field | Value |
 |---|---|
 | Branch | `stage/cr-007-share-card`, in the worktree `.claude/worktrees/cr-007`. Built on `stage/3-release` |
-| Current checkpoint | W.3 |
-| State | Both pictures work for all houses. Buttons are written, not yet verified |
-| **Next action** | W.3: check the buttons in headless Edge: keyboard, names, a stubbed share window, saving over plain http, requests |
+| Current checkpoint | W.4, waiting for CR-006 |
+| State | English card finished and verified. PR #4 is merged; the CR-006 pull request isn't, so W.4 can't start. Draft pull request open |
+| **Next action** | Once CR-006 is merged into `main`: `git fetch`, merge `origin/main` into this branch, then W.4 below, starting with the labels in `templates/_share_card.html` |
 | Failing or unfinished | nothing |
 
 - [x] W.1 Card content, with privacy tests
 - [x] W.2 The picture, story and post size
-- [ ] W.3 Share and save buttons
+- [x] W.3 Share and save buttons
 - [ ] W.4 Join with CR-006, translations, documents, close
 
 **Model and effort:** Opus 5.6, Medium. **Prompt, to start and to resume:**
@@ -121,3 +121,19 @@ Indonesian run longer. Copy SC-1 to SC-8 into 01 (new FR), 03, 04 and 06; add th
 | W.2 | The preview is the canvas itself, not an `<img>` | The CSP doesn't allow `blob:` pictures, and it stays as it is |
 | W.2 | Stars only around the crest; numbers in Cinzel | Behind the text, stars looked like stray full stops, and Cormorant's 0 looks like an "o" |
 | W.2 | No English text needed a dropped reason. The smallest text is 30 px | Longest texts of all houses, both sizes. PNGs are 1.1 to 1.5 MB |
+| W.3 | The PNG comes from `toDataURL`, not `toBlob` | After a key press, Chromium kept `toBlob` waiting for up to 6.7 s, so keyboard users got no picture. `toDataURL` takes about 30 ms |
+| W.3 | The section "Show your friends" stands above "Keep it or share it" | It is the safe way to share, so it comes first |
+| W.3 | On the result page, scrolling still loads the second crest with the page's address as referrer, as before this change | It goes only to the app itself, and logs show the route pattern only. The card's buttons cause no such request |
+| W.3 | The conformance check "static files are cached for ever" asks for pictures only in `app.css`, not in every stylesheet | `share-card.css` has none. Its caching, hash and ETag are still checked |
+
+## Evidence
+
+2026-12-27, release build, headless Edge, 20 pictures (`docs/screenshots/cr-007/`): four houses, a Hatstall, an all-dark
+Slytherin and the longest texts per house, in both shapes. Every text was complete and between y = 544 and 1650 in a
+story. PNG files hold only picture data (`IHDR`, `IDAT`, `IEND`). The button checks passed eight times in a row: keyboard,
+names, one PNG and nothing else handed to a stubbed share window, cancelling, a real failure, saving over plain `http`,
+no result code in any request, a blocked script, and no JavaScript. The conformance
+suite passes 22 of 22. Served sizes: `share-card.js` 3.8 KB,
+`share-card-button.js` 0.4 KB, `share-card.css` 0.5 KB, `app.js` unchanged.
+
+Not tested: a real share window on a phone, and Safari or Firefox.

@@ -18,21 +18,20 @@ export function open(section) {
   const status = find("[role=status]");
   const share = find("[data-share-card]");
   const card = read(find("template").content, section);
-  const shape = () => find("[name=card-shape]:checked").value;
   const say = (what) => (status.textContent = status.dataset[what] ?? "");
   let file;
 
   const render = async () => {
-    const wanted = shape();
     file = undefined;
     say();
     try {
       await card.ready;
+      const wanted = find("[name=card-shape]:checked").value;
       draw(canvas, card, wanted);
-      const blob = await new Promise((done) => canvas.toBlob(done));
-      // The visitor may have chosen the other shape in the meantime.
-      if (wanted !== shape()) return;
-      file = new File([blob], `${card.slug}-${wanted}.png`, { type: "image/png" });
+      // Not `toBlob`: after a key press, Chromium can keep that waiting for seven seconds.
+      const png = atob(canvas.toDataURL().split(",")[1]);
+      const bytes = Uint8Array.from(png, (byte) => byte.charCodeAt());
+      file = new File([bytes], `${card.slug}-${wanted}.png`, { type: "image/png" });
       share.hidden = !navigator.canShare?.({ files: [file] });
       say("ready");
     } catch {

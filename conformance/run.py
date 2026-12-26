@@ -477,7 +477,7 @@ def static_files_are_cached_for_ever(server):
     addresses = {address for path in pages() for address in loaded_files(server.get(path).html)}
     for sheet in [address for address in addresses if ".css" in address]:
         inside = re.findall(r'url\("([^"]+)"\)', server.get(sheet).html)
-        expect(inside, "no pictures in the stylesheet")
+        expect(inside or "/app.css" not in sheet, "no pictures in app.css")
         addresses.update(url for url in inside if not url.startswith("data:"))
     for address in sorted(addresses):
         expect(address.startswith("/static/"), f"{address} is loaded from elsewhere")
