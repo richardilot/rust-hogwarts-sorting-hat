@@ -1,0 +1,66 @@
+  <h1>How does this work?</h1>
+  <p class="intro">Real questionnaire items, a little arithmetic and one very old hat.</p>
+
+  <h2>What this is</h2>
+  <p>Most house quizzes make up their questions. This one borrows them from personality research. You rate 40 short statements about yourself, plus one question from the Hat, and your answers become seven trait scores. The Hat then compares those scores with what each house is known for.</p>
+  <p>It is <strong>inspired by research, and made for fun</strong>. The whole test has never been validated, and it is not a psychological or medical assessment. Houses don't make anyone good or bad.</p>
+
+  <h2>Why not the DSM-5?</h2>
+  <p>People sometimes expect a personality quiz to use the DSM-5. That is a manual clinicians use to diagnose mental disorders. It is not a personality test, and it has no place in a quiz like this. Psychologists describe everyday personality with traits: things everybody has, some more and some less.</p>
+
+  <h2>The traits we measure</h2>
+  <dl class="traits-list">
+    {% for (name, meaning) in traits %}
+    <div><dt>{{ name }}</dt><dd>{{ meaning }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p>The first five are the <strong>Big Five</strong>, the best-studied description of personality. Honesty-Humility comes from the <strong>HEXACO</strong> model, which adds it as a sixth trait. Bravery is one of the <strong>VIA</strong> character strengths. All 40 statements come word for word from the <a href="https://ipip.ori.org/">International Personality Item Pool</a> (IPIP), a public-domain collection that researchers use around the world.</p>
+
+  <h2>How the Hat decides</h2>
+  <ol>
+    <li><strong>It scores your traits.</strong> Each trait is the average of five or six answers. Some statements count in reverse, so “Don't talk a lot” lowers Extraversion.</li>
+    <li><strong>It compares you with typical people.</strong> A score of 78 means “higher than about 78 out of 100”.</li>
+    <li><strong>It weighs the traits for each house.</strong> Bravery counts most for Gryffindor, Agreeableness for Hufflepuff, and Intellect &amp; Imagination for Ravenclaw. Slytherin looks for a low Honesty-Humility score: people who aim high and don't hide it.</li>
+    <li><strong>It keeps the houses fair.</strong> We simulated a million visitors and adjusted the scale until every house welcomed about a quarter of them.</li>
+    <li><strong>It listens to you, sometimes.</strong> If your top two houses are almost level, that is a Hatstall. Only then does your answer to the Hat's Question count, and only if you hoped for one of those two.</li>
+  </ol>
+  <p>The weights are <strong>judgement calls informed by published results</strong>. They were not calculated from data. Your result page marks every reason as “research” or “design hypothesis”, so you can tell which is which.</p>
+
+  <h2>What the research found</h2>
+  <p>Three peer-reviewed studies have asked whether house members differ in personality.</p>
+  <ul>
+    <li><strong>Crysel and colleagues (2015)</strong> found that Hufflepuffs were more agreeable and Ravenclaws enjoyed thinking more. Gryffindors were slightly more extraverted, and Slytherins scored higher on traits to do with power and self-interest.</li>
+    <li><strong>Jakob and colleagues (2019)</strong> repeated the idea with more people. The pattern was similar, but the differences were small, and they vanished for people who had been sorted against their wishes.</li>
+    <li><strong>Baran and colleagues (2025)</strong> used the HEXACO model. Hufflepuffs scored higher on Agreeableness and Honesty-Humility, Ravenclaws enjoyed thinking more, and Slytherins were more strategic and more competitive. The differences were clearer among people who had read the books.</li>
+  </ul>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>The differences in these studies are small to moderate, and they partly depend on fans <em>wanting</em> a house.</li>
+    <li>The figures for “typical people” are provisional, so every percentile is approximate.</li>
+    <li>The Indonesian and Dutch versions use published translations where we found them: 30 and 20 of the 40 statements. We translated the rest ourselves, and that has not been tested. Each question says whose translation it is.</li>
+    <li>The link between Bravery and Gryffindor is our own hypothesis. No study had measured it.</li>
+    <li>Everyone likes to look good, even to a hat. That is why the quiz doesn't tell you which trait a statement measures.</li>
+    <li>An animated Hat watches you during the quiz. It reacts in the same way to every answer, but we haven't tested whether it affects how people answer.</li>
+  </ul>
+
+  <h2 id="extended">The Extended Sorting</h2>
+  <p>Adults can choose a longer version. It adds the 27 statements of the SD3, a published research scale of everyday “dark” personality traits, and a story about each house's Shadow Side. It needs extra care:</p>
+  <ul>
+    <li>The figures for typical people, and the way these traits go together, are provisional estimates, so the percentiles are approximate.</li>
+    <li>Researchers still debate how well the scale works, and two of its three parts overlap strongly. Read the scores as rough hints about everyday personality. They are not a diagnosis, and they shouldn't be used for any real decision.</li>
+    <li>One of its statements is nearly the same as one in the Standard Sorting, so that answer counts a little more.</li>
+    <li>The Shadow Side is a story, not a measurement, and it never changes your house. Apart from Slytherin's, its links to traits are guesses.</li>
+    <li>We ask for a birth month and year and take your word for it. That is not proof of age.</li>
+  </ul>
+  <p>The SD3 belongs to its authors, Daniel Jones and Delroy Paulhus. It is free for research use with attribution, but it is not in the public domain.</p>
+
+  <h2>Privacy</h2>
+  <p>Nothing you enter is stored on the server. There are no accounts, no cookies and no trackers, and the pages load nothing from other websites. While you play, your answers travel inside the page itself. Your birth month and year are used once, to choose your questions, and then forgotten.</p>
+  <p>Your result link <em>is</em> your result: all your answers are packed into the code at the end. Anyone you give the link to can open the same page, including the answer breakdown.</p>
+
+  <h2>References</h2>
+  {% include "about/_references.html" %}
+
+  <h2>Not affiliated</h2>
+  <p>This is an unofficial fan project. It is not affiliated with or endorsed by J.K. Rowling, Warner Bros. Entertainment or Wizarding World Digital. House names belong to their owners. The fonts are Cinzel, Cormorant Garamond and Cormorant SC, under the <a href="https://openfontlicense.org">SIL Open Font License</a>.</p>

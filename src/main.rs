@@ -3,7 +3,11 @@
 
 use std::{env, error::Error};
 
-use rust_sorting_hat::{config::Config, domain::Domain, healthcheck, web};
+use rust_sorting_hat::{
+    config::Config,
+    healthcheck,
+    web::{self, edition::Editions},
+};
 use tokio::net::TcpListener;
 use tracing_subscriber::EnvFilter;
 
@@ -18,11 +22,11 @@ async fn main() -> Result<(), Box<dyn Error>> {
     tracing_subscriber::fmt().with_env_filter(filter).init();
 
     // Bad data must stop the app before it binds a port. The data then lives as long as the process.
-    let domain: &'static Domain = Box::leak(Box::new(Domain::load()?));
+    let editions: &'static Editions = Box::leak(Box::new(Editions::load()?));
     let listener = TcpListener::bind(config.address()).await?;
     tracing::info!(address = %listener.local_addr()?, "the Hat is listening");
 
-    axum::serve(listener, web::router(domain))
+    axum::serve(listener, web::router(editions))
         .with_graceful_shutdown(shutdown_signal())
         .await?;
     tracing::info!("the Hat is going back on its shelf");

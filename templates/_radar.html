@@ -1,6 +1,6 @@
 <svg class="radar" viewBox="-25 -5 450 365" role="img" aria-labelledby="radar-title radar-desc">
-  <title id="radar-title">Radar chart of your seven traits</title>
-  <desc id="radar-desc">The further a corner is from the centre, the higher the score. The table beside the chart lists the same numbers.</desc>
+  <title id="radar-title">{{ ed.ui.result.chart_title }}</title>
+  <desc id="radar-desc">{{ ed.ui.result.chart_text }}</desc>
   <g class="web">
     {% for ring in radar.rings %}<polygon points="{{ ring }}"/>{% endfor %}
     {% for axis in radar.axes %}<line x1="200" y1="178" x2="{{ axis.end.x }}" y2="{{ axis.end.y }}"/>{% endfor %}

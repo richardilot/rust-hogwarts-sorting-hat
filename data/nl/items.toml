@@ -1,0 +1,117 @@
+# Dutch wording of data/items.toml (CR-006). Order, keying and sources stay in that file.
+#
+# `by` says who translated an item. Published wording is copied from the IPIP site and must never be
+# reworded; only the final full stop is ours. Checked on 2026-12-27 against:
+#   mini   https://ipip.ori.org/DutchMini-IPIP.htm
+#   neo    https://ipip.ori.org/DutchIPIP-NEO-120.htm  (used where the Mini-IPIP lacks the item)
+#   own    our own translation, never tested. Replace it when a published one turns up. For the SD3 we
+#          found no Dutch version with its wording.
+#
+# Dutch items leave out "ik", so the stem ends with it.
+
+stem = "Over het algemeen geldt: ik…"
+instruction = "Beschrijf jezelf zoals je nu over het algemeen bent, niet zoals je in de toekomst zou willen zijn. Beschrijf jezelf zoals je jezelf eerlijk ziet, vergeleken met anderen die je kent en die ongeveer even oud zijn als jij."
+scale = ["Zeer onjuist", "Enigszins onjuist", "Niet juist en niet onjuist", "Enigszins juist", "Zeer juist"]
+
+[translators]
+mini = "Blanken, Dekker & Van Someren"
+neo = "Blanken, Dekker & Van Someren"
+own = "van onszelf, niet getoetst"
+
+[traits]
+E = "Extraversie"
+A = "Vriendelijkheid"
+C = "Zorgvuldigheid"
+ES = "Emotionele stabiliteit"
+O = "Intellect & verbeelding"
+H = "Eerlijkheid-bescheidenheid"
+B = "Moed"
+M = "Machiavellisme"
+N = "Narcisme"
+P = "Psychopathie"
+
+[facets]
+Sincerity = "Oprechtheid"
+Modesty = "Bescheidenheid"
+Fairness = "Rechtvaardigheid"
+
+[hat_question]
+title = "De vraag van de Hoed"
+prompt = "Voordat de Hoed beslist… hoop je op een bepaalde afdeling?"
+note = "Je antwoord verandert nooit iets aan je scores. De Hoed luistert er alleen naar als hij er zelf niet uitkomt."
+hat_decides = "Laat de Hoed beslissen"
+
+[dark]
+instruction = "Geef aan in hoeverre je het eens bent met elk van de volgende stellingen."
+interlude_title = "De Hoed dempt zijn stem…"
+interlude_text = "Je koos de Uitgebreide Sortering. De volgende 27 stellingen komen uit een onderzoeksschaal voor alledaagse ‘duistere’ persoonlijkheidstrekken. Antwoord eerlijk. Alleen de Hoed houdt de score bij, en die vergeet alles."
+scale = ["Helemaal mee oneens", "Mee oneens", "Niet mee eens en niet mee oneens", "Mee eens", "Helemaal mee eens"]
+
+[items]
+E1 = { by = "mini", text = "Zorg voor leven in de brouwerij." }
+A1 = { by = "mini", text = "Leef mee met de gevoelens van anderen." }
+C1 = { by = "neo", text = "Ben altijd voorbereid." }
+ES1 = { by = "mini", text = "Ben meestal ontspannen." }
+O1 = { by = "mini", text = "Heb een levendige fantasie." }
+H1 = { by = "own", text = "Doe me niet beter voor dan ik ben." }
+B1 = { by = "own", text = "Kan mijn angsten onder ogen zien." }
+E2 = { by = "mini", text = "Praat niet veel." }
+A2 = { by = "own", text = "Voel weinig betrokkenheid bij anderen." }
+C2 = { by = "neo", text = "Laat mijn spullen rondslingeren." }
+ES2 = { by = "neo", text = "Raak makkelijk gestresst." }
+O2 = { by = "mini", text = "Heb moeite om abstracte ideeën te begrijpen." }
+H2 = { by = "own", text = "Gebruik vleierij om vooruit te komen." }
+B2 = { by = "own", text = "Kom niet op voor mijn overtuigingen." }
+E3 = { by = "own", text = "Knoop gesprekken aan." }
+A3 = { by = "own", text = "Maak tijd vrij voor anderen." }
+C3 = { by = "mini", text = "Doe klusjes meteen." }
+ES3 = { by = "mini", text = "Voel me zelden neerslachtig." }
+O3 = { by = "own", text = "Begrijp dingen snel." }
+H3 = { by = "own", text = "Denk niet dat ik beter ben dan andere mensen." }
+B3 = { by = "own", text = "Zeg er iets van als ik iemand gemene dingen hoor zeggen." }
+E4 = { by = "mini", text = "Houd me op de achtergrond." }
+A4 = { by = "neo", text = "Beledig mensen." }
+C4 = { by = "mini", text = "Maak een puinhoop van dingen." }
+ES4 = { by = "neo", text = "Maak mij zorgen over dingen." }
+O4 = { by = "mini", text = "Ben niet geïnteresseerd in abstracte ideeën." }
+H4 = { by = "own", text = "Zou graag meer macht hebben dan andere mensen." }
+B4 = { by = "own", text = "Ga ongemakkelijke situaties uit de weg." }
+E5 = { by = "own", text = "Vind het niet erg om in het middelpunt van de belangstelling te staan." }
+A5 = { by = "own", text = "Stel mensen op hun gemak." }
+C5 = { by = "own", text = "Houd me aan een planning." }
+ES5 = { by = "mini", text = "Ben snel overstuur." }
+O5 = { by = "own", text = "Zit vol ideeën." }
+H5 = { by = "own", text = "Bewonder een heel slimme oplichterstruc." }
+B5 = { by = "own", text = "Aarzel niet om een impopulaire mening te geven." }
+E6 = { by = "own", text = "Ben stil bij onbekenden." }
+A6 = { by = "mini", text = "Ben niet geïnteresseerd in de problemen van anderen." }
+C6 = { by = "own", text = "Ontloop mijn plichten." }
+ES6 = { by = "neo", text = "Raak snel geïrriteerd." }
+O6 = { by = "mini", text = "Heb weinig fantasie." }
+M1 = { by = "own", text = "Het is niet verstandig om je geheimen te vertellen." }
+M2 = { by = "own", text = "Ik gebruik graag slimme manipulatie om mijn zin te krijgen." }
+M3 = { by = "own", text = "Wat er ook voor nodig is, je moet de belangrijke mensen aan jouw kant krijgen." }
+M4 = { by = "own", text = "Vermijd directe conflicten met anderen, want ze kunnen in de toekomst nuttig zijn." }
+M5 = { by = "own", text = "Het is verstandig om informatie bij te houden die je later tegen mensen kunt gebruiken." }
+M6 = { by = "own", text = "Je moet het juiste moment afwachten om mensen terug te pakken." }
+M7 = { by = "own", text = "Er zijn dingen die je voor andere mensen moet verbergen om je reputatie te beschermen." }
+M8 = { by = "own", text = "Zorg dat je plannen in je eigen voordeel zijn, niet in dat van anderen." }
+M9 = { by = "own", text = "De meeste mensen zijn te manipuleren." }
+N10 = { by = "own", text = "Mensen zien mij als een natuurlijke leider." }
+N11 = { by = "own", text = "Ik vind het vreselijk om in het middelpunt van de belangstelling te staan." }
+N12 = { by = "own", text = "Veel groepsactiviteiten zijn al gauw saai zonder mij." }
+N13 = { by = "own", text = "Ik weet dat ik bijzonder ben, want iedereen zegt dat steeds tegen me." }
+N14 = { by = "own", text = "Ik maak graag kennis met belangrijke mensen." }
+N15 = { by = "own", text = "Ik voel me opgelaten als iemand me een compliment geeft." }
+N16 = { by = "own", text = "Ik ben weleens met beroemde mensen vergeleken." }
+N17 = { by = "own", text = "Ik ben een gemiddeld mens." }
+N18 = { by = "own", text = "Ik sta erop het respect te krijgen dat ik verdien." }
+P19 = { by = "own", text = "Ik neem graag wraak op autoriteiten." }
+P20 = { by = "own", text = "Ik ga gevaarlijke situaties uit de weg." }
+P21 = { by = "own", text = "Wraak moet snel en gemeen zijn." }
+P22 = { by = "own", text = "Mensen zeggen vaak dat ik mezelf niet in de hand heb." }
+P23 = { by = "own", text = "Het klopt dat ik gemeen kan zijn tegen anderen." }
+P24 = { by = "own", text = "Mensen die mij dwarszitten, krijgen daar altijd spijt van." }
+P25 = { by = "own", text = "Ik ben nooit in aanraking gekomen met politie of justitie." }
+P26 = { by = "own", text = "Ik geniet van seks met mensen die ik nauwelijks ken." }
+P27 = { by = "own", text = "Ik zeg wat dan ook om te krijgen wat ik wil." }

@@ -1,11 +1,20 @@
 //! Every failure on a request path becomes a small, friendly page. Never a panic (FR-17).
 
 use axum::{
-    http::{StatusCode, header::CONTENT_TYPE},
+    Extension,
+    extract::{Request, State},
+    http::{
+        StatusCode,
+        header::{CONTENT_LENGTH, CONTENT_TYPE},
+    },
+    middleware::Next,
     response::{IntoResponse, Response},
 };
 
-use super::templates::ErrorPage;
+use super::{
+    edition::{Edition, Editions},
+    templates::ErrorPage,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AppError {
@@ -39,74 +48,76 @@ impl AppError {
         }
     }
 
-    fn page(self) -> ErrorPage {
-        let (title, message) = match self {
-            Self::BadRequest => (
-                "The Hat can't read that",
-                "Something in that request got scrambled on the way here.",
-            ),
-            Self::BadCode => (
-                "That result code has been Confunded",
-                "A letter or two went missing on the way. Ask for the link again, or let the Hat sort you afresh.",
-            ),
-            Self::MethodNotAllowed => (
-                "You can't start in the middle",
-                "The Hat keeps no notes, so this page only works inside a Sorting. Start again from the entrance.",
-            ),
-            Self::Internal => (
-                "The Hat has lost its thread",
-                "Something went wrong on our side. Please try again in a moment.",
-            ),
-            Self::Forbidden => (
-                "That owl came from somewhere else",
-                "The Hat only accepts answers sent from its own pages.",
-            ),
-            Self::NotFound => (
-                "This corridor doesn't exist…",
-                "The staircases must have moved. Let's get you back to the entrance.",
-            ),
-            Self::TooLarge => (
-                "That's a very long scroll",
-                "The Hat only needs short answers.",
-            ),
-            Self::Timeout => (
-                "The Hat dozed off waiting",
-                "Your answer took too long to arrive. Please send it again.",
-            ),
+    fn page(self, edition: &Edition) -> ErrorPage<'_> {
+        let errors = &edition.ui.errors;
+        let [title, message] = match self {
+            Self::BadRequest => &errors.bad_request,
+            Self::BadCode => &errors.bad_code,
+            Self::Forbidden => &errors.forbidden,
+            Self::NotFound => &errors.not_found,
+            Self::MethodNotAllowed => &errors.method,
+            Self::TooLarge => &errors.too_large,
+            Self::Timeout => &errors.timeout,
+            Self::Internal => &errors.internal,
         };
-        ErrorPage { title, message }
+        ErrorPage {
+            ed: edition,
+            here: "/",
+            title,
+            message,
+        }
     }
 }
 
+/// Only the status and the reason. `render` adds the page, because it knows the language.
 impl IntoResponse for AppError {
     fn into_response(self) -> Response {
-        (self.status(), self.page()).into_response()
+        (self.status(), Extension(self)).into_response()
     }
 }
 
-/// Middleware: a failure that did not come from `AppError` still gets a themed page. That is a
-/// template that could not be rendered, or the timeout layer.
-pub async fn theme_bare_errors(response: Response) -> Response {
-    if response.headers().contains_key(CONTENT_TYPE) {
-        return response;
-    }
-    match response.status() {
-        StatusCode::INTERNAL_SERVER_ERROR => AppError::Internal.into_response(),
-        StatusCode::REQUEST_TIMEOUT => AppError::Timeout.into_response(),
-        _ => response,
-    }
+/// Middleware: gives every failure a themed page in the language of the address (CR-006). That
+/// includes failures without an `AppError`: a template that could not be rendered, or the timeout.
+pub async fn render(
+    State(editions): State<&'static Editions>,
+    request: Request,
+    next: Next,
+) -> Response {
+    let edition = editions.for_path(request.uri().path());
+    let response = next.run(request).await;
+    let error = match response.extensions().get::<AppError>() {
+        Some(error) => *error,
+        None if response.headers().contains_key(CONTENT_TYPE) => return response,
+        None => match response.status() {
+            StatusCode::INTERNAL_SERVER_ERROR => AppError::Internal,
+            StatusCode::REQUEST_TIMEOUT => AppError::Timeout,
+            _ => return response,
+        },
+    };
+
+    // Keep the headers: a 405 says which methods are allowed.
+    let (mut parts, _) = response.into_parts();
+    let (page, body) = error.page(edition).into_response().into_parts();
+    parts.headers.remove(CONTENT_LENGTH);
+    parts.headers.extend(page.headers);
+    Response::from_parts(parts, body)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use axum::body;
+    use axum::{Router, body, middleware, routing::get};
+    use tower::ServiceExt;
 
     // FR-17
     #[tokio::test]
     async fn a_bare_server_error_becomes_a_themed_page() {
-        let bare = StatusCode::INTERNAL_SERVER_ERROR.into_response();
-        let themed = theme_bare_errors(bare).await;
+        let editions: &Editions = Box::leak(Box::new(Editions::load().unwrap()));
+        let router = Router::new()
+            .route("/", get(async || StatusCode::INTERNAL_SERVER_ERROR))
+            .layer(middleware::from_fn_with_state(editions, render));
+        let request = Request::get("/").body(body::Body::empty()).unwrap();
+        let themed = router.oneshot(request).await.unwrap();
         assert_eq!(themed.status(), StatusCode::INTERNAL_SERVER_ERROR);
         let html = body::to_bytes(themed.into_body(), 100_000).await.unwrap();
         assert!(String::from_utf8_lossy(&html).contains("The Hat has lost its thread"));

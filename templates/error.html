@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{{ title }} · The Rust Sorting Hat{% endblock %}
+{% block title %}{{ title }} · {{ ed.ui.common.app }}{% endblock %}
 {% block body_attributes %} data-page="read"{% endblock %}
 {% block content %}
 <section class="parchment error">
   <h1>{{ title }}</h1>
   <p>{{ message }}</p>
-  <p class="actions"><a class="ghost" href="/">Back to the entrance</a></p>
+  <p class="actions"><a class="ghost" href="{{ ed.path("/") }}">{{ ed.ui.errors.home }}</a></p>
 </section>
 {% endblock %}

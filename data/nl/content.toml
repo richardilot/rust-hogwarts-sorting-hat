@@ -1,0 +1,273 @@
+# Dutch translation of data/content.toml (CR-006). The structure, the rules and the comments are there.
+# `kind` and `research` are the same in every language. A test compares them.
+
+[houses.gryffindor]
+tagline = "Als eerste door de deur, en dan de deur openhouden voor jou."
+description = [
+  "Gryffindor is de afdeling voor mensen die iets doen. Niet omdat ze geen angst kennen, maar omdat iets anders zwaarder weegt dan die angst. Als iedereen wacht tot iemand iets zegt, heeft een Gryffindor het meestal al gezegd.",
+  "Het is een luidruchtige, warme en gulle plek. Mensen juichen hier hard, ruziën hard en vergeven snel, en niemand hoeft iets moeilijks alleen te doen.",
+]
+strengths = ["Je stapt naar voren terwijl anderen nog twijfelen", "Je zegt wat er gezegd moet worden", "Je maakt de mensen om je heen een beetje dapperder"]
+watch_out = "Je hoeft niet elke deur in te beuken. Sommige hebben een klink."
+closing = "Ja. Ik weet precies wie er een plaats voor je vrijhoudt."
+also = [
+  "Je zei al ‘ik doe het wel’ voordat je goed en wel wist wat ‘het’ was.",
+  "Een uitdaging laat je moeilijk liggen, ook als het alleen maar de trap is die je uitdaagt.",
+  "Je struikelt liever een keer dan dat je de hele avond blijft piekeren hoe het geweest zou zijn.",
+]
+[houses.gryffindor.links.E]
+text = "Je krijgt mensen mee. Een gewaagd idee komt verder als iemand het hardop zegt."
+hat = "Nog gezellig ook. De stille hoekjes kennen je nauwelijks."
+research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
+[houses.gryffindor.links.ES]
+text = "Je blijft rustig als een plan omvalt, en juist dan is een dappere vriend het hardst nodig."
+hat = "Vaste handen. Al beefde de vloer, dan vroeg jij wie het nog meer voelde."
+[houses.gryffindor.links.B]
+text = "Je doet het terwijl je knieën nog knikken. Dat is precies wat moed is, en Gryffindor kent niets mooiers."
+hat = "Hmm. Je hoort een vreemd geluid en loopt ernaartoe."
+
+[houses.hufflepuff]
+tagline = "Bewust aardig, en daar juist sterk door."
+description = [
+  "Hufflepuff is de afdeling voor mensen die er zijn. Ze onthouden je naam, houden een stoel voor je vrij en weten nog waar je vorige week over inzat. Van buiten lijkt dat vanzelf te gaan. Het is een keuze, elke dag opnieuw.",
+  "Eerlijk delen telt hier, en hard werken waar niemand voor klapt ook. Zoek je mensen die er nog zijn als het feest voorbij is? Dan zitten ze hier.",
+]
+strengths = ["Je maakt plaats voor anderen", "Je houdt je woord, ook als niemand kijkt", "Je blijft tot het werk af is"]
+watch_out = "Je draagt andermans tassen én die van jezelf. Zet er af en toe een neer."
+closing = "Nou, dan is het duidelijk. Ze zullen blij met je zijn."
+also = [
+  "Je bewaart het laatste koekje voor wie eruitziet alsof hij het nodig heeft.",
+  "Mensen vertellen je van alles. Je hebt nooit helemaal begrepen waarom.",
+  "Je wint liever samen dan dat je in je eentje schittert.",
+]
+[houses.hufflepuff.links.A]
+text = "Je merkt hoe mensen zich voelen en je doet er iets mee. Daar is Hufflepuff van gemaakt."
+hat = "Ah. Jij zag die stille aan het eind van de bank."
+research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
+[houses.hufflepuff.links.C]
+text = "Je maakt dingen af. Trouw zijn is mooi, op tijd komen met het werk gedaan is nog mooier."
+hat = "Alles gevouwen, alles af. Mijn rand is onder de indruk."
+research = "Jakob et al. 2019"
+[houses.hufflepuff.links.ES]
+text = "Dingen raken je diep. Daardoor zie je dat een vriend een rotdag heeft voordat die iets heeft gezegd."
+hat = "Jij voelt het weer in een kamer al voordat er een raam opengaat."
+research = "Baran et al. 2025"
+[houses.hufflepuff.links.H]
+text = "Je bent dezelfde, wie er ook kijkt. In een afdeling die op vertrouwen draait, is dat goud waard."
+hat = "En geen spoor van opschepperij hierbinnen. Wat een rust."
+research = "Baran et al. 2025"
+
+[houses.ravenclaw]
+tagline = "Nieuwsgierig genoeg om te verdwalen, slim genoeg om de kaart te tekenen."
+description = [
+  "Ravenclaw is de afdeling voor mensen die een goede vraag niet met rust kunnen laten. Ze lezen de voetnoten. Ze vragen één keer vaker ‘maar waarom?’ dan strikt beleefd is, en ze zijn verrukt als het antwoord vreemd blijkt te zijn.",
+  "Je hebt geen tienen nodig om hier te horen. Wel een hoofd dat graag speelt. Rare ideeën krijgen hier een eerlijke kans, en ongelijk hebben is gewoon de eerste versie van gelijk hebben.",
+]
+strengths = ["Je volgt een vraag tot op de bodem", "Je ziet patronen waar anderen langslopen", "Je laat vreemde ideeën mogelijk klinken"]
+watch_out = "Een idee houdt geen stoel voor je vrij bij het avondeten. Kom af en toe boven, voor lucht en voor mensen."
+closing = "O, ik weet wel wie jou leuk gaat vinden."
+also = [
+  "Je zocht één klein dingetje op en dook twee uur later weer op, blij en met veel te veel kennis over uilen.",
+  "Je hebt minstens één boek gekocht vanwege de voetnoten.",
+  "Als iemand zegt ‘dat weet niemand’, hoor jij een uitnodiging.",
+]
+[houses.ravenclaw.links.C]
+text = "Je legt je ideeën op volgorde, dus ze zijn er nog als je ze nodig hebt."
+hat = "En netjes op de plank gezet. Grotendeels."
+[houses.ravenclaw.links.O]
+text = "Je jaagt op ideeën omdat het leuk is, niet omdat het moet. Bij Ravenclaw heet dat een geslaagde avond."
+hat = "Lieve help, wat is het hier druk. Is dat een bibliotheek?"
+research = "Jakob et al. 2019"
+
+[houses.slytherin]
+tagline = "Het oog op de top, en een plan voor het weer."
+description = [
+  "Slytherin is de afdeling voor mensen die iets willen, en eerlijk genoeg tegen zichzelf zijn om dat toe te geven. Ze kijken drie stappen vooruit, merken uit welke hoek de wind waait en gaan door als anderen er al mee ophouden.",
+  "Ambitie is hier geen vies woord. Slytherins zorgen fel voor hun eigen mensen, en wie het verst komt, weet dat een top maar saai is zonder goed gezelschap.",
+]
+strengths = ["Je weet wat je wilt", "Je denkt een paar zetten vooruit", "Je houdt je hoofd koel als het erop aankomt"]
+watch_out = "Je weet wat je wilt en je gaat ervoor. Zorg wel dat de mensen met wie je klimt aan jouw kant blijven."
+closing = "Mooi. Daar weet ik precies de goede plek voor."
+also = [
+  "Je hebt een plan. Je hebt ook een plan voor als dat plan misgaat.",
+  "Je onthoudt wie je heeft geholpen, en je zorgt dat het de moeite waard was.",
+  "‘Goed genoeg’ heeft voor jou nog nooit goed genoeg geklonken.",
+]
+[houses.slytherin.links.E]
+text = "Je voelt je thuis in een menigte, en je weet dat een kamer vol mensen een kamer vol mogelijkheden is."
+hat = "Je kwam binnen en wist meteen wie iedereen was. Slim."
+[houses.slytherin.links.A]
+text = "Je praat niet mee om de lieve vrede te bewaren. Mensen weten altijd dat ze je echte mening krijgen."
+hat = "Jij knikt niet mee om aardig te zijn, hè? Verfrissend."
+research = "Lee & Ashton 2005"
+[houses.slytherin.links.H]
+text = "Je weet wat je waard bent en je verstopt het niet. Slytherin houdt van mensen die hoog mikken en dat ook zeggen."
+hat = "Je weet wat je wilt, en je krijgt er geen kleur van."
+research = "Baran et al. 2025"
+[houses.slytherin.links.B]
+text = "Je houdt je hoofd koel als de inzet stijgt, dus je plannen overleven het echte leven."
+hat = "Koel onder druk. Ik voelde amper een rimpeling."
+research = "Baran et al. 2025"
+# Extended mode only
+[houses.slytherin.links.M]
+text = "Je denkt een paar zetten vooruit en kiest je moment. Slytherin heeft altijd wel tijd gehad voor een strateeg."
+hat = "O, een plan. En een plan achter het plan."
+research = "Crysel et al. 2015; Baran et al. 2025"
+[houses.slytherin.links.N]
+text = "Je verwacht dat je opvalt, en je geniet ervan als dat gebeurt. Bij Slytherin kan die honger ergens heen."
+hat = "Je vroeg je al af wanneer ik aan jou toekwam. Groot gelijk."
+research = "Crysel et al. 2015; Baran et al. 2025"
+[houses.slytherin.links.P]
+text = "Je bent snel, je schrikt niet gauw en je speelt om een hoge inzet. Slytherin stuurt zoiets zelden weg."
+hat = "Van risico ga jij grijnzen. Dat voel ik hierboven."
+research = "Crysel et al. 2015; Baran et al. 2025"
+
+[traits.E]
+short = "Extraversie"
+meaning = "Hoeveel energie je krijgt van mensen en drukte."
+high = "Gezelschap laadt je op, en jij laadt de kamer weer op."
+middle = "Je houdt van een gezellige drukte, en van de wandeling naar huis erna."
+low = "Je denkt het best met het geluid wat zachter."
+[traits.A]
+short = "Vriendelijkheid"
+meaning = "Hoe makkelijk je warmloopt voor anderen en iets toegeeft."
+high = "Je kiest als eerste voor aardig zijn, en dat voelen mensen."
+middle = "Je bent uit jezelf aardig, en stevig als het erop aankomt."
+low = "Je zegt wat je denkt, en niemand hoeft ernaar te raden."
+[traits.C]
+short = "Zorgvuldigheid"
+meaning = "Hoeveel je houdt van orde, plannen en dingen die af zijn."
+high = "Je maakt het lijstje, en daarna doe je het lijstje."
+middle = "Je kunt best ordelijk zijn als iets het verdient."
+low = "Je reist licht en zoekt het onderweg wel uit."
+[traits.ES]
+short = "Stabiliteit"
+meaning = "Hoe kalm je blijft als het misloopt."
+high = "Er is heel wat voor nodig om jou omver te krijgen."
+middle = "Je wiebelt weleens, en dan sta je weer recht."
+low = "Dingen raken je diep, en je ziet risico's vroeg."
+[traits.O]
+short = "Verbeelding"
+meaning = "Hoeveel je geniet van ideeën, puzzels en fantasie."
+high = "Je hoofd zit vol deuren, en je doet ze allemaal open."
+middle = "Een goed idee vind je het leukst als je er iets mee kunt."
+low = "Je vertrouwt op wat echt en praktisch is en voor je ligt."
+[traits.H]
+short = "Eerlijkheid"
+meaning = "Hoe bescheiden en rechtdoorzee je met mensen omgaat."
+high = "Wat mensen zien is wat ze krijgen, zonder trompetgeschal."
+middle = "Je bent eerlijk tegen mensen, en je weet wat je waard bent."
+low = "Je mikt hoog, en iedereen mag het weten."
+[traits.B]
+short = "Moed"
+meaning = "Hoe bereid je bent iets te doen terwijl je bang bent."
+high = "Angst mag bij jou meestemmen, maar heeft nooit het laatste woord."
+middle = "Je kiest je gevechten uit, en dan ben je er ook."
+low = "Je kijkt voordat je springt, en zo komen mensen goed terecht."
+
+# Extended mode only
+[traits.M]
+short = "Machiavellisme"
+meaning = "Hoe strategisch je denkt over mensen en macht."
+high = "Je plant je zetten en houdt een paar kaarten tegen je borst."
+middle = "Je kunt een lang spel spelen, maar vaak heb je er geen zin in."
+low = "Je zegt het liever gewoon dan dat je een lang spel speelt."
+[traits.N]
+short = "Narcisme"
+meaning = "Hoeveel je geniet van bewondering en van vooroplopen."
+high = "Je staat graag in de schijnwerpers, en je vindt dat je dat verdiend hebt."
+middle = "Een compliment is fijn, en zonder red je je ook prima."
+low = "Je laat met plezier iemand anders de buiging maken."
+[traits.P]
+short = "Psychopathie"
+meaning = "Hoe aangetrokken je je voelt tot risico, impuls en een snelle tegenzet."
+high = "Je bent snel, je zoekt de grens op en je schrikt niet gauw."
+middle = "Je hebt een gewaagd trekje, en een rem die het doet."
+low = "Je denkt na voordat je springt, en je bent mild voor mensen."
+
+[hat]
+fallback = ["Hmm. Jij bent niet makkelijk te lezen. Dat bevalt me wel.", "Even achter de gordijnen kijken hierbinnen."]
+hatstall = "Dit is lastig. Twee afdelingen, en allebei hebben ze gelijk."
+uniform = "Merkwaardig. Op elke la hierbinnen zit hetzelfde etiket."
+
+[[quiz_lines.standard]]
+at = 1
+line = "Daar ben je. Neem de tijd, ik ben een hoed."
+[[quiz_lines.standard]]
+at = 11
+line = "Een kwart erop. Ik ben nog wakker hieronder."
+[[quiz_lines.standard]]
+at = 21
+line = "Halverwege. Kan iemand die kaars even snuiten?"
+[[quiz_lines.standard]]
+at = 31
+line = "Nog tien. Mijn stiksels houden zich keurig."
+[[quiz_lines.standard]]
+at = 41
+line = "Nog één ding, en dit is een echte vraag."
+
+[[quiz_lines.extended]]
+at = 1
+line = "Daar ben je. Neem de tijd, ik ben een hoed."
+[[quiz_lines.extended]]
+at = 18
+line = "Een kwart erop. Ik ben nog wakker hieronder."
+[[quiz_lines.extended]]
+at = 35
+line = "Halverwege. Kan iemand die kaars even snuiten?"
+[[quiz_lines.extended]]
+at = 52
+line = "Driekwart gedaan. Mijn stiksels houden zich keurig."
+[[quiz_lines.extended]]
+at = 68
+line = "Nog één ding, en dit is een echte vraag."
+
+[shadow_intensity]
+faint = "Je schaduw is vaag. Het duister zou hard moeten werken voor jou."
+stirring = "Iets in jou zou de roep horen, en ertegenin gaan."
+strong = "De Hoed zou je goed in de gaten houden."
+
+[shadow.gryffindor]
+kind = "Dark"
+name = "Roem & Roekeloosheid"
+anchor = "Hoge Psychopathie (roekeloosheid hoort bij die SD3-schaal), met hoge Moed en Extraversie."
+evidence = "Ontwerphypothese. Geen enkel onderzoek heeft dit verband getoetst."
+faint = "Als het duister je ooit riep, zou het je een gevecht aanbieden waar liederen over komen. Jij zou vragen wie er gewond raakt, en dan de deur dichtdoen."
+stirring = "Als het duister je ooit riep, zou het klinken als een uitdaging. Een deel van je zou zijn veters al strikken, uit op de kick en het gebrul van het publiek. Het andere deel zou bedenken dat gevreesd worden iets anders is dan dapper zijn."
+strong = "Als het duister je ooit riep, zou het je roem beloven, en jij hing al halverwege de muur voordat de zin af was. Het gevaar is nooit geweest dat iemand je bang zou maken. Het is dat je te veel van de strijd zou genieten om te vragen waar die voor was."
+
+[shadow.gryffindor_borrowed]
+kind = "Dark"
+name = "De Geleende Moed"
+anchor = "Ingedeeld bij Gryffindor met een score voor Moed onder het gemiddelde."
+evidence = "Ontwerphypothese. Geen enkel onderzoek heeft dit verband getoetst."
+faint = "Als het duister je ooit riep, zou het je een veilig plekje bieden, vlak achter de sterkste persoon in de kamer. Jij zou beleefd bedanken en je vrienden gaan zoeken."
+stirring = "Als het duister je ooit riep, zou het fluisteren dat je nooit meer bang hoeft te zijn, zolang je maar dicht bij iemand staat die ontzag inboezemt. Het zou verleidelijk zijn. Tot je merkte hoe klein je je voelt in andermans schaduw."
+strong = "Als het duister je ooit riep, zou het je zijn moed lenen, en misschien vroeg je niet wat dat kost. Naast de sterkste toverstok staan voelt als dapper zijn. De Hoed zou je eraan herinneren dat je eigen moed, hoe wankel ook, de enige is die je mag houden."
+
+[shadow.hufflepuff]
+kind = "Obsession"
+name = "Blinde Trouw"
+anchor = "Hoge Vriendelijkheid en Zorgvuldigheid."
+evidence = "Zwakke steun: Jakob et al. (2019) vonden een verband tussen Hufflepuff en waarde hechten aan traditie en conformiteit. De rest is een ontwerphypothese."
+faint = "Als het duister je ooit riep, zou het zich moeten verkleden als een vriend in nood. Zelfs dan zou je vragen of het sorry wil zeggen tegen de mensen die het pijn deed, en daarmee was het klaar."
+stirring = "Als het duister je ooit riep, zou het je niet vragen om wreed te zijn. Het zou je vragen om trouw te zijn. Je zou uit vriendelijkheid net iets te lang blijven, tot je zag wie ervoor betaalde."
+strong = "Als het duister je ooit riep, zou het komen als iemand die je op handen draagt, met één klein verzoek, en dan nog een. Je zou je kring koste wat kost beschermen en nooit de rekening optellen. De Hoed zou je vragen wat van die trouw te bewaren voor wat juist is."
+
+[shadow.ravenclaw]
+kind = "Obsession"
+name = "Verboden Kennis"
+anchor = "Hoog Intellect & verbeelding en hoog Machiavellisme."
+evidence = "Ontwerphypothese. Geen enkel onderzoek heeft dit verband getoetst."
+faint = "Als het duister je ooit riep, zou het een afgesloten boek op je tafel leggen. Je zou het slot met grote belangstelling bestuderen, er een korte notitie over schrijven en het boek inleveren."
+stirring = "Als het duister je ooit riep, zou het komen als een vraag die niemand mag stellen. Je zou jezelf wijsmaken dat je het alleen maar wilt begrijpen. Dat zou nog een flink aantal hoofdstukken waar zijn ook."
+strong = "Als het duister je ooit riep, hoefde het je niet te verleiden. Het hoefde alleen te zeggen dat nog nooit iemand dit heeft uitgezocht. Je zou langs elke waarschuwing heen lezen om de dood zelf te slim af te zijn, en jaren later opkijken in een lege bibliotheek, met je vrienden allang vertrokken."
+
+[shadow.slytherin]
+kind = "Dark"
+name = "Heerschappij"
+anchor = "Hoog Machiavellisme en Narcisme, met een lage Eerlijkheid-bescheidenheid."
+evidence = "Het verband tussen deze eigenschappen en Slytherin wordt door onderzoek gesteund (Crysel et al. 2015; Baran et al. 2025). Het verhaal is verzonnen."
+faint = "Als het duister je ooit riep, zou het je een kroon aanbieden. Je zou naar de prijs kijken, en naar het gezelschap, en besluiten dat je ook zonder prima kunt klimmen."
+stirring = "Als het duister je ooit riep, zou het jouw taal spreken: een plek vlak bij de top, en een lange lijst van mensen die ooit aan je twijfelden. Je zou er langer over nadenken dan je wilt toegeven. Dan zou je merken dat niemand aan die tafel ooit weg mag."
+strong = "Als het duister je ooit riep, zat jij al in de goede stoel. Macht, en een honger naar superioriteit die zichzelf ambitie noemt: je zou die afspraak uit je hoofd kennen. De Hoed zou alleen vragen wie er nog naast je staat als je gewonnen hebt."

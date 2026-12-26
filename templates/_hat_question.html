@@ -2,10 +2,10 @@
   {% include "_progress.html" %}
   <div class="midnight qcard gilded">
     <h1 id="question" tabindex="-1">
-      <span class="vh">Question {{ progress.number }} of {{ progress.total }}.</span>
+      <span class="vh">{{ progress.ed.ui.quiz.question(progress.number, progress.total) }}</span>
       <span class="stem">{{ title }}</span> <span class="statement">{{ prompt }}</span>
     </h1>
-    <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
+    <form action="{{ progress.ed.path("/quiz/answer") }}" method="post" hx-post="{{ progress.ed.path("/quiz/answer") }}" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
       {% include "_state.html" %}
       <div class="hopes" role="group" aria-labelledby="question">
         {% for (option, house) in options %}

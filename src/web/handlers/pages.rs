@@ -1,23 +1,21 @@
 //! Static pages: landing, about, health check, 404.
 
-use axum::{extract::State, response::IntoResponse};
+use axum::response::IntoResponse;
 
-use crate::{
-    domain::Domain,
-    web::{
-        error::AppError,
-        templates::{AboutPage, IndexPage},
-    },
+use crate::web::{
+    edition::Edition,
+    error::AppError,
+    templates::{AboutPage, IndexPage},
 };
 
 /// FR-01
-pub async fn index() -> impl IntoResponse {
-    IndexPage
+pub async fn index(ed: &'static Edition) -> impl IntoResponse {
+    IndexPage { ed, here: "/" }
 }
 
 /// FR-12
-pub async fn about(State(domain): State<&'static Domain>) -> impl IntoResponse {
-    AboutPage::new(domain)
+pub async fn about(ed: &'static Edition) -> impl IntoResponse {
+    AboutPage::new(ed)
 }
 
 /// FR-18

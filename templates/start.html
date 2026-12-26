@@ -1,33 +1,33 @@
 {% extends "base.html" %}
-{% block title %}Before we begin · The Rust Sorting Hat{% endblock %}
+{% block title %}{{ ed.ui.gate.page_title }} · {{ ed.ui.common.app }}{% endblock %}
 {% block body_attributes %} data-page="gate"{% endblock %}
 {% block content %}
 <div class="gate">
   <div class="seat">{% include "_hat.html" %}</div>
   <section class="parchment">
-    <h1>Before the Hat is placed upon your head…</h1>
-    <h2>When were you born?</h2>
+    <h1>{{ ed.ui.gate.title }}</h1>
+    <h2>{{ ed.ui.gate.question }}</h2>
     {% if invalid %}
-    <p class="notice" role="alert">The Hat couldn't make sense of that. Please choose a month and type the year in four digits.</p>
+    <p class="notice" role="alert">{{ ed.ui.gate.invalid }}</p>
     {% endif %}
-    <form action="/start" method="post" autocomplete="off">
+    <form action="{{ ed.path("/start") }}" method="post" autocomplete="off">
       <div class="fields">
         <p>
-          <label for="bm">Month</label>
+          <label for="bm">{{ ed.ui.gate.month }}</label>
           <select id="bm" name="bm" required>
-            <option value="">Month</option>
-            {% for month in MONTHS %}
+            <option value="">{{ ed.ui.gate.month }}</option>
+            {% for month in ed.ui.gate.months %}
             <option value="{{ loop.index }}">{{ month }}</option>
             {% endfor %}
           </select>
         </p>
         <p>
-          <label for="by">Year</label>
-          <input id="by" name="by" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Four digits" required>
+          <label for="by">{{ ed.ui.gate.year }}</label>
+          <input id="by" name="by" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="{{ ed.ui.gate.four_digits }}" required>
         </p>
       </div>
-      <p class="privacy">We only use this to choose your questions. It isn't saved anywhere.</p>
-      <button class="seal" type="submit">{% include "_seal.html" %}<span>Continue</span></button>
+      <p class="privacy">{{ ed.ui.gate.privacy }}</p>
+      <button class="seal" type="submit">{% include "_seal.html" %}<span>{{ ed.ui.common.go_on }}</span></button>
     </form>
   </section>
 </div>

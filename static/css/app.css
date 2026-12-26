@@ -415,7 +415,7 @@ th { text-align: left; font-weight: 600; }
   .breakdown thead { position: absolute; clip-path: inset(50%); }
   .breakdown tr { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: .5rem 0; border-bottom: 1px solid rgb(90 66 40/.35); }
   .breakdown th, .breakdown td { padding: 0; border: 0; } .breakdown tbody th { flex: 1 0 100%; font-weight: 600; }
-  .breakdown td:last-child::before { content: "Score "; }
+  .breakdown td:last-child::before { content: attr(data-label) " "; }
 }
 @media (max-width: 519px) {
   .options { grid-template-columns: 1fr; gap: .55rem; margin: 1rem 0 .8rem; }

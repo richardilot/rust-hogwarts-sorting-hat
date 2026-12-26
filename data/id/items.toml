@@ -1,0 +1,115 @@
+# Indonesian wording of data/items.toml (CR-006). Order, keying and sources stay in that file.
+#
+# `by` says who translated an item. Published wording is copied from the IPIP site and must never be
+# reworded; only the final full stop is ours. Checked on 2026-12-27 against:
+#   akhtar  https://ipip.ori.org/IndonesianBFM.htm  (Akhtar & Azwar, 2019, doi 10.22146/jpsi.33571)
+#   own     our own translation, never tested. Replace it when a published one turns up. For the SD3 we
+#           found studies with an Indonesian version, but not its wording.
+#
+# The SD3 items say "Anda", like most questionnaires. The rest of the app says "kamu".
+
+stem = "Pada umumnya, saya…"
+instruction = "Gambarkan dirimu sebagaimana kamu biasanya saat ini, bukan seperti yang kamu inginkan di masa depan. Gambarkan dirimu sejujur-jujurnya, dibandingkan dengan orang lain yang kamu kenal dan kira-kira seusia denganmu."
+scale = ["Sangat tidak sesuai", "Agak tidak sesuai", "Di antara keduanya", "Agak sesuai", "Sangat sesuai"]
+
+[translators]
+akhtar = "Hanif Akhtar"
+own = "dari kami, belum diuji"
+
+[traits]
+E = "Ekstraversi"
+A = "Keramahan"
+C = "Kesungguhan"
+ES = "Stabilitas Emosi"
+O = "Intelek & Imajinasi"
+H = "Kejujuran-Kerendahan Hati"
+B = "Keberanian"
+M = "Machiavellianisme"
+N = "Narsisme"
+P = "Psikopati"
+
+[facets]
+Sincerity = "Ketulusan"
+Modesty = "Kesederhanaan"
+Fairness = "Keadilan"
+
+[hat_question]
+title = "Pertanyaan Sang Topi"
+prompt = "Sebelum Sang Topi memutuskan… adakah asrama yang kamu harapkan?"
+note = "Jawabanmu tidak pernah mengubah skor sifatmu. Sang Topi hanya mendengarkannya ketika ia sendiri tidak bisa memutuskan."
+hat_decides = "Biar Sang Topi yang memutuskan"
+
+[dark]
+instruction = "Tunjukkan seberapa setuju kamu dengan setiap pernyataan berikut."
+interlude_title = "Sang Topi merendahkan suaranya…"
+interlude_text = "Kamu memilih Seleksi Diperluas. 27 pernyataan berikutnya berasal dari skala penelitian tentang sifat kepribadian ‘gelap’ sehari-hari. Jawablah dengan jujur. Hanya Sang Topi yang mencatat skornya, dan ia melupakan semuanya."
+scale = ["Sangat tidak setuju", "Tidak setuju", "Netral", "Setuju", "Sangat setuju"]
+
+[items]
+E1 = { by = "akhtar", text = "Menghidupkan suasana dalam suatu acara." }
+A1 = { by = "akhtar", text = "Bersimpati dengan perasaan orang lain." }
+C1 = { by = "akhtar", text = "Selalu mempersiapkan segala hal." }
+ES1 = { by = "akhtar", text = "Merasa tenang hampir setiap saat." }
+O1 = { by = "akhtar", text = "Memiliki imajinasi yang sangat kuat." }
+H1 = { by = "own", text = "Tidak berpura-pura lebih dari diri saya yang sebenarnya." }
+B1 = { by = "own", text = "Mampu menghadapi ketakutan saya." }
+E2 = { by = "akhtar", text = "Tidak banyak berbicara." }
+A2 = { by = "akhtar", text = "Tidak terlalu memedulikan orang lain." }
+C2 = { by = "akhtar", text = "Meninggalkan barang pribadi di sembarang tempat." }
+ES2 = { by = "akhtar", text = "Mudah merasa tertekan." }
+O2 = { by = "akhtar", text = "Kesulitan memahami ide yang bersifat abstrak." }
+H2 = { by = "own", text = "Menggunakan sanjungan supaya lebih maju." }
+B2 = { by = "own", text = "Tidak membela keyakinan saya." }
+E3 = { by = "akhtar", text = "Memulai suatu percakapan." }
+A3 = { by = "akhtar", text = "Meluangkan waktu untuk orang lain." }
+C3 = { by = "akhtar", text = "Segera mengerjakan tugas yang diberikan." }
+ES3 = { by = "akhtar", text = "Jarang merasa sedih." }
+O3 = { by = "akhtar", text = "Cepat dalam memahami sesuatu." }
+H3 = { by = "own", text = "Tidak menganggap diri saya lebih baik daripada orang lain." }
+B3 = { by = "own", text = "Angkat suara untuk memprotes ketika mendengar seseorang mengatakan hal-hal yang kejam." }
+E4 = { by = "akhtar", text = "Lebih suka bekerja di belakang layar." }
+A4 = { by = "akhtar", text = "Bersikap kasar pada orang lain." }
+C4 = { by = "akhtar", text = "Mengacaukan banyak hal." }
+ES4 = { by = "akhtar", text = "Mudah khawatir." }
+O4 = { by = "akhtar", text = "Tidak tertarik dengan ide-ide abstrak." }
+H4 = { by = "own", text = "Ingin memiliki kekuasaan lebih besar daripada orang lain." }
+B4 = { by = "own", text = "Menghindari situasi yang canggung." }
+E5 = { by = "akhtar", text = "Tidak keberatan menjadi pusat perhatian." }
+A5 = { by = "akhtar", text = "Membuat orang lain merasa nyaman." }
+C5 = { by = "akhtar", text = "Melakukan aktivitas sesuai jadwal atau agenda." }
+ES5 = { by = "akhtar", text = "Mudah merasa kesal." }
+O5 = { by = "akhtar", text = "Memiliki banyak ide." }
+H5 = { by = "own", text = "Mengagumi penipuan yang benar-benar cerdik." }
+B5 = { by = "own", text = "Tidak ragu menyampaikan pendapat yang tidak populer." }
+E6 = { by = "akhtar", text = "Tidak banyak berbicara pada orang yang tidak dikenal." }
+A6 = { by = "akhtar", text = "Tidak tertarik dengan masalah orang lain." }
+C6 = { by = "akhtar", text = "Mengabaikan tugas-tugas saya." }
+ES6 = { by = "akhtar", text = "Mudah merasa jengkel." }
+O6 = { by = "akhtar", text = "Tidak memiliki imajinasi yang baik." }
+M1 = { by = "own", text = "Tidak bijaksana menceritakan rahasia Anda." }
+M2 = { by = "own", text = "Saya suka menggunakan manipulasi yang cerdik untuk mendapatkan keinginan saya." }
+M3 = { by = "own", text = "Apa pun caranya, Anda harus membuat orang-orang penting berada di pihak Anda." }
+M4 = { by = "own", text = "Hindari konflik langsung dengan orang lain karena mereka mungkin berguna di masa depan." }
+M5 = { by = "own", text = "Bijaksana untuk mencatat informasi yang nantinya bisa Anda gunakan untuk melawan orang lain." }
+M6 = { by = "own", text = "Anda sebaiknya menunggu waktu yang tepat untuk membalas orang lain." }
+M7 = { by = "own", text = "Ada hal-hal yang sebaiknya Anda sembunyikan dari orang lain untuk menjaga reputasi Anda." }
+M8 = { by = "own", text = "Pastikan rencana Anda menguntungkan diri sendiri, bukan orang lain." }
+M9 = { by = "own", text = "Kebanyakan orang bisa dimanipulasi." }
+N10 = { by = "own", text = "Orang-orang memandang saya sebagai pemimpin alami." }
+N11 = { by = "own", text = "Saya benci menjadi pusat perhatian." }
+N12 = { by = "own", text = "Banyak kegiatan kelompok cenderung membosankan tanpa saya." }
+N13 = { by = "own", text = "Saya tahu saya istimewa karena semua orang terus mengatakannya kepada saya." }
+N14 = { by = "own", text = "Saya suka berkenalan dengan orang-orang penting." }
+N15 = { by = "own", text = "Saya merasa malu jika seseorang memuji saya." }
+N16 = { by = "own", text = "Saya pernah dibandingkan dengan orang-orang terkenal." }
+N17 = { by = "own", text = "Saya orang yang biasa-biasa saja." }
+N18 = { by = "own", text = "Saya menuntut rasa hormat yang pantas saya dapatkan." }
+P19 = { by = "own", text = "Saya suka membalas dendam kepada pihak berwenang." }
+P20 = { by = "own", text = "Saya menghindari situasi berbahaya." }
+P21 = { by = "own", text = "Pembalasan harus cepat dan kejam." }
+P22 = { by = "own", text = "Orang sering mengatakan bahwa saya tidak terkendali." }
+P23 = { by = "own", text = "Memang benar bahwa saya bisa bersikap kejam kepada orang lain." }
+P24 = { by = "own", text = "Orang yang mencari gara-gara dengan saya selalu menyesalinya." }
+P25 = { by = "own", text = "Saya tidak pernah bermasalah dengan hukum." }
+P26 = { by = "own", text = "Saya menikmati hubungan seks dengan orang yang hampir tidak saya kenal." }
+P27 = { by = "own", text = "Saya akan mengatakan apa saja untuk mendapatkan yang saya inginkan." }

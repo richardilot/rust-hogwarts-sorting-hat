@@ -3,9 +3,9 @@
   <div class="midnight qcard interlude">
     <h1 id="question" tabindex="-1">{{ title }}</h1>
     <p>{{ text }}</p>
-    <form action="/quiz/answer" method="post" hx-post="/quiz/answer" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
+    <form action="{{ progress.ed.path("/quiz/answer") }}" method="post" hx-post="{{ progress.ed.path("/quiz/answer") }}" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
       {% include "_state.html" %}
-      <button class="ghost" type="submit">Continue</button>
+      <button class="ghost" type="submit">{{ progress.ed.ui.common.go_on }}</button>
     </form>
     <div class="cardfoot">{% include "_back.html" %}</div>
   </div>

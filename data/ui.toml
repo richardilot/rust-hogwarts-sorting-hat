@@ -1,0 +1,124 @@
+# Fixed texts of the pages. The translations are data/id/ui.toml and data/nl/ui.toml (CR-006).
+# Words in braces, such as {n}, are filled in by src/web/ui.rs. Every language needs the same ones.
+# The long text of /about is in templates/about/.
+
+[common]
+app = "The Rust Sorting Hat"
+languages = "Language"
+still = "Still the hall"
+begin = "Begin the Sorting"
+continue = "Continue"
+how = "How does this work?"
+disclaimer = "This sorting is for fun. It uses real public-domain personality items, but it is not a validated test and not a psychological or medical assessment. Houses don't make anyone good or bad."
+disclaimer_extended = "This sorting is for fun. It uses real published personality items, but it is not a validated test and not a psychological or medical assessment. Houses don't make anyone good or bad."
+not_used = "Considered, but not used."
+unofficial = "An unofficial fan project, not affiliated with or endorsed by J.K. Rowling, Warner Bros. or their partners."
+
+[landing]
+title = "Which House Are You,"
+title_end = "Really"
+sub = "Forty questions from real personality science. One very old hat."
+sub_small = "Answer honestly, and it will find the house that fits you best."
+chips = ["6–8 minutes", "No sign-up, nothing stored", "Based on published research"]
+
+[gate]
+page_title = "Before we begin"
+title = "Before the Hat is placed upon your head…"
+question = "When were you born?"
+invalid = "The Hat couldn't make sense of that. Please choose a month and type the year in four digits."
+month = "Month"
+months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+year = "Year"
+four_digits = "Four digits"
+privacy = "We only use this to choose your questions. It isn't saved anywhere."
+
+[version]
+title = "Choose your Sorting"
+standard = "The Standard Sorting"
+standard_length = "40 questions · about 7 minutes"
+standard_text = "The classic. Seven everyday traits, four houses and one opinionated hat."
+begin = "Begin"
+begin_standard = "Begin the Standard Sorting"
+extended = "The Extended Sorting"
+extended_length = "67 questions · about 12 minutes"
+extended_text = "Adds everyday “dark” traits and your house's Shadow Side."
+choose_extended = "Choose the Extended Sorting"
+notice = "The Extended Sorting adds 27 questions from a research scale of “dark” personality traits. Some are blunt — about revenge, manipulation, risk-taking, the law and casual sex. Your answers aren't stored. You can choose the Standard Sorting instead."
+accept = "I understand — begin"
+
+[quiz]
+page_title = "The Sorting"
+position = "{n} of {total}"
+question = "Question {n} of {total}."
+back = "Back"
+# The mark on an answer given earlier. The round buttons have room for the first word only.
+earlier = ["earlier", " answer"]
+source = "Source:"
+translation = "Translation:"
+
+[result]
+skip = "Skip"
+lead = "The Hat has decided. You belong in…"
+squint = "The Hat squints. Your answers were remarkably… uniform. The sorting may say more about your clicking finger than your character. Try again, answering honestly?"
+matches = "Your match with each house"
+low_confidence = "Low confidence: your answers were nearly all the same."
+hatstall = "A Hatstall!"
+hatstall_wish = "The Hat hesitated between {first} and {second}, and took your wish into account."
+hatstall_no_wish = "The Hat hesitated between {first} and {second}. In the end it went with the slightly stronger match."
+your_house = "(your house)"
+strengths = "What you bring"
+watch_out = "One thing to watch"
+why = "Why the Hat chose {house}"
+higher = "Higher than about {n} % of people"
+lower = "Lower than about {n} % of people"
+everyday = "An everyday (subclinical) trait, not a diagnosis."
+research = "Research:"
+hypothesis = "Design hypothesis: our own idea, not a research finding."
+also = "You might also recognise this"
+welcome = "Welcome to {house}"
+profile = "Your trait profile"
+chart_title = "Radar chart of your seven traits"
+chart_text = "The further a corner is from the centre, the higher the score. The table beside the chart lists the same numbers."
+caption = "Compared with 100 typical people. These figures are estimates."
+out_of_100 = "{n} of 100"
+second = "Your second house: {house}"
+breakdown = "Answer breakdown: all {n} statements"
+breakdown_text = "Agreeing with a “reversed” statement lowers the trait, so its score is turned around. Scores run from 1 to 5."
+columns = ["Statement", "Trait", "Direction", "Your answer", "Score"]
+reversed = "Reversed"
+direct = "Direct"
+
+[extended]
+title = "Your darker traits"
+intro = "Researchers call these three the Dark Triad. Everybody has some of each. These are"
+intro_strong = "everyday (subclinical) traits, not a diagnosis"
+intro_end = ", and the figures are rough estimates."
+measured = "Measured with the Short Dark Triad (Jones & Paulhus, 2014)."
+badge = "Lore, not science"
+shadow = "The Shadow Side"
+kind_dark = "Dark"
+kind_obsession = "Obsession"
+strength = "Strength of your shadow"
+intensities = ["Faint", "Stirring", "Strong"]
+basis = "What this is based on"
+never_changes = "This story never changes your house."
+
+[share]
+title = "Keep it or share it"
+text = "This page's address is your result. It works for anyone you send it to, and it contains your answers. A PDF never shows the address, and shows your separate answers only if you choose to include them."
+with_answers = "Include my answers in the PDF"
+pdf = "Save as PDF"
+copy = "Copy link"
+copied = "Copied. Send it by owl, or any way you like."
+again = "Take it again"
+
+[errors]
+home = "Back to the entrance"
+bad_request = ["The Hat can't read that", "Something in that request got scrambled on the way here."]
+bad_code = ["That result code has been Confunded", "A letter or two went missing on the way. Ask for the link again, or let the Hat sort you afresh."]
+method = ["You can't start in the middle", "The Hat keeps no notes, so this page only works inside a Sorting. Start again from the entrance."]
+internal = ["The Hat has lost its thread", "Something went wrong on our side. Please try again in a moment."]
+forbidden = ["That owl came from somewhere else", "The Hat only accepts answers sent from its own pages."]
+not_found = ["This corridor doesn't exist…", "The staircases must have moved. Let's get you back to the entrance."]
+too_large = ["That's a very long scroll", "The Hat only needs short answers."]
+timeout = ["The Hat dozed off waiting", "Your answer took too long to arrive. Please send it again."]

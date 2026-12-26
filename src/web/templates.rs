@@ -3,47 +3,43 @@
 use askama::Template;
 use askama_web::WebTemplate;
 
+use super::edition::Edition;
 use crate::domain::{
-    Domain,
+    Lang,
     code::QuizState,
     mode::Mode,
     model::{Choice, House, Item, STANDARD_ITEMS, STANDARD_TRAITS, Trait},
 };
 
-const MONTHS: [&str; 12] = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December",
-];
+// Every page has `ed`, the texts of its language, and `here`, its own address in English. The
+// language switcher in `base.html` links to `here` in the other languages.
 
 #[derive(Template, WebTemplate)]
 #[template(path = "index.html")]
-pub struct IndexPage;
+pub struct IndexPage<'a> {
+    pub ed: &'a Edition,
+    pub here: &'a str,
+}
 
 #[derive(Template, WebTemplate)]
 #[template(path = "about.html")]
 pub struct AboutPage<'a> {
+    ed: &'a Edition,
+    here: &'a str,
     /// Name and plain meaning of the seven Standard traits.
     traits: Vec<(&'a str, &'a str)>,
 }
 
 impl<'a> AboutPage<'a> {
-    pub fn new(domain: &'a Domain) -> Self {
+    pub fn new(ed: &'a Edition) -> Self {
         let row = |t: Trait| {
-            let name = &*domain.trait_names[t.index()];
-            (name, &*domain.content.trait_copy(t).meaning)
+            let name = &*ed.domain.trait_names[t.index()];
+            (name, &*ed.domain.content.trait_copy(t).meaning)
         };
         let standard = Trait::ALL.into_iter().take(STANDARD_TRAITS);
         Self {
+            ed,
+            here: "/about",
             traits: standard.map(row).collect(),
         }
     }
@@ -51,26 +47,45 @@ impl<'a> AboutPage<'a> {
 
 #[derive(Template, WebTemplate)]
 #[template(path = "error.html")]
-pub struct ErrorPage {
-    pub title: &'static str,
-    pub message: &'static str,
+pub struct ErrorPage<'a> {
+    pub ed: &'a Edition,
+    pub here: &'a str,
+    pub title: &'a str,
+    pub message: &'a str,
 }
 
 /// The age gate. It has no fields for the submitted values, so it cannot echo them (FR-27).
 #[derive(Template, WebTemplate)]
 #[template(path = "start.html")]
-pub struct StartPage {
-    pub invalid: bool,
+pub struct StartPage<'a> {
+    ed: &'a Edition,
+    here: &'a str,
+    invalid: bool,
 }
 
+impl<'a> StartPage<'a> {
+    pub const fn new(ed: &'a Edition, invalid: bool) -> Self {
+        Self {
+            ed,
+            here: "/start",
+            invalid,
+        }
+    }
+}
+
+/// This page answers a form, so it has no address to link to. Its switcher leads to the age gate.
 #[derive(Template, WebTemplate)]
 #[template(path = "version.html")]
-pub struct VersionPage;
+pub struct VersionPage<'a> {
+    pub ed: &'a Edition,
+    pub here: &'a str,
+}
 
 /// A whole page around one card.
 #[derive(Template, WebTemplate)]
 #[template(path = "quiz.html")]
 pub struct QuizPage<'a> {
+    ed: &'a Edition,
     card: Card<'a>,
     /// The SD3 is not public domain, so the disclaimer changes (02 §8.3).
     extended: bool,
@@ -78,15 +93,20 @@ pub struct QuizPage<'a> {
 
 impl<'a> QuizPage<'a> {
     pub fn new(card: Card<'a>, mode: Mode) -> Self {
+        let (Card::Question { progress, .. }
+        | Card::Interlude { progress, .. }
+        | Card::HatQuestion { progress, .. }) = &card;
         Self {
+            ed: progress.ed,
             card,
             extended: mode == Mode::Extended,
         }
     }
 }
 
-/// What every card carries: the quiz state and the position (FR-04).
+/// What every card carries: the language, the quiz state and the position (FR-04).
 pub struct Progress<'a> {
+    pub ed: &'a Edition,
     pub mode: &'static str,
     pub answers: String,
     pub number: usize,
@@ -98,17 +118,18 @@ pub struct Progress<'a> {
 }
 
 impl<'a> Progress<'a> {
-    fn new(domain: &'a Domain, state: &QuizState) -> Self {
+    fn new(ed: &'a Edition, state: &QuizState) -> Self {
         let mode = state.mode();
         let number = state.answered() + 1;
         let total = mode.question_count();
         Self {
+            ed,
             mode: mode.code(),
             answers: state.to_string(),
             number,
             total,
             filled: 4 + 664 * (number - 1) / (total - 1),
-            hat_line: domain.content.quiz_line(mode, number),
+            hat_line: ed.domain.content.quiz_line(mode, number),
         }
     }
 }
@@ -134,6 +155,8 @@ pub enum Card<'a> {
         text: String,
         options: Vec<AnswerOption<'a>>,
         source: &'a str,
+        /// Who translated the statement. `None` in English.
+        translator: Option<&'a str>,
     },
     #[template(path = "_interlude.html")]
     Interlude {
@@ -154,17 +177,19 @@ pub enum Card<'a> {
 
 impl<'a> Card<'a> {
     /// The next unanswered question. `selected` marks an earlier answer to it.
-    pub fn next(domain: &'a Domain, state: &QuizState, selected: Option<u8>) -> Self {
+    pub fn next(ed: &'a Edition, state: &QuizState, selected: Option<u8>) -> Self {
+        let domain = &ed.domain;
         let position = state.answered();
         if let Some(item) = domain.items.get(position) {
             let instruction = (position == 0).then_some(&*domain.standard_scale.instruction);
             return Self::Question {
-                progress: Progress::new(domain, state),
+                progress: Progress::new(ed, state),
                 instruction,
                 stem: Some(&domain.stem),
                 text: lower_first(&item.text),
                 options: scale_options(&domain.standard_scale.labels, selected),
                 source: &item.source_label,
+                translator: item.translator.as_deref(),
             };
         }
 
@@ -176,12 +201,13 @@ impl<'a> Card<'a> {
         if let Some(item) = dark_item {
             let instruction = (dark_position == 0).then_some(&*domain.dark_scale.instruction);
             return Self::Question {
-                progress: Progress::new(domain, state),
+                progress: Progress::new(ed, state),
                 instruction,
                 stem: None,
                 text: item.text.clone(),
                 options: scale_options(&domain.dark_scale.labels, selected),
                 source: &item.source_label,
+                translator: item.translator.as_deref(),
             };
         }
 
@@ -199,7 +225,7 @@ impl<'a> Card<'a> {
             (option, house)
         });
         Self::HatQuestion {
-            progress: Progress::new(domain, state),
+            progress: Progress::new(ed, state),
             title: &question.title,
             prompt: &question.prompt,
             note: &question.note,
@@ -208,11 +234,12 @@ impl<'a> Card<'a> {
     }
 
     /// FR-23: the pause between the 40 Standard items and the SD3 block.
-    pub fn interlude(domain: &'a Domain, state: &QuizState) -> Self {
+    pub fn interlude(ed: &'a Edition, state: &QuizState) -> Self {
+        let interlude = &ed.domain.interlude;
         Self::Interlude {
-            progress: Progress::new(domain, state),
-            title: &domain.interlude.title,
-            text: &domain.interlude.text,
+            progress: Progress::new(ed, state),
+            title: &interlude.title,
+            text: &interlude.text,
         }
     }
 }

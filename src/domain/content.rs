@@ -137,12 +137,20 @@ impl IntensityCopy {
     }
 }
 
+/// What drives a house's Shadow Side. The same word in every data file; pages translate it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+pub enum ShadowKind {
+    /// Dominance or harm.
+    Dark,
+    /// Fixation.
+    Obsession,
+}
+
 /// One Shadow Side: lore, not measurement (02 §11.7).
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ShadowCopy {
-    /// "Dark" or "Obsession".
-    pub kind: String,
+    pub kind: ShadowKind,
     pub name: String,
     pub anchor: String,
     pub evidence: String,
@@ -186,12 +194,6 @@ impl Content {
             ..
         } = raw;
         let borrowed_courage = take(&mut shadow, "gryffindor_borrowed")?;
-        for shadow in shadow.values().chain([&borrowed_courage]) {
-            ensure(
-                ["Dark", "Obsession"].contains(&&*shadow.kind),
-                format!("content: unknown shadow kind {:?}", shadow.kind),
-            )?;
-        }
 
         let mut house_copy = Vec::with_capacity(HOUSES);
         let mut shadows = Vec::with_capacity(HOUSES);
@@ -558,7 +560,7 @@ mod tests {
         assert_rejected("[traits.B]", "[traits.Z]", "B is missing");
         assert_rejected("at = 11", "at = 42", "quiz lines");
         assert_rejected("at = 11", "at = 1", "quiz lines");
-        assert_rejected("kind = \"Dark\"", "kind = \"Grim\"", "shadow kind");
+        assert_rejected("kind = \"Dark\"", "kind = \"Grim\"", "unknown variant");
         assert_rejected("hatstall =", "hatstal =", "content.toml");
         assert_rejected("[shadow.slytherin]", "[shadow.owl]", "slytherin is missing");
     }
