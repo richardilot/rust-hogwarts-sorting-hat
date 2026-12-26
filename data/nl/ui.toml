@@ -1,0 +1,136 @@
+# Dutch translation of data/ui.toml (CR-006).
+
+[common]
+app = "The Witch and Wizard Sorting Hat"
+languages = "Taal"
+still = "Zet de zaal stil"
+begin = "Begin de Sortering"
+continue = "Verder"
+how = "Hoe werkt dit?"
+disclaimer = "Deze sortering is voor de lol. Ze gebruikt echte persoonlijkheidsstellingen uit het publieke domein, maar het is geen gevalideerde test en geen psychologisch of medisch onderzoek. Een afdeling maakt niemand goed of slecht."
+disclaimer_extended = "Deze sortering is voor de lol. Ze gebruikt echte, gepubliceerde persoonlijkheidsstellingen, maar het is geen gevalideerde test en geen psychologisch of medisch onderzoek. Een afdeling maakt niemand goed of slecht."
+not_used = "Overwogen, maar niet gebruikt."
+unofficial = "Een onofficieel fanproject, niet verbonden aan of goedgekeurd door J.K. Rowling, Warner Bros. of hun partners."
+
+[landing]
+title = "Bij welke afdeling hoor je"
+title_end = "echt"
+sub = "Veertig vragen uit de echte persoonlijkheidswetenschap. Eén stokoude hoed."
+sub_small = "Antwoord eerlijk, dan vindt hij de afdeling die het best bij je past."
+chips = ["6–8 minuten", "Geen account, niets bewaard", "Gebaseerd op gepubliceerd onderzoek"]
+
+[gate]
+page_title = "Voordat we beginnen"
+title = "Voordat de Hoed op je hoofd wordt gezet…"
+question = "Wanneer ben je geboren?"
+invalid = "Daar kon de Hoed niets van maken. Kies een maand en typ het jaar in vier cijfers."
+month = "Maand"
+months = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"]
+year = "Jaar"
+four_digits = "Vier cijfers"
+privacy = "We gebruiken dit alleen om je vragen te kiezen. Het wordt nergens bewaard."
+
+[version]
+title = "Kies je Sortering"
+standard = "De Standaardsortering"
+standard_length = "40 vragen · ongeveer 7 minuten"
+standard_text = "De klassieker. Zeven alledaagse eigenschappen, vier afdelingen en één eigenwijze hoed."
+begin = "Begin"
+begin_standard = "Begin de Standaardsortering"
+extended = "De Uitgebreide Sortering"
+extended_length = "67 vragen · ongeveer 12 minuten"
+extended_text = "Met alledaagse ‘duistere’ eigenschappen en de Schaduwkant van je afdeling erbij."
+choose_extended = "Kies de Uitgebreide Sortering"
+notice = "De Uitgebreide Sortering voegt 27 vragen toe uit een onderzoeksschaal voor ‘duistere’ persoonlijkheidstrekken. Sommige zijn behoorlijk direct: over wraak, manipulatie, risico's nemen, de wet en vrijblijvende seks. Je antwoorden worden niet bewaard. Je kunt ook de Standaardsortering kiezen."
+accept = "Ik begrijp het — begin"
+
+[quiz]
+page_title = "De Sortering"
+position = "{n} van {total}"
+question = "Vraag {n} van {total}."
+back = "Terug"
+earlier = ["eerder", " antwoord"]
+source = "Bron:"
+translation = "Vertaling:"
+
+[result]
+skip = "Overslaan"
+lead = "De Hoed heeft besloten. Jij hoort bij…"
+squint = "De Hoed knijpt zijn ogen toe. Je antwoorden waren opvallend… eentonig. Misschien zegt deze sortering meer over je klikvinger dan over je karakter. Nog een keer, maar dan eerlijk?"
+matches = "Zo goed past elke afdeling bij je"
+low_confidence = "Weinig zekerheid: je antwoorden waren bijna allemaal hetzelfde."
+hatstall = "Een Hatstall!"
+hatstall_wish = "De Hoed twijfelde tussen {first} en {second}, en heeft naar jouw wens geluisterd."
+hatstall_no_wish = "De Hoed twijfelde tussen {first} en {second}. Uiteindelijk koos hij de afdeling die net iets beter past."
+your_house = "(jouw afdeling)"
+strengths = "Wat jij meebrengt"
+watch_out = "Eén ding om op te letten"
+why = "Waarom de Hoed {house} koos"
+higher = "Hoger dan bij ongeveer {n} % van de mensen"
+lower = "Lager dan bij ongeveer {n} % van de mensen"
+everyday = "Een alledaagse (subklinische) eigenschap, geen diagnose."
+research = "Onderzoek:"
+hypothesis = "Ontwerphypothese: ons eigen idee, geen onderzoeksresultaat."
+also = "Misschien herken je dit ook"
+welcome = "Welkom bij {house}"
+profile = "Jouw profiel"
+chart_title = "Radardiagram van je zeven eigenschappen"
+chart_text = "Hoe verder een hoek van het midden ligt, hoe hoger de score. De tabel naast het diagram toont dezelfde getallen."
+caption = "Vergeleken met 100 doorsneemensen. Deze cijfers zijn schattingen op basis van Engelstalige gegevens."
+out_of_100 = "{n} van 100"
+second = "Je tweede afdeling: {house}"
+breakdown = "Al je antwoorden: {n} stellingen"
+breakdown_text = "Wie het eens is met een ‘omgekeerde’ stelling, scoort lager op die eigenschap. Daarom draaien we die score om. Scores lopen van 1 tot 5."
+columns = ["Stelling", "Eigenschap", "Richting", "Jouw antwoord", "Score"]
+reversed = "Omgekeerd"
+direct = "Direct"
+
+[extended]
+title = "Je duistere trekjes"
+intro = "Onderzoekers noemen deze drie de Dark Triad. Iedereen heeft er wel iets van. Het zijn"
+intro_strong = "alledaagse (subklinische) eigenschappen, geen diagnose"
+intro_end = ", en de cijfers zijn ruwe schattingen."
+measured = "Gemeten met onze eigen vertaling van de Short Dark Triad (Jones & Paulhus, 2014). Die vertaling is niet getoetst."
+badge = "Verhaal, geen wetenschap"
+shadow = "De Schaduwkant"
+kind_dark = "Duister"
+kind_obsession = "Obsessie"
+strength = "Kracht van je schaduw"
+intensities = ["Vaag", "Onrustig", "Sterk"]
+basis = "Waar dit op gebaseerd is"
+never_changes = "Dit verhaal verandert nooit iets aan je afdeling."
+
+[share]
+title = "Bewaren of delen"
+text = "Het adres van deze pagina ís je uitslag. Het werkt voor iedereen aan wie je het stuurt, en je antwoorden zitten erin. Een pdf toont het adres nooit, en je losse antwoorden alleen als je daarvoor kiest."
+with_answers = "Zet mijn antwoorden in de pdf"
+pdf = "Bewaar als pdf"
+copy = "Kopieer link"
+copied = "Gekopieerd. Verstuur hem per uil, of zoals je maar wilt."
+again = "Doe het nog eens"
+
+[card]
+title = "Laat het je vrienden zien"
+text = "Maak een afbeelding voor een story of een chat. Daarop staan je afdeling, hoe goed elke afdeling bij je past, wat je meebrengt en een paar woorden van de Hoed. Je antwoorden, je scores en het adres van deze pagina staan er niet op."
+make = "Maak een afbeelding"
+shape = "Vorm"
+story = "Story"
+post = "Post"
+preview = "Voorbeeld van je afbeelding"
+share = "Delen"
+save = "Bewaar afbeelding"
+ready = "Je afbeelding is klaar."
+saved = "Bewaard. Nu kun je hem aan een chat of een story toevoegen."
+failed = "Dat lukte niet. Probeer het nog eens."
+notice = "Een onofficieel fanproject. Voor de lol, geen diagnose."
+
+[errors]
+home = "Terug naar de ingang"
+bad_request = ["De Hoed kan dit niet lezen", "Er is onderweg iets door elkaar geraakt."]
+bad_code = ["Deze uitslagcode is helemaal in de war", "Er zijn onderweg een paar letters kwijtgeraakt. Vraag de link nog eens, of laat de Hoed je opnieuw sorteren."]
+method = ["Je kunt niet halverwege beginnen", "De Hoed maakt geen aantekeningen, dus deze pagina werkt alleen tijdens een Sortering. Begin opnieuw bij de ingang."]
+internal = ["De Hoed is de draad kwijt", "Er ging iets mis aan onze kant. Probeer het zo nog eens."]
+forbidden = ["Die uil kwam ergens anders vandaan", "De Hoed neemt alleen antwoorden aan van zijn eigen pagina's."]
+not_found = ["Deze gang bestaat niet…", "De trappen zijn vast weer verschoven. We brengen je terug naar de ingang."]
+too_large = ["Dat is een wel heel lange rol perkament", "De Hoed heeft genoeg aan korte antwoorden."]
+timeout = ["De Hoed is ingedommeld", "Je antwoord deed er te lang over. Stuur het nog eens."]

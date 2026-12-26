@@ -11,15 +11,17 @@ use axum::{
 use http_body_util::BodyExt;
 use rust_sorting_hat::{
     domain::{Domain, code, model::Answers},
-    web,
+    web::{self, edition::Editions},
 };
 use time::OffsetDateTime;
 use tower::ServiceExt;
 
 pub static DOMAIN: LazyLock<Domain> = LazyLock::new(|| Domain::load().unwrap());
 
+pub static EDITIONS: LazyLock<Editions> = LazyLock::new(|| Editions::load().unwrap());
+
 pub async fn send(request: Request<Body>) -> Response {
-    web::router(&DOMAIN).oneshot(request).await.unwrap()
+    web::router(&EDITIONS).oneshot(request).await.unwrap()
 }
 
 pub async fn get(path: &str) -> Response {

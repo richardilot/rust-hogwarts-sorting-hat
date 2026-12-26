@@ -135,6 +135,8 @@ pub struct Item {
     pub source_label: String,
     /// A narrower label for the answer breakdown (FR-11).
     pub facet: Option<String>,
+    /// Who translated the text (CR-006). `None` for the English original.
+    pub translator: Option<String>,
     pub verified: bool,
 }
 

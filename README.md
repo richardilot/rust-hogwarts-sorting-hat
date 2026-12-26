@@ -1,4 +1,4 @@
-# Rust Sorting Hat
+# The Witch and Wizard Sorting Hat
 
 > 🚧 **Design phase complete; implementation not started.** The full README will be written
 > in Stage 4 (documentation).

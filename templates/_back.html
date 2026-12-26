@@ -1,6 +1,6 @@
 {% if !progress.answers.is_empty() %}
-<form action="/quiz/back" method="post" hx-post="/quiz/back" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
+<form action="{{ progress.ed.path("/quiz/back") }}" method="post" hx-post="{{ progress.ed.path("/quiz/back") }}" hx-target="#card" hx-swap="outerHTML" hx-sync="#card:drop">
   {% include "_state.html" %}
-  <button class="ghost" type="submit" data-back>← Back</button>
+  <button class="ghost" type="submit" data-back>← {{ progress.ed.ui.quiz.back }}</button>
 </form>
 {% endif %}

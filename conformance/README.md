@@ -18,6 +18,7 @@ exit status is 0 only if all of them pass. One check waits 10 seconds for a time
 | `fixtures/results.json` | 10 golden answer sets (06 §2) and 40 pseudo-random ones, each with its code and everything that is computed from it |
 | `fixtures/invalid-codes.json` | Result codes that must be refused with a 400 |
 | `fixtures/quiz.json` | The items in order, their answer labels and source labels |
+| `fixtures/languages.json` | The items, labels, trait names and house names in the other languages, by language code (CR-006) |
 | `fixtures/age.json` | The age rule, judged in June 2026 |
 
 A port should also test its scoring directly against `results.json`, because the pages show only rounded numbers.
@@ -37,6 +38,7 @@ Beyond that, the runner relies on these hooks in the HTML:
 | Hook | Where |
 |---|---|
 | `<input type="hidden" name="m" …>` and `name="a"` | Every quiz card, with the attributes in the order type, name, value |
+| `<html lang="…">`, and one `<a href="…" lang="…">` per language, in that order | Every page with an address of its own |
 | `<section id="card" aria-live="polite">` | The card that HTMX swaps |
 | `name="v" value="1"`…`"5"`, `name="c" value="0"`…`"4"` | The answer buttons. The earlier answer has `class="selected"` |
 | `class="hall" aria-hidden="true"`, `id="still"` | The scene and its pause control, outside the card |

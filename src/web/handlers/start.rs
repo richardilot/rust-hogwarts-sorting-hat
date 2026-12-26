@@ -4,7 +4,6 @@
 //! echoed back or passed on. Only the resulting mode travels further.
 
 use axum::{
-    extract::State,
     http::StatusCode,
     response::{IntoResponse, Response},
 };
@@ -12,8 +11,9 @@ use serde::Deserialize;
 use time::OffsetDateTime;
 
 use crate::{
-    domain::{Domain, age, code::QuizState, mode::Mode},
+    domain::{age, code::QuizState, mode::Mode},
     web::{
+        edition::Edition,
         error::AppError,
         form::StrictForm,
         templates::{Card, QuizPage, StartPage, VersionPage},
@@ -32,20 +32,17 @@ pub struct VersionForm {
     v: String,
 }
 
-pub async fn show() -> impl IntoResponse {
-    StartPage { invalid: false }
+pub async fn show(ed: &'static Edition) -> impl IntoResponse {
+    StartPage::new(ed, false)
 }
 
-pub async fn submit(
-    State(domain): State<&'static Domain>,
-    StrictForm(form): StrictForm<BirthForm>,
-) -> Response {
+pub async fn submit(ed: &'static Edition, StrictForm(form): StrictForm<BirthForm>) -> Response {
     let today = OffsetDateTime::now_utc();
     match is_adult(&form, u8::from(today.month()), today.year()) {
-        Some(true) => VersionPage.into_response(),
+        Some(true) => VersionPage { ed, here: "/start" }.into_response(),
         // No message: nothing should hint that another answer leads elsewhere.
-        Some(false) => first_question(domain, Mode::Standard).into_response(),
-        None => (StatusCode::BAD_REQUEST, StartPage { invalid: true }).into_response(),
+        Some(false) => first_question(ed, Mode::Standard).into_response(),
+        None => (StatusCode::BAD_REQUEST, StartPage::new(ed, true)).into_response(),
     }
 }
 
@@ -65,15 +62,15 @@ fn number(text: &str, digits: std::ops::RangeInclusive<usize>) -> Option<i32> {
 }
 
 pub async fn choose_version(
-    State(domain): State<&'static Domain>,
+    ed: &'static Edition,
     StrictForm(form): StrictForm<VersionForm>,
 ) -> Result<QuizPage<'static>, AppError> {
     let mode = Mode::from_code(&form.v).ok_or(AppError::BadRequest)?;
-    Ok(first_question(domain, mode))
+    Ok(first_question(ed, mode))
 }
 
-fn first_question(domain: &'static Domain, mode: Mode) -> QuizPage<'static> {
-    QuizPage::new(Card::next(domain, &QuizState::new(mode), None), mode)
+fn first_question(ed: &'static Edition, mode: Mode) -> QuizPage<'static> {
+    QuizPage::new(Card::next(ed, &QuizState::new(mode), None), mode)
 }
 
 #[cfg(test)]

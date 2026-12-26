@@ -1,0 +1,624 @@
+{
+  "id": {
+    "dark": {
+      "items": [
+        {
+          "text": "Tidak bijaksana menceritakan rahasia Anda.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya suka menggunakan manipulasi yang cerdik untuk mendapatkan keinginan saya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Apa pun caranya, Anda harus membuat orang-orang penting berada di pihak Anda.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Hindari konflik langsung dengan orang lain karena mereka mungkin berguna di masa depan.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Bijaksana untuk mencatat informasi yang nantinya bisa Anda gunakan untuk melawan orang lain.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Anda sebaiknya menunggu waktu yang tepat untuk membalas orang lain.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Ada hal-hal yang sebaiknya Anda sembunyikan dari orang lain untuk menjaga reputasi Anda.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Pastikan rencana Anda menguntungkan diri sendiri, bukan orang lain.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Kebanyakan orang bisa dimanipulasi.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Orang-orang memandang saya sebagai pemimpin alami.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya benci menjadi pusat perhatian.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Banyak kegiatan kelompok cenderung membosankan tanpa saya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya tahu saya istimewa karena semua orang terus mengatakannya kepada saya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya suka berkenalan dengan orang-orang penting.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya merasa malu jika seseorang memuji saya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya pernah dibandingkan dengan orang-orang terkenal.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya orang yang biasa-biasa saja.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya menuntut rasa hormat yang pantas saya dapatkan.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya suka membalas dendam kepada pihak berwenang.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya menghindari situasi berbahaya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Pembalasan harus cepat dan kejam.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Orang sering mengatakan bahwa saya tidak terkendali.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Memang benar bahwa saya bisa bersikap kejam kepada orang lain.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Orang yang mencari gara-gara dengan saya selalu menyesalinya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya tidak pernah bermasalah dengan hukum.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya menikmati hubungan seks dengan orang yang hampir tidak saya kenal.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Saya akan mengatakan apa saja untuk mendapatkan yang saya inginkan.",
+          "translator": "dari kami, belum diuji"
+        }
+      ],
+      "labels": [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Netral",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    },
+    "houses": [
+      "Gryffindor",
+      "Hufflepuff",
+      "Ravenclaw",
+      "Slytherin"
+    ],
+    "standard": {
+      "items": [
+        {
+          "text": "Menghidupkan suasana dalam suatu acara.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Bersimpati dengan perasaan orang lain.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Selalu mempersiapkan segala hal.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Merasa tenang hampir setiap saat.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Memiliki imajinasi yang sangat kuat.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Tidak berpura-pura lebih dari diri saya yang sebenarnya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Mampu menghadapi ketakutan saya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Tidak banyak berbicara.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Tidak terlalu memedulikan orang lain.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Meninggalkan barang pribadi di sembarang tempat.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mudah merasa tertekan.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Kesulitan memahami ide yang bersifat abstrak.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Menggunakan sanjungan supaya lebih maju.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Tidak membela keyakinan saya.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Memulai suatu percakapan.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Meluangkan waktu untuk orang lain.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Segera mengerjakan tugas yang diberikan.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Jarang merasa sedih.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Cepat dalam memahami sesuatu.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Tidak menganggap diri saya lebih baik daripada orang lain.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Angkat suara untuk memprotes ketika mendengar seseorang mengatakan hal-hal yang kejam.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Lebih suka bekerja di belakang layar.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Bersikap kasar pada orang lain.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mengacaukan banyak hal.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mudah khawatir.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Tidak tertarik dengan ide-ide abstrak.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Ingin memiliki kekuasaan lebih besar daripada orang lain.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Menghindari situasi yang canggung.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Tidak keberatan menjadi pusat perhatian.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Membuat orang lain merasa nyaman.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Melakukan aktivitas sesuai jadwal atau agenda.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mudah merasa kesal.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Memiliki banyak ide.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mengagumi penipuan yang benar-benar cerdik.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Tidak ragu menyampaikan pendapat yang tidak populer.",
+          "translator": "dari kami, belum diuji"
+        },
+        {
+          "text": "Tidak banyak berbicara pada orang yang tidak dikenal.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Tidak tertarik dengan masalah orang lain.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mengabaikan tugas-tugas saya.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Mudah merasa jengkel.",
+          "translator": "Hanif Akhtar"
+        },
+        {
+          "text": "Tidak memiliki imajinasi yang baik.",
+          "translator": "Hanif Akhtar"
+        }
+      ],
+      "labels": [
+        "Sangat tidak sesuai",
+        "Agak tidak sesuai",
+        "Di antara keduanya",
+        "Agak sesuai",
+        "Sangat sesuai"
+      ]
+    },
+    "stem": "Pada umumnya, saya…",
+    "traits": [
+      "Ekstraversi",
+      "Keramahan",
+      "Kesungguhan",
+      "Stabilitas Emosi",
+      "Intelek & Imajinasi",
+      "Kejujuran-Kerendahan Hati",
+      "Keberanian",
+      "Machiavellianisme",
+      "Narsisme",
+      "Psikopati"
+    ]
+  },
+  "nl": {
+    "dark": {
+      "items": [
+        {
+          "text": "Het is niet verstandig om je geheimen te vertellen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik gebruik graag slimme manipulatie om mijn zin te krijgen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Wat er ook voor nodig is, je moet de belangrijke mensen aan jouw kant krijgen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Vermijd directe conflicten met anderen, want ze kunnen in de toekomst nuttig zijn.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Het is verstandig om informatie bij te houden die je later tegen mensen kunt gebruiken.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Je moet het juiste moment afwachten om mensen terug te pakken.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Er zijn dingen die je voor andere mensen moet verbergen om je reputatie te beschermen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Zorg dat je plannen in je eigen voordeel zijn, niet in dat van anderen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "De meeste mensen zijn te manipuleren.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Mensen zien mij als een natuurlijke leider.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik vind het vreselijk om in het middelpunt van de belangstelling te staan.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Veel groepsactiviteiten zijn al gauw saai zonder mij.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik weet dat ik bijzonder ben, want iedereen zegt dat steeds tegen me.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik maak graag kennis met belangrijke mensen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik voel me opgelaten als iemand me een compliment geeft.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik ben weleens met beroemde mensen vergeleken.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik ben een gemiddeld mens.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik sta erop het respect te krijgen dat ik verdien.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik neem graag wraak op autoriteiten.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik ga gevaarlijke situaties uit de weg.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Wraak moet snel en gemeen zijn.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Mensen zeggen vaak dat ik mezelf niet in de hand heb.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Het klopt dat ik gemeen kan zijn tegen anderen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Mensen die mij dwarszitten, krijgen daar altijd spijt van.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik ben nooit in aanraking gekomen met politie of justitie.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik geniet van seks met mensen die ik nauwelijks ken.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ik zeg wat dan ook om te krijgen wat ik wil.",
+          "translator": "van onszelf, niet getoetst"
+        }
+      ],
+      "labels": [
+        "Helemaal mee oneens",
+        "Mee oneens",
+        "Niet mee eens en niet mee oneens",
+        "Mee eens",
+        "Helemaal mee eens"
+      ]
+    },
+    "houses": [
+      "Griffoendor",
+      "Huffelpuf",
+      "Ravenklauw",
+      "Zwadderich"
+    ],
+    "standard": {
+      "items": [
+        {
+          "text": "Zorg voor leven in de brouwerij.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Leef mee met de gevoelens van anderen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Ben altijd voorbereid.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Ben meestal ontspannen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Heb een levendige fantasie.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Doe me niet beter voor dan ik ben.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Kan mijn angsten onder ogen zien.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Praat niet veel.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Voel weinig betrokkenheid bij anderen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Laat mijn spullen rondslingeren.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Raak makkelijk gestresst.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Heb moeite om abstracte ideeën te begrijpen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Gebruik vleierij om vooruit te komen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Kom niet op voor mijn overtuigingen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Knoop gesprekken aan.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Maak tijd vrij voor anderen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Doe klusjes meteen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Voel me zelden neerslachtig.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Begrijp dingen snel.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Denk niet dat ik beter ben dan andere mensen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Zeg er iets van als ik iemand gemene dingen hoor zeggen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Houd me op de achtergrond.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Beledig mensen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Maak een puinhoop van dingen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Maak mij zorgen over dingen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Ben niet geïnteresseerd in abstracte ideeën.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Zou graag meer macht hebben dan andere mensen.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ga ongemakkelijke situaties uit de weg.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Vind het niet erg om in het middelpunt van de belangstelling te staan.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Stel mensen op hun gemak.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Houd me aan een planning.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ben snel overstuur.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Zit vol ideeën.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Bewonder een heel slimme oplichterstruc.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Aarzel niet om een impopulaire mening te geven.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ben stil bij onbekenden.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Ben niet geïnteresseerd in de problemen van anderen.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Ontloop mijn plichten.",
+          "translator": "van onszelf, niet getoetst"
+        },
+        {
+          "text": "Raak snel geïrriteerd.",
+          "translator": "Blanken, Dekker & Van Someren"
+        },
+        {
+          "text": "Heb weinig fantasie.",
+          "translator": "Blanken, Dekker & Van Someren"
+        }
+      ],
+      "labels": [
+        "Zeer onjuist",
+        "Enigszins onjuist",
+        "Niet juist en niet onjuist",
+        "Enigszins juist",
+        "Zeer juist"
+      ]
+    },
+    "stem": "Over het algemeen geldt: ik…",
+    "traits": [
+      "Extraversie",
+      "Vriendelijkheid",
+      "Zorgvuldigheid",
+      "Emotionele stabiliteit",
+      "Intellect & verbeelding",
+      "Eerlijkheid-bescheidenheid",
+      "Moed",
+      "Machiavellisme",
+      "Narcisme",
+      "Psychopathie"
+    ]
+  }
+}

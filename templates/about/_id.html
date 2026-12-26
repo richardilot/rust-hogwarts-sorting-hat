@@ -1,0 +1,69 @@
+  <h1>Bagaimana cara kerjanya?</h1>
+  <p class="intro">Butir kuesioner sungguhan, sedikit hitungan, dan satu topi yang sangat tua.</p>
+
+  <h2>Apa ini</h2>
+  <p>Kebanyakan kuis asrama mengarang sendiri pertanyaannya. Kuis ini meminjamnya dari penelitian kepribadian. Kamu menilai 40 pernyataan singkat tentang dirimu, ditambah satu pertanyaan dari Sang Topi, dan jawabanmu menjadi tujuh skor sifat. Sang Topi lalu membandingkan skor itu dengan ciri khas setiap asrama.</p>
+  <p>Kuis ini <strong>terinspirasi oleh penelitian, dan dibuat untuk hiburan</strong>. Tes ini secara keseluruhan belum pernah divalidasi, dan bukan pemeriksaan psikologis atau medis. Asrama tidak membuat siapa pun menjadi baik atau buruk.</p>
+
+  <h2>Mengapa bukan DSM-5?</h2>
+  <p>Orang kadang mengira kuis kepribadian memakai DSM-5. Itu adalah buku panduan yang dipakai klinisi untuk mendiagnosis gangguan mental. Itu bukan tes kepribadian, dan tidak cocok untuk kuis seperti ini. Psikolog menggambarkan kepribadian sehari-hari dengan sifat: hal-hal yang dimiliki semua orang, ada yang lebih dan ada yang kurang.</p>
+
+  <h2>Sifat-sifat yang kami ukur</h2>
+  <dl class="traits-list">
+    {% for (name, meaning) in traits %}
+    <div><dt>{{ name }}</dt><dd>{{ meaning }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p>Lima yang pertama adalah <strong>Big Five</strong>, gambaran kepribadian yang paling banyak diteliti. Kejujuran-Kerendahan Hati berasal dari model <strong>HEXACO</strong>, yang menambahkannya sebagai sifat keenam. Keberanian adalah salah satu kekuatan karakter <strong>VIA</strong>. Ke-40 pernyataan berasal dari <a href="https://ipip.ori.org/">International Personality Item Pool</a> (IPIP), kumpulan butir domain publik yang dipakai peneliti di seluruh dunia.</p>
+
+  <h2 id="translation">Tentang terjemahan ini</h2>
+  <p>Pernyataan aslinya berbahasa Inggris. Untuk 30 dari 40 pernyataan, kami memakai terjemahan Indonesia yang diterbitkan oleh Hanif Akhtar, kata demi kata. Sepuluh lainnya, dan ke-27 pernyataan Seleksi Diperluas, <strong>kami terjemahkan sendiri. Terjemahan itu belum diuji secara ilmiah.</strong> Di bawah setiap pertanyaan tertulis siapa penerjemahnya.</p>
+  <p>Angka pembanding kami berasal dari sumber berbahasa Inggris. Pernyataan terjemahan bisa terasa sedikit berbeda, jadi dalam bahasa Indonesia persentasenya lebih kasar lagi.</p>
+
+  <h2>Bagaimana Sang Topi memutuskan</h2>
+  <ol>
+    <li><strong>Ia menghitung skor sifatmu.</strong> Setiap sifat adalah rata-rata dari lima atau enam jawaban. Beberapa pernyataan dihitung terbalik, jadi “Tidak banyak berbicara” menurunkan Ekstraversi.</li>
+    <li><strong>Ia membandingkanmu dengan orang pada umumnya.</strong> Skor 78 berarti “lebih tinggi daripada sekitar 78 dari 100 orang”.</li>
+    <li><strong>Ia menimbang sifat-sifat itu untuk setiap asrama.</strong> Keberanian paling berpengaruh untuk Gryffindor, Keramahan untuk Hufflepuff, serta Intelek &amp; Imajinasi untuk Ravenclaw. Slytherin mencari skor Kejujuran-Kerendahan Hati yang rendah: orang yang membidik tinggi dan tidak menyembunyikannya.</li>
+    <li><strong>Ia menjaga keadilan antarasrama.</strong> Kami menyimulasikan sejuta pengunjung dan menyetel timbangannya sampai setiap asrama menerima kira-kira seperempat dari mereka.</li>
+    <li><strong>Ia mendengarkanmu, kadang-kadang.</strong> Kalau dua asrama teratasmu hampir seimbang, itu disebut Hatstall. Hanya pada saat itulah jawabanmu atas Pertanyaan Sang Topi dihitung, dan hanya kalau kamu berharap masuk salah satu dari keduanya.</li>
+  </ol>
+  <p>Bobotnya adalah <strong>pertimbangan kami berdasarkan hasil yang dipublikasikan</strong>, bukan hasil hitungan dari data. Halaman hasilmu menandai setiap alasan sebagai “penelitian” atau “hipotesis rancangan”, jadi kamu bisa membedakannya.</p>
+
+  <h2>Apa yang ditemukan para peneliti</h2>
+  <p>Tiga penelitian yang ditelaah sejawat menanyakan apakah kepribadian anggota setiap asrama berbeda.</p>
+  <ul>
+    <li><strong>Crysel dan rekan (2015)</strong> menemukan bahwa anggota Hufflepuff lebih ramah dan anggota Ravenclaw lebih suka berpikir. Anggota Gryffindor sedikit lebih ekstravert, dan anggota Slytherin mendapat skor lebih tinggi pada sifat yang berkaitan dengan kekuasaan dan kepentingan diri.</li>
+    <li><strong>Jakob dan rekan (2019)</strong> mengulang gagasan itu dengan lebih banyak orang. Polanya mirip, tetapi perbedaannya kecil, dan menghilang pada orang yang ditempatkan tidak sesuai keinginannya.</li>
+    <li><strong>Baran dan rekan (2025)</strong> memakai model HEXACO. Anggota Hufflepuff mendapat skor lebih tinggi pada Keramahan dan Kejujuran-Kerendahan Hati, anggota Ravenclaw lebih suka berpikir, dan anggota Slytherin lebih strategis dan lebih kompetitif. Perbedaannya lebih jelas pada orang yang sudah membaca bukunya.</li>
+  </ul>
+
+  <h2>Keterbatasan</h2>
+  <ul>
+    <li>Perbedaan dalam penelitian ini kecil sampai sedang, dan sebagian bergantung pada asrama yang <em>diinginkan</em> penggemar.</li>
+    <li>Angka untuk “orang pada umumnya” masih sementara, jadi setiap persentase hanyalah perkiraan.</li>
+    <li>Hubungan antara Keberanian dan Gryffindor adalah hipotesis kami sendiri. Belum ada penelitian yang mengukurnya.</li>
+    <li>Semua orang ingin tampak baik, bahkan di depan sebuah topi. Karena itu kuis tidak memberi tahu sifat apa yang diukur oleh sebuah pernyataan.</li>
+    <li>Sebuah Topi yang bergerak mengamatimu selama kuis. Ia bereaksi sama terhadap setiap jawaban, tetapi kami belum menguji apakah ia memengaruhi cara orang menjawab.</li>
+  </ul>
+
+  <h2 id="extended">Seleksi Diperluas</h2>
+  <p>Orang dewasa bisa memilih versi yang lebih panjang. Versi ini menambahkan 27 pernyataan dari SD3, skala penelitian terpublikasi tentang sifat kepribadian “gelap” sehari-hari, dan sebuah cerita tentang Sisi Bayangan setiap asrama. Versi ini perlu dibaca dengan lebih saksama:</p>
+  <ul>
+    <li>Angka untuk orang pada umumnya, dan cara sifat-sifat ini saling berkaitan, adalah perkiraan sementara. Jadi persentasenya hanya mendekati.</li>
+    <li>Para peneliti masih memperdebatkan seberapa baik skala ini bekerja, dan dua dari tiga bagiannya sangat tumpang tindih. Bacalah skornya sebagai petunjuk kasar tentang kepribadian sehari-hari. Itu bukan diagnosis, dan jangan dipakai untuk keputusan sungguhan.</li>
+    <li>Salah satu pernyataannya hampir sama dengan pernyataan di Seleksi Standar, jadi jawaban itu dihitung sedikit lebih besar.</li>
+    <li>Sisi Bayangan adalah cerita, bukan pengukuran, dan tidak pernah mengubah asramamu. Selain milik Slytherin, kaitannya dengan sifat hanyalah tebakan.</li>
+    <li>Kami menanyakan bulan dan tahun lahir dan memercayai jawabanmu. Itu bukan bukti usia.</li>
+  </ul>
+  <p>SD3 adalah milik penyusunnya, Daniel Jones dan Delroy Paulhus. Skala ini bebas dipakai untuk penelitian dengan mencantumkan sumbernya, tetapi tidak berada di domain publik.</p>
+
+  <h2>Privasi</h2>
+  <p>Tidak ada yang kamu isi disimpan di server. Tidak ada akun, kuki, atau pelacak, dan halaman-halaman ini tidak memuat apa pun dari situs lain. Selama kamu bermain, jawabanmu dibawa di dalam halaman itu sendiri. Bulan dan tahun lahirmu dipakai sekali untuk memilih pertanyaan, lalu dilupakan.</p>
+  <p>Tautan hasilmu <em>adalah</em> hasilmu: semua jawabanmu tersimpan dalam kode di ujungnya. Siapa pun yang kamu beri tautan itu bisa membuka halaman yang sama, termasuk rincian jawabannya.</p>
+
+  <h2>Daftar pustaka</h2>
+  {% include "about/_references.html" %}
+
+  <h2>Tidak berafiliasi</h2>
+  <p>Ini adalah proyek penggemar tidak resmi. Proyek ini tidak berafiliasi dengan atau didukung oleh J.K. Rowling, Warner Bros. Entertainment, atau Wizarding World Digital. Nama-nama asrama adalah milik pemiliknya masing-masing. Fon yang dipakai adalah Cinzel, Cormorant Garamond, dan Cormorant SC, di bawah <a href="https://openfontlicense.org">SIL Open Font License</a>.</p>

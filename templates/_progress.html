@@ -1,5 +1,6 @@
+<form id="language" action="{{ progress.ed.path("/quiz/language") }}" method="post">{% include "_state.html" %}</form>
 <div class="ribbon">
-  <p>{{ progress.number }} of {{ progress.total }}</p>
+  <p>{{ progress.ed.ui.quiz.position(progress.number, progress.total) }}</p>
   <svg viewBox="0 0 700 20" aria-hidden="true">
     <path class="ticks" d="M4 11H668" pathLength="{{ progress.total - 1 }}"/>
     <path class="line" d="M2 17H690"/>

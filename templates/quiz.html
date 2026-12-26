@@ -1,7 +1,13 @@
 {% extends "base.html" %}
-{% block title %}The Sorting · The Rust Sorting Hat{% endblock %}
+{% block title %}{{ ed.ui.quiz.page_title }} · {{ ed.ui.common.app }}{% endblock %}
 {% block body_attributes %} data-page="quiz"{% endblock %}
-{% block items_are %}{% if extended %}published{% else %}public-domain{% endif %}{% endblock %}
+{% block disclaimer %}{% if extended %}{{ ed.ui.common.disclaimer_extended }}{% else %}{{ ed.ui.common.disclaimer }}{% endif %}{% endblock %}
+{% block languages %}
+{# The buttons belong to a form inside the card, which always holds the current answers. #}
+<nav class="languages" aria-label="{{ ed.ui.common.languages }}">
+  {% for lang in Lang::ALL %}<button type="submit" form="language" formaction="{{ ed.path_in(lang, "/quiz/language") }}" lang="{{ lang.code() }}"{% if lang == ed.lang %} aria-current="true"{% endif %}><abbr>{{ lang.code() }}</abbr><span class="vh"> {{ lang.name() }}</span></button>{% endfor %}
+</nav>
+{% endblock %}
 {% block content %}
 <div class="quiz">
   {# The Hat stays outside #card, so it keeps moving while HTMX swaps the question (03 §4). #}

@@ -123,6 +123,14 @@ footer { max-width: 62rem; margin: 0 auto; padding: 1rem 1.25rem 1.5rem; font-si
 .still {
   position: absolute; z-index: 5; right: 1rem; top: .75rem; display: flex; align-items: center; gap: .5rem;
 }
+.languages { position: absolute; z-index: 5; left: 1rem; top: .75rem; display: flex; gap: .25rem; }
+.languages > * {
+  min-width: 44px; min-height: 44px; padding: 0; display: grid; place-items: center; border: 0; border-bottom: 2px solid transparent; background: none;
+  color: var(--text-on-night); font: 600 1.125rem/1 var(--label); text-decoration: none; text-shadow: 0 1px 4px #000;
+}
+.languages > :hover { border-color: var(--gold-600); }
+.languages [aria-current] { color: var(--gold-400); border-color: var(--gold-400); }
+.languages abbr { text-transform: uppercase; }
 .still, .ghost {
   min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--gold-600); border-radius: 4px; color: var(--text-on-night);
   background: linear-gradient(#263056, #0c1226); box-shadow: inset 0 1px 0 rgb(255 226 150/.45), inset 0 -2px 0 rgb(0 0 0/.5), 0 4px 8px rgb(0 0 0/.5);
@@ -400,6 +408,10 @@ th { text-align: left; font-weight: 600; }
   .parchment::before { inset: -11px; border-width: 30px; }
   .grid > .parchment { padding-bottom: 2rem; }
   .still { right: .75rem; top: .6rem; }
+  .languages { left: .5rem; top: .6rem; gap: 0; }
+  /* The counter needs that corner during the quiz, so there the switcher goes below the card. */
+  [data-page=quiz] .languages { position: static; order: 1; justify-content: center; }
+  [data-page=quiz] footer { order: 2; }
   .seal img { width: 84px; }
   .chips { gap: .2rem 1rem; }
   .quiz { padding-top: .6rem; }
@@ -415,11 +427,11 @@ th { text-align: left; font-weight: 600; }
   .breakdown thead { position: absolute; clip-path: inset(50%); }
   .breakdown tr { display: flex; flex-wrap: wrap; gap: 0 .9rem; padding: .5rem 0; border-bottom: 1px solid rgb(90 66 40/.35); }
   .breakdown th, .breakdown td { padding: 0; border: 0; } .breakdown tbody th { flex: 1 0 100%; font-weight: 600; }
-  .breakdown td:last-child::before { content: "Score "; }
+  .breakdown td:last-child::before { content: attr(data-label) " "; }
 }
 @media (max-width: 519px) {
   .options { grid-template-columns: 1fr; gap: .55rem; margin: 1rem 0 .8rem; }
-  .options button { flex-direction: row; justify-content: flex-start; min-height: 46px; padding: .3rem 1.1rem; border-radius: 26px; gap: .8rem; }
+  .options button { flex-direction: row; justify-content: flex-start; min-height: 46px; padding: .3rem 1.1rem; border-radius: 26px; gap: .8rem; text-align: left; }
   .mark { margin-left: auto; white-space: nowrap; }
   .hopes { grid-template-columns: 1fr 1fr; gap: .4rem; }
   .hopes button { min-height: 108px; }
@@ -444,7 +456,7 @@ body:has(#still:checked) .qcard { animation: none; }
   html { background: #fbf5e6; font-size: 13px; }
   body { display: block; min-height: 0; line-height: 1.35; color: var(--ink-900); }
   main { padding: 0; }
-  .hall, .still, .share, .result > .hat, body:not(:has(#with-answers:checked)) .breakdown, .ceremony { display: none !important; }
+  .hall, .still, .languages, .share, .result > .hat, body:not(:has(#with-answers:checked)) .breakdown, .ceremony { display: none !important; }
 
   .result { max-width: none; padding: 13mm 14mm 10mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
   .banner { margin: 0; padding: 1.25rem 1rem 4.5rem; }

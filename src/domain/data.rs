@@ -8,16 +8,34 @@ use serde::Deserialize;
 
 use super::{
     content::{Content, RawContent},
+    lang::Lang,
     mode::Mode,
     model::{
-        Choice, DARK_ITEMS, HOUSES, Item, Key, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait,
+        Choice, DARK_ITEMS, HOUSES, House, Item, Key, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS,
+        Trait,
     },
     stats,
+    translation::Translation,
 };
 
 const ITEMS_TOML: &str = include_str!("../../data/items.toml");
 const SCORING_TOML: &str = include_str!("../../data/scoring.toml");
 const CONTENT_TOML: &str = include_str!("../../data/content.toml");
+
+/// The translated items and written copy of a language. English is the original, so it has none.
+const fn translated_files(lang: Lang) -> Option<[&'static str; 2]> {
+    match lang {
+        Lang::English => None,
+        Lang::Indonesian => Some([
+            include_str!("../../data/id/items.toml"),
+            include_str!("../../data/id/content.toml"),
+        ]),
+        Lang::Dutch => Some([
+            include_str!("../../data/nl/items.toml"),
+            include_str!("../../data/nl/content.toml"),
+        ]),
+    }
+}
 
 const STANDARD_COUNTS: [usize; STANDARD_TRAITS] = [6, 6, 6, 6, 6, 5, 5];
 const DARK_COUNTS: [usize; 3] = [9, 9, 9];
@@ -229,6 +247,8 @@ pub struct Domain {
     pub hat_question: HatQuestion,
     pub interlude: Interlude,
     pub trait_names: [String; TRAITS],
+    /// Dutch readers know the houses by other names (CR-006). In `House` order.
+    pub(super) house_names: [String; HOUSES],
     pub tuning: Tuning,
     pub shadow: ShadowRules,
     pub standard: ModeScoring,
@@ -237,9 +257,30 @@ pub struct Domain {
 }
 
 impl Domain {
-    /// Loads and validates the embedded data files.
+    /// The house's name in this language. `House::name` is always the English one.
+    pub fn house_name(&self, house: &House) -> &str {
+        &self.house_names[house.index()]
+    }
+
+    /// Loads and validates the embedded data files, in English.
     pub fn load() -> Result<Self, DataError> {
         Self::from_toml(ITEMS_TOML, SCORING_TOML, CONTENT_TOML)
+    }
+
+    /// The same items and scoring with the texts of another language (CR-006).
+    pub fn load_in(lang: Lang) -> Result<Self, DataError> {
+        let Some([items, content]) = translated_files(lang) else {
+            return Self::load();
+        };
+        let in_this_language = |error: &DataError| DataError::Invalid(format!("{lang:?}: {error}"));
+        let mut domain =
+            Self::from_toml(ITEMS_TOML, SCORING_TOML, content).map_err(|e| in_this_language(&e))?;
+        let translation: Translation = toml::from_str(items)
+            .map_err(|e| DataError::Parse(format!("{lang:?} items.toml: {}", e.message())))?;
+        translation
+            .apply(&mut domain)
+            .map_err(|e| in_this_language(&e))?;
+        Ok(domain)
     }
 
     /// The real items and scoring with other copy.
@@ -327,6 +368,7 @@ impl Domain {
                 text: raw.dark.interlude_text,
             },
             trait_names,
+            house_names: House::ALL.map(|house| house.name().to_owned()),
             tuning: scoring.tuning,
             shadow: scoring.extended.shadow,
             standard,
@@ -439,6 +481,7 @@ fn item_block(
             text: item.text,
             source_label: source.label.clone(),
             facet: item.facet,
+            translator: None,
             verified: item.verified,
         });
     }

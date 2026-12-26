@@ -144,6 +144,19 @@ the port.
 | GET | `/static/{*path}` | — | embedded asset, `ETag`, `Cache-Control: public, max-age=31536000, immutable` (URLs carry `?v=<hash>`) |
 | * | fallback | — | themed 404 |
 
+**Languages (CR-006, FR-30).** Every page above except `/healthz` and `/static` also exists under `/id` and `/nl`; the landing pages
+are `/id` and `/nl`. Links, forms, redirects and error pages stay in the language of the address. One more route per language:
+`POST /quiz/language` with `m` and `a` shows the current question again, always as a whole page. The switcher's buttons sit
+outside `#card` and belong to a small form inside it, so they always send the current answers.
+
+- `domain/lang.rs` lists the languages. `domain/translation.rs` puts `data/<lang>/items.toml` over the English items: it can only
+  replace text. `data/<lang>/content.toml` has the full written copy.
+- `web/ui.rs` holds the fixed page texts (`data/ui.toml`, `data/<lang>/ui.toml`); `/about` has one template per language.
+  `web/edition.rs` bundles all of it per language and picks the edition from the path.
+- A missing text, item or placeholder stops the app at startup, and `cargo test` before that.
+- **To add a language:** add it to `Lang`, `translated_files`, `Ui::load`, `prefix` and `about.html`, write the three data files and the
+  about page, and add its banned words to the tests in `content.rs`.
+
 Why POST for answers: no answer history (or age input) lands in browser history or server logs
 as a query string. It is still stateless, since all state is in the form.
 

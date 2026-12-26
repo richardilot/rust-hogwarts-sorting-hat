@@ -94,6 +94,10 @@ Type scale: `clamp()` fluid sizes, with H1 from 2.25 rem (mobile) to 4 rem (desk
 
 ## 4. Screens
 
+**Language switcher (CR-006), every page:** `EN · ID · NL` at the top left, the current one in gold and underlined, 44 px targets. Screen
+readers hear the full name. During the quiz on a phone the question counter needs that corner, so the switcher sits below the
+card. The PDF leaves it out.
+
 ### 4.1 Landing `/`
 - The full hall, with the Hat resting on a stool at the centre, idling. Centred Cinzel H1 in gold foil: "Which House Are You, *Really*?"
 - Subtitle in Cormorant italic: "Forty questions from real personality science. One very

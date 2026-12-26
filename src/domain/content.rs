@@ -137,12 +137,20 @@ impl IntensityCopy {
     }
 }
 
+/// What drives a house's Shadow Side. The same word in every data file; pages translate it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+pub enum ShadowKind {
+    /// Dominance or harm.
+    Dark,
+    /// Fixation.
+    Obsession,
+}
+
 /// One Shadow Side: lore, not measurement (02 §11.7).
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ShadowCopy {
-    /// "Dark" or "Obsession".
-    pub kind: String,
+    pub kind: ShadowKind,
     pub name: String,
     pub anchor: String,
     pub evidence: String,
@@ -186,12 +194,6 @@ impl Content {
             ..
         } = raw;
         let borrowed_courage = take(&mut shadow, "gryffindor_borrowed")?;
-        for shadow in shadow.values().chain([&borrowed_courage]) {
-            ensure(
-                ["Dark", "Obsession"].contains(&&*shadow.kind),
-                format!("content: unknown shadow kind {:?}", shadow.kind),
-            )?;
-        }
 
         let mut house_copy = Vec::with_capacity(HOUSES);
         let mut shadows = Vec::with_capacity(HOUSES);
@@ -323,7 +325,71 @@ fn validate_lines(mode: Mode, lines: &[QuizLine]) -> Result<(), DataError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::domain::Domain;
+    use crate::domain::{Domain, Lang};
+
+    /// Banned words, in the same meaning as the English lists below (CR-006). Parts of words count,
+    /// so "narcis" also finds "narcistisch". In Dutch, "kwaadaardig", "boosaardig" and "slechterik"
+    /// stand for "evil"; in Indonesian "jahat".
+    struct Banned {
+        standard: &'static [&'static str],
+        extended: &'static [&'static str],
+        /// How every Shadow Side story starts: hypothetical, never "you are" (02 §11.7).
+        story_start: &'static str,
+    }
+
+    fn banned(lang: Lang) -> Banned {
+        match lang {
+            Lang::English => Banned {
+                standard: &NEVER_IN_STANDARD,
+                extended: &NEVER_IN_EXTENDED,
+                story_start: "If the dark ever came calling",
+            },
+            Lang::Indonesian => Banned {
+                standard: &[
+                    "psikopat",
+                    "narsis",
+                    "manipul",
+                    "jahat",
+                    "gelap",
+                    "neurotik",
+                    "cemas",
+                    "machiavel",
+                    "darah",
+                ],
+                extended: &["jahat", "darah", "monster", "sakit jiwa", "pelahap maut"],
+                story_start: "Andai kegelapan memanggil",
+            },
+            Lang::Dutch => Banned {
+                standard: &[
+                    "psychopa",
+                    "narcis",
+                    "manipul",
+                    "kwaadaardig",
+                    "boosaardig",
+                    "slechterik",
+                    "duister",
+                    "neurotisch",
+                    "angstig",
+                    "machiavel",
+                    "bloed",
+                ],
+                extended: &[
+                    "kwaadaardig",
+                    "boosaardig",
+                    "slechterik",
+                    "bloed",
+                    "monster",
+                    "ziek",
+                    "dooddoener",
+                ],
+                story_start: "Als het duister je ooit riep",
+            },
+        }
+    }
+
+    fn load(lang: Lang) -> Domain {
+        Domain::load_in(lang).unwrap()
+    }
 
     const CONTENT_TOML: &str = include_str!("../../data/content.toml");
 
@@ -349,7 +415,7 @@ mod tests {
         "you are a death eater",
     ];
     /// Whole words, in lower case.
-    const CHARACTERS: [&str; 34] = [
+    const CHARACTERS: [&str; 43] = [
         "harry",
         "potter",
         "hermione",
@@ -384,6 +450,16 @@ mod tests {
         "helga",
         "rowena",
         "salazar",
+        // Dutch names
+        "hermelien",
+        "griffel",
+        "wemel",
+        "perkamentus",
+        "sneep",
+        "malfidus",
+        "lubbermans",
+        "leeflang",
+        "anderling",
     ];
 
     fn words(text: &str) -> impl Iterator<Item = String> {
@@ -441,10 +517,15 @@ mod tests {
     // NFR-U1
     #[test]
     fn standard_copy_follows_the_tone_rules() {
-        let content = Domain::load().unwrap().content;
+        for lang in Lang::ALL {
+            check_standard_copy(&load(lang).content, banned(lang).standard);
+        }
+    }
+
+    fn check_standard_copy(content: &Content, banned: &[&str]) {
         let (standard, _) = Trait::ALL.split_at(7);
-        let mut texts = link_texts(&content, standard);
-        texts.extend(trait_texts(&content, standard));
+        let mut texts = link_texts(content, standard);
+        texts.extend(trait_texts(content, standard));
         for copy in &content.houses {
             texts.extend([&copy.tagline, &copy.watch_out, &copy.closing].map(String::clone));
             texts.extend(copy.description.iter().chain(&copy.strengths).cloned());
@@ -452,22 +533,27 @@ mod tests {
         }
         texts.extend(content.hat.fallback.iter().cloned());
         texts.extend([&content.hat.hatstall, &content.hat.uniform].map(String::clone));
-        lint(&refs(&texts), &NEVER_IN_STANDARD);
+        lint(&refs(&texts), banned);
     }
 
     // NFR-U1, 02 §11.8
     #[test]
     fn extended_copy_follows_the_tone_rules() {
-        let content = Domain::load().unwrap().content;
+        for lang in Lang::ALL {
+            check_extended_copy(&load(lang).content, &banned(lang));
+        }
+    }
+
+    fn check_extended_copy(content: &Content, banned: &Banned) {
         let (_, dark) = Trait::ALL.split_at(7);
-        let mut texts = link_texts(&content, dark);
-        texts.extend(trait_texts(&content, dark));
+        let mut texts = link_texts(content, dark);
+        texts.extend(trait_texts(content, dark));
         let mut snippets = 0;
         for shadow in content.shadows.iter().chain([&content.borrowed_courage]) {
             texts.extend([&shadow.name, &shadow.anchor, &shadow.evidence].map(String::clone));
             for snippet in [&shadow.faint, &shadow.stirring, &shadow.strong] {
                 // Always hypothetical, never "you are".
-                assert!(snippet.starts_with("If the dark ever came calling"));
+                assert!(snippet.starts_with(banned.story_start));
                 texts.push(snippet.clone());
                 snippets += 1;
             }
@@ -475,14 +561,23 @@ mod tests {
         assert_eq!(snippets, 15);
         let intensity = &content.shadow_intensity;
         texts.extend([&intensity.faint, &intensity.stirring, &intensity.strong].map(String::clone));
-        lint(&refs(&texts), &NEVER_IN_EXTENDED);
+        lint(&refs(&texts), banned.extended);
     }
 
     // FR-28, FR-13: nothing the Hat says before the reveal may hint at a house or a trait.
     #[test]
     fn quiz_lines_are_neutral() {
-        let domain = Domain::load().unwrap();
-        let mut hints: Vec<String> = House::ALL.map(|h| h.name().to_lowercase()).to_vec();
+        for lang in Lang::ALL {
+            check_quiz_lines(&load(lang), banned(lang).standard);
+        }
+    }
+
+    fn check_quiz_lines(domain: &Domain, never: &[&str]) {
+        let mut hints: Vec<String> = House::ALL
+            .iter()
+            .flat_map(|h| [h.name(), domain.house_name(h)])
+            .map(str::to_lowercase)
+            .collect();
         for t in Trait::ALL {
             for name in [
                 &domain.trait_names[t.index()],
@@ -495,7 +590,7 @@ mod tests {
         let banned: Vec<&str> = hints
             .iter()
             .map(String::as_str)
-            .chain(NEVER_IN_STANDARD)
+            .chain(never.iter().copied())
             .collect();
 
         for mode in [Mode::Standard, Mode::Extended] {
@@ -517,7 +612,13 @@ mod tests {
     /// The Hat may not give the house away before it shouts.
     #[test]
     fn the_hats_thoughts_do_not_name_a_house() {
-        let content = Domain::load().unwrap().content;
+        for lang in Lang::ALL {
+            check_thoughts(&load(lang));
+        }
+    }
+
+    fn check_thoughts(domain: &Domain) {
+        let content = &domain.content;
         let hat = &content.hat;
         let links = House::ALL.into_iter().flat_map(|house| {
             let copy = content.house(house);
@@ -530,6 +631,36 @@ mod tests {
         {
             for house in House::ALL {
                 assert!(!line.contains(house.name()), "{line}");
+                assert!(!line.contains(domain.house_name(&house)), "{line}");
+            }
+        }
+    }
+
+    /// CR-006: a translation changes words, never what they rest on or when they appear.
+    #[test]
+    fn translations_match_the_original_in_everything_but_words() {
+        let english = load(Lang::English);
+        for lang in [Lang::Indonesian, Lang::Dutch] {
+            let translated = load(lang);
+            for house in House::ALL {
+                let copies = [&english, &translated].map(|d| d.content.house(house));
+                for t in Trait::ALL {
+                    let [ours, theirs] = copies.map(|copy| copy.link(t));
+                    assert_eq!(ours.is_some(), theirs.is_some());
+                    if let (Some(ours), Some(theirs)) = (ours, theirs) {
+                        assert_eq!(ours.research, theirs.research, "{lang:?} {house:?} {t:?}");
+                        assert_ne!(ours.text, theirs.text, "{lang:?} {house:?} {t:?}");
+                    }
+                }
+                let kinds = [&english, &translated].map(|d| d.content.shadows[house.index()].kind);
+                assert_eq!(kinds[0], kinds[1]);
+            }
+            for mode in [Mode::Standard, Mode::Extended] {
+                for question in 1..=mode.question_count() {
+                    let [ours, theirs] = [&english, &translated]
+                        .map(|d| d.content.quiz_line(mode, question).is_some());
+                    assert_eq!(ours, theirs, "{lang:?} {question}");
+                }
             }
         }
     }
@@ -558,7 +689,7 @@ mod tests {
         assert_rejected("[traits.B]", "[traits.Z]", "B is missing");
         assert_rejected("at = 11", "at = 42", "quiz lines");
         assert_rejected("at = 11", "at = 1", "quiz lines");
-        assert_rejected("kind = \"Dark\"", "kind = \"Grim\"", "shadow kind");
+        assert_rejected("kind = \"Dark\"", "kind = \"Grim\"", "unknown variant");
         assert_rejected("hatstall =", "hatstal =", "content.toml");
         assert_rejected("[shadow.slytherin]", "[shadow.owl]", "slytherin is missing");
     }

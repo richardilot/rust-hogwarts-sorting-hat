@@ -5,10 +5,10 @@
 use askama::Template;
 use askama_web::WebTemplate;
 
-use super::{share_card::ShareCard, svg::Radar};
+use super::{edition::Edition, share_card::ShareCard, svg::Radar};
 use crate::domain::{
-    Domain,
-    content::HouseCopy,
+    Domain, Lang, code,
+    content::{HouseCopy, ShadowKind},
     explain::{Shadow, ShadowIntensity},
     mode::Mode,
     model::{Answers, HOUSES, House, Item, Key, STANDARD_TRAITS, Trait},
@@ -18,6 +18,8 @@ use crate::domain::{
 #[derive(Template, WebTemplate)]
 #[template(path = "result.html")]
 pub struct ResultPage<'a> {
+    ed: &'a Edition,
+    here: String,
     house: House,
     copy: &'a HouseCopy,
     /// Changes the disclaimer, as in `QuizPage`.
@@ -25,7 +27,7 @@ pub struct ResultPage<'a> {
     /// What the Hat mutters before it shouts (04 §4.3).
     thoughts: [&'a str; 3],
     low_effort: bool,
-    hatstall: Option<Hatstall>,
+    hatstall: Option<Hatstall<'a>>,
     matches: Vec<Match>,
     reasons: Vec<Reason<'a>>,
     radar: Radar,
@@ -34,15 +36,17 @@ pub struct ResultPage<'a> {
     second_copy: &'a HouseCopy,
     dark_traits: Option<Vec<TraitRow<'a>>>,
     shadow: Option<ShadowPanel<'a>>,
+    /// How many rows `breakdown` has.
+    statements: usize,
     breakdown: Vec<BreakdownRow<'a>>,
     /// CR-007: the picture to share.
     card: ShareCard<'a>,
 }
 
 /// FR-10: the two houses the Hat could not choose between.
-struct Hatstall {
-    first: &'static str,
-    second: &'static str,
+struct Hatstall<'a> {
+    first: &'a str,
+    second: &'a str,
     wish_granted: bool,
 }
 
@@ -93,10 +97,9 @@ struct BreakdownRow<'a> {
     score: u8,
 }
 
-const INTENSITIES: [&str; 3] = ["Faint", "Stirring", "Strong"];
-
 impl<'a> ResultPage<'a> {
-    pub fn new(domain: &'a Domain, answers: &Answers, profile: &Profile) -> Self {
+    pub fn new(ed: &'a Edition, answers: &Answers, profile: &Profile) -> Self {
+        let domain = &ed.domain;
         let content = &domain.content;
         let house = profile.sorted;
         let [first, runner_up, ..] = profile.ranked;
@@ -105,14 +108,16 @@ impl<'a> ResultPage<'a> {
         let percentiles = profile.traits.map(|score| score.pct);
         let (standard, dark) = Trait::ALL.split_at(STANDARD_TRAITS);
         Self {
+            ed,
+            here: format!("/r/{}", code::encode(answers)),
             house,
             copy: content.house(house),
             extended: profile.mode == Mode::Extended,
             thoughts: thoughts(domain, profile),
             low_effort: profile.low_effort,
             hatstall: profile.hatstall.then(|| Hatstall {
-                first: first.name(),
-                second: runner_up.name(),
+                first: domain.house_name(&first),
+                second: domain.house_name(&runner_up),
                 wish_granted: profile.choice_used,
             }),
             matches: matches(profile),
@@ -122,9 +127,10 @@ impl<'a> ResultPage<'a> {
             second,
             second_copy: content.house(second),
             dark_traits: profile.dark.map(|scores| trait_rows(domain, dark, &scores)),
-            shadow: profile.shadow.map(|shadow| shadow_panel(domain, &shadow)),
+            shadow: profile.shadow.map(|shadow| shadow_panel(ed, &shadow)),
+            statements: profile.mode.item_count(),
             breakdown: breakdown(domain, answers),
-            card: ShareCard::new(domain, profile),
+            card: ShareCard::new(ed, profile),
         }
     }
 }
@@ -225,20 +231,21 @@ fn trait_rows<'a>(
     rows.collect()
 }
 
-fn shadow_panel<'a>(domain: &'a Domain, shadow: &Shadow) -> ShadowPanel<'a> {
-    let copy = domain.content.shadow(shadow);
+fn shadow_panel<'a>(ed: &'a Edition, shadow: &Shadow) -> ShadowPanel<'a> {
+    let content = &ed.domain.content;
+    let copy = content.shadow(shadow);
     ShadowPanel {
-        kind: &copy.kind,
+        kind: match copy.kind {
+            ShadowKind::Dark => &ed.ui.extended.kind_dark,
+            ShadowKind::Obsession => &ed.ui.extended.kind_obsession,
+        },
         name: &copy.name,
         step: match shadow.intensity {
             ShadowIntensity::Faint => 0,
             ShadowIntensity::Stirring => 1,
             ShadowIntensity::Strong => 2,
         },
-        summary: domain
-            .content
-            .shadow_intensity
-            .for_intensity(shadow.intensity),
+        summary: content.shadow_intensity.for_intensity(shadow.intensity),
         text: copy.for_intensity(shadow.intensity),
         anchor: &copy.anchor,
         evidence: &copy.evidence,

@@ -1,7 +1,6 @@
 //! The quiz itself. Stateless: every request carries all answers so far (02 §6, NFR-S1).
 
 use axum::{
-    extract::State,
     http::{HeaderMap, HeaderName},
     response::{IntoResponse, Redirect, Response},
 };
@@ -9,12 +8,12 @@ use serde::Deserialize;
 
 use crate::{
     domain::{
-        Domain,
         code::{self, QuizState},
         mode::Mode,
         model::Choice,
     },
     web::{
+        edition::Edition,
         error::AppError,
         form::StrictForm,
         templates::{Card, QuizPage},
@@ -37,18 +36,18 @@ pub struct AnswerForm {
 }
 
 #[derive(Deserialize)]
-pub struct BackForm {
+pub struct StateForm {
     m: String,
     a: String,
 }
 
 /// Every quiz starts at the age gate.
-pub async fn enter() -> Redirect {
-    Redirect::to("/start")
+pub async fn enter(ed: &'static Edition) -> Redirect {
+    Redirect::to(&ed.path("/start"))
 }
 
 pub async fn answer(
-    State(domain): State<&'static Domain>,
+    ed: &'static Edition,
     headers: HeaderMap,
     StrictForm(form): StrictForm<AnswerForm>,
 ) -> Result<Response, AppError> {
@@ -58,9 +57,9 @@ pub async fn answer(
         (Some(response), None) => {
             state.push(response).map_err(|_| AppError::BadRequest)?;
             let card = if state.is_at_interlude() {
-                Card::interlude(domain, &state)
+                Card::interlude(ed, &state)
             } else {
-                Card::next(domain, &state, None)
+                Card::next(ed, &state, None)
             };
             Ok(show(&headers, card, state.mode()))
         }
@@ -70,32 +69,45 @@ pub async fn answer(
                 .ok_or(AppError::BadRequest)?;
             Ok(redirect(
                 &headers,
-                &format!("/r/{}", code::encode(&answers)),
+                &ed.path(&format!("/r/{}", code::encode(&answers))),
             ))
         }
         // "Continue" on the interlude sends no answer.
-        (None, None) if state.is_at_interlude() => Ok(show(
-            &headers,
-            Card::next(domain, &state, None),
-            state.mode(),
-        )),
+        (None, None) if state.is_at_interlude() => {
+            Ok(show(&headers, Card::next(ed, &state, None), state.mode()))
+        }
         _ => Err(AppError::BadRequest),
     }
 }
 
 /// FR-05: drops the latest answer and shows its question again, with that answer marked.
 pub async fn back(
-    State(domain): State<&'static Domain>,
+    ed: &'static Edition,
     headers: HeaderMap,
-    StrictForm(form): StrictForm<BackForm>,
+    StrictForm(form): StrictForm<StateForm>,
 ) -> Result<Response, AppError> {
     let mut state = parse_state(&form.m, &form.a)?;
     let previous = state.pop().ok_or(AppError::BadRequest)?;
     Ok(show(
         &headers,
-        Card::next(domain, &state, Some(previous)),
+        Card::next(ed, &state, Some(previous)),
         state.mode(),
     ))
+}
+
+/// CR-006: the same question in another language. Always a whole page, because the switcher is
+/// outside the card.
+pub async fn change_language(
+    ed: &'static Edition,
+    StrictForm(form): StrictForm<StateForm>,
+) -> Result<QuizPage<'static>, AppError> {
+    let state = parse_state(&form.m, &form.a)?;
+    let card = if state.is_at_interlude() {
+        Card::interlude(ed, &state)
+    } else {
+        Card::next(ed, &state, None)
+    };
+    Ok(QuizPage::new(card, state.mode()))
 }
 
 fn parse_state(mode: &str, digits: &str) -> Result<QuizState, AppError> {

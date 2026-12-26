@@ -2,15 +2,15 @@
 {% block body_attributes %} data-page="hall"{% endblock %}
 {% block content %}
 <div class="landing">
-  <h1 class="foil">Which House Are You, <em>Really</em>?</h1>
-  <p class="sub">Forty questions from real personality science. One very old hat.</p>
-  <p class="sub small">Answer honestly, and it will find the house that fits you best.</p>
+  <h1 class="foil">{{ ed.ui.landing.title }} <em>{{ ed.ui.landing.title_end }}</em>?</h1>
+  <p class="sub">{{ ed.ui.landing.sub }}</p>
+  <p class="sub small">{{ ed.ui.landing.sub_small }}</p>
   <div class="perch" aria-hidden="true">
     {% include "_hat.html" %}
     <img src="{{ crate::web::assets::asset_url("img/stool.webp") }}" alt="" width="400" height="309">
   </div>
-  <a class="seal" href="/start">{% include "_seal.html" %}<span>Begin the Sorting</span></a>
-  <ul class="chips"><li>6–8 minutes</li><li>No sign-up, nothing stored</li><li>Based on published research</li></ul>
-  <p><a class="link" href="/about">How does this work?</a></p>
+  <a class="seal" href="{{ ed.path("/start") }}">{% include "_seal.html" %}<span>{{ ed.ui.common.begin }}</span></a>
+  <ul class="chips">{% for chip in ed.ui.landing.chips %}<li>{{ chip }}</li>{% endfor %}</ul>
+  <p><a class="link" href="{{ ed.path("/about") }}">{{ ed.ui.common.how }}</a></p>
 </div>
 {% endblock %}

@@ -31,7 +31,7 @@ export function open(section) {
       // Not `toBlob`: after a key press, Chromium can keep that waiting for seven seconds.
       const png = atob(canvas.toDataURL().split(",")[1]);
       const bytes = Uint8Array.from(png, (byte) => byte.charCodeAt());
-      file = new File([bytes], `${card.slug}-${wanted}.png`, { type: "image/png" });
+      file = new File([bytes], `${card.house.toLowerCase()}-${wanted}.png`, { type: "image/png" });
       share.hidden = !navigator.canShare?.({ files: [file] });
       say("ready");
     } catch {
@@ -77,7 +77,6 @@ function read(content, section) {
   const crest = document.importNode(content.querySelector("img"));
   const fonts = [display(9, 700), display(9), text(9), text(9, 600)];
   return {
-    slug,
     crest,
     shade: colour(slug, "--shade"),
     light: colour(slug, "--light"),

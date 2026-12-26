@@ -1,0 +1,136 @@
+# Indonesian translation of data/ui.toml (CR-006).
+
+[common]
+app = "The Witch and Wizard Sorting Hat"
+languages = "Bahasa"
+still = "Tenangkan aula"
+begin = "Mulai Seleksi"
+continue = "Lanjut"
+how = "Bagaimana cara kerjanya?"
+disclaimer = "Seleksi ini hanya untuk hiburan. Pernyataannya berasal dari kumpulan butir kepribadian sungguhan yang berada di domain publik, tetapi ini bukan tes yang sudah divalidasi dan bukan pemeriksaan psikologis atau medis. Asrama tidak membuat siapa pun menjadi baik atau buruk."
+disclaimer_extended = "Seleksi ini hanya untuk hiburan. Pernyataannya berasal dari kumpulan butir kepribadian sungguhan yang sudah dipublikasikan, tetapi ini bukan tes yang sudah divalidasi dan bukan pemeriksaan psikologis atau medis. Asrama tidak membuat siapa pun menjadi baik atau buruk."
+not_used = "Dipertimbangkan, tetapi tidak dipakai."
+unofficial = "Proyek penggemar tidak resmi, tidak berafiliasi dengan atau didukung oleh J.K. Rowling, Warner Bros., maupun mitra mereka."
+
+[landing]
+title = "Kamu Masuk Asrama Mana"
+title_end = "Sebenarnya"
+sub = "Empat puluh pertanyaan dari ilmu kepribadian sungguhan. Satu topi yang sangat tua."
+sub_small = "Jawablah dengan jujur, dan ia akan menemukan asrama yang paling cocok untukmu."
+chips = ["6–8 menit", "Tanpa akun, tanpa penyimpanan data", "Berdasarkan penelitian terpublikasi"]
+
+[gate]
+page_title = "Sebelum kita mulai"
+title = "Sebelum Sang Topi diletakkan di kepalamu…"
+question = "Kapan kamu lahir?"
+invalid = "Sang Topi tidak bisa memahaminya. Pilih bulan dan ketik tahun dalam empat angka."
+month = "Bulan"
+months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+year = "Tahun"
+four_digits = "Empat angka"
+privacy = "Kami hanya memakainya untuk memilih pertanyaanmu. Data ini tidak disimpan di mana pun."
+
+[version]
+title = "Pilih Seleksimu"
+standard = "Seleksi Standar"
+standard_length = "40 pertanyaan · sekitar 7 menit"
+standard_text = "Versi klasik. Tujuh sifat sehari-hari, empat asrama, dan satu topi yang banyak pendapat."
+begin = "Mulai"
+begin_standard = "Mulai Seleksi Standar"
+extended = "Seleksi Diperluas"
+extended_length = "67 pertanyaan · sekitar 12 menit"
+extended_text = "Ditambah sifat ‘gelap’ sehari-hari dan Sisi Bayangan asramamu."
+choose_extended = "Pilih Seleksi Diperluas"
+notice = "Seleksi Diperluas menambahkan 27 pertanyaan dari skala penelitian tentang sifat kepribadian ‘gelap’. Beberapa di antaranya blak-blakan: tentang balas dendam, manipulasi, pengambilan risiko, hukum, dan seks bebas. Jawabanmu tidak disimpan. Kamu juga bisa memilih Seleksi Standar."
+accept = "Saya mengerti — mulai"
+
+[quiz]
+page_title = "Seleksi"
+position = "{n} dari {total}"
+question = "Pertanyaan {n} dari {total}."
+back = "Kembali"
+earlier = ["tadi", " kamu pilih"]
+source = "Sumber:"
+translation = "Terjemahan:"
+
+[result]
+skip = "Lewati"
+lead = "Sang Topi sudah memutuskan. Tempatmu di…"
+squint = "Sang Topi menyipitkan mata. Jawabanmu sangat… seragam. Hasil ini mungkin lebih banyak bercerita tentang jarimu daripada tentang dirimu. Coba lagi, kali ini dengan jujur?"
+matches = "Kecocokanmu dengan setiap asrama"
+low_confidence = "Keyakinan rendah: hampir semua jawabanmu sama."
+hatstall = "Hatstall!"
+hatstall_wish = "Sang Topi ragu antara {first} dan {second}, lalu mempertimbangkan keinginanmu."
+hatstall_no_wish = "Sang Topi ragu antara {first} dan {second}. Akhirnya ia memilih yang sedikit lebih cocok."
+your_house = "(asramamu)"
+strengths = "Yang kamu bawa"
+watch_out = "Satu hal yang perlu kamu jaga"
+why = "Mengapa Sang Topi memilih {house}"
+higher = "Lebih tinggi daripada sekitar {n} % orang"
+lower = "Lebih rendah daripada sekitar {n} % orang"
+everyday = "Sifat sehari-hari (subklinis), bukan diagnosis."
+research = "Penelitian:"
+hypothesis = "Hipotesis rancangan: gagasan kami sendiri, bukan temuan penelitian."
+also = "Mungkin kamu juga mengenali ini"
+welcome = "Selamat datang di {house}"
+profile = "Profil sifatmu"
+chart_title = "Grafik radar dari tujuh sifatmu"
+chart_text = "Makin jauh sebuah sudut dari pusat, makin tinggi skornya. Tabel di samping grafik memuat angka yang sama."
+caption = "Dibandingkan dengan 100 orang pada umumnya. Angka-angka ini perkiraan berdasarkan data berbahasa Inggris."
+out_of_100 = "{n} dari 100"
+second = "Asrama keduamu: {house}"
+breakdown = "Rincian jawaban: {n} pernyataan"
+breakdown_text = "Setuju dengan pernyataan ‘terbalik’ menurunkan sifatnya, jadi skornya dibalik. Skor berkisar dari 1 sampai 5."
+columns = ["Pernyataan", "Sifat", "Arah", "Jawabanmu", "Skor"]
+reversed = "Terbalik"
+direct = "Langsung"
+
+[extended]
+title = "Sifat-sifat gelapmu"
+intro = "Para peneliti menyebut ketiganya Dark Triad. Setiap orang memilikinya sedikit-sedikit. Ini adalah"
+intro_strong = "sifat sehari-hari (subklinis), bukan diagnosis"
+intro_end = ", dan angkanya hanya perkiraan kasar."
+measured = "Diukur dengan terjemahan kami sendiri atas Short Dark Triad (Jones & Paulhus, 2014). Terjemahan ini belum diuji."
+badge = "Cerita, bukan sains"
+shadow = "Sisi Bayangan"
+kind_dark = "Gelap"
+kind_obsession = "Obsesi"
+strength = "Kekuatan bayanganmu"
+intensities = ["Samar", "Bergejolak", "Kuat"]
+basis = "Dasar dari cerita ini"
+never_changes = "Cerita ini tidak pernah mengubah asramamu."
+
+[share]
+title = "Simpan atau bagikan"
+text = "Alamat halaman ini adalah hasilmu. Alamat ini bisa dibuka oleh siapa pun yang kamu kirimi, dan jawabanmu ada di dalamnya. PDF tidak pernah menampilkan alamat itu, dan hanya memuat rincian jawabanmu kalau kamu memilihnya."
+with_answers = "Sertakan jawabanku di PDF"
+pdf = "Simpan sebagai PDF"
+copy = "Salin tautan"
+copied = "Tersalin. Kirim lewat burung hantu, atau dengan cara apa pun yang kamu suka."
+again = "Ulangi"
+
+[card]
+title = "Tunjukkan ke teman-temanmu"
+text = "Buat gambar untuk story atau obrolan. Isinya asramamu, kecocokanmu dengan setiap asrama, yang kamu bawa, dan beberapa kata dari Sang Topi. Jawabanmu, skormu, dan alamat halaman ini tidak ikut."
+make = "Buat gambar"
+shape = "Bentuk"
+story = "Story"
+post = "Postingan"
+preview = "Pratinjau gambarmu"
+share = "Bagikan"
+save = "Simpan gambar"
+ready = "Gambarmu sudah siap."
+saved = "Tersimpan. Sekarang kamu bisa menambahkannya ke obrolan atau story."
+failed = "Itu tidak berhasil. Silakan coba lagi."
+notice = "Proyek penggemar tidak resmi. Untuk hiburan, bukan diagnosis."
+
+[errors]
+home = "Kembali ke pintu masuk"
+bad_request = ["Sang Topi tidak bisa membacanya", "Ada yang teracak dalam perjalanan ke sini."]
+bad_code = ["Kode hasil ini linglung", "Satu atau dua huruf hilang di jalan. Minta lagi tautannya, atau biarkan Sang Topi menyeleksimu dari awal."]
+method = ["Kamu tidak bisa mulai di tengah", "Sang Topi tidak membuat catatan, jadi halaman ini hanya berfungsi selama Seleksi. Mulailah lagi dari pintu masuk."]
+internal = ["Sang Topi kehilangan benang", "Ada yang salah di pihak kami. Silakan coba lagi sebentar lagi."]
+forbidden = ["Burung hantu itu datang dari tempat lain", "Sang Topi hanya menerima jawaban dari halamannya sendiri."]
+not_found = ["Lorong ini tidak ada…", "Tangganya pasti sudah berpindah. Mari kembali ke pintu masuk."]
+too_large = ["Gulungan perkamennya panjang sekali", "Sang Topi hanya perlu jawaban singkat."]
+timeout = ["Sang Topi tertidur menunggu", "Jawabanmu terlalu lama tiba. Silakan kirim lagi."]

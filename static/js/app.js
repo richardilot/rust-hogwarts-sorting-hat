@@ -27,7 +27,7 @@
   // FR-28: the same short reaction after every answer. It never looks at which one (02 §5b).
   const hat = find(".quiz .hat");
   document.addEventListener("htmx:beforeRequest", (event) => {
-    if (!hat || calm() || event.detail.pathInfo.requestPath !== "/quiz/answer") return;
+    if (!hat || calm() || !event.detail.pathInfo.requestPath.endsWith("/quiz/answer")) return;
     hat.classList.remove("considering");
     void hat.offsetWidth; // restarts the animation
     hat.classList.add("considering");
@@ -89,7 +89,7 @@
       field.remove();
       copy.focus();
       if (!copied) await navigator.clipboard.writeText(address);
-      find("#copied").textContent = "Copied. Send it by owl, or any way you like.";
+      find("#copied").textContent = find("#copied").dataset.text;
     });
   }
 })();

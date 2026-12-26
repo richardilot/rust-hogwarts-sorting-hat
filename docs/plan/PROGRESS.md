@@ -9,14 +9,14 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 3 · Release |
-| Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
-| Current checkpoint | 3.6 Owner measurements, release |
-| State | Stage 3 complete. Pull request #4 is ready for the owner to merge |
-| **Next action** | After the owner merges PR #4: record the sign-off in `STATUS.md`, tag the merge commit on `main` as `v1.0.0` and push the tag, delete the merged branch, then start Stage 4 at 4.1 on a new branch from `main` |
+| Stage | CR-006 · Languages, between Stage 3 and Stage 4 (owner's request, 2026-12-27) |
+| Branch | `stage/cr-006-languages`, in the worktree `.claude/worktrees/cr-006`. Its pull request is #5 |
+| Current checkpoint | CR-006 complete; next is 4.1 README |
+| State | Finished; its pull request is waiting for the owner. PR #4 is merged and tagged `v1.0.0` |
+| **Next action** | After the owner merges PR #5 (CR-006): delete `stage/cr-006-languages`, branch `stage/4-docs` from `main`, start 4.1 |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
-| After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
+| Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
 
 ## Checkpoints
 
@@ -48,6 +48,12 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 3.4 Benchmark script & performance report
 - [x] 3.5 Verification & defect fixing
 - [x] 3.6 Owner measurements, release
+
+**CR-006 · Languages**
+- [x] L.1 Page texts in data files; English pages unchanged
+- [x] L.2 Addresses, language switcher, errors in the right language
+- [x] L.3 Indonesian and Dutch texts, content lint per language
+- [x] L.4 Conformance, browser check, documents, close
 
 **Stage 4 · Documentation**
 - [ ] 4.1 README
@@ -102,6 +108,12 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 3.6 | "Save as PDF" opens the browser's print window. No PDF library, and nothing is made on the server | It keeps the stack and the statelessness, and every phone and computer can do it |
 | 3.6 | The PDF page has no margin of its own; the content has padding instead | Browsers print the page's address in the margin, and the address contains every answer |
 | 3.6 | "Copy link" copies a selected text field first and uses the clipboard API only if that fails | The API doesn't exist over plain http, so the button was hidden or broke on a phone in the home network |
+| CR-006 | The language is in the path, and nothing chooses it automatically | No cookies are allowed, and a shared link should show the same page to everybody |
+| CR-006 | The app's name and "Hatstall" stay English in every language | The first is a name, the second a term fans know. The owner renamed the app to "The Witch and Wizard Sorting Hat" on 2026-12-27: `common.app` in the three `ui.toml` files. The project, repo and program keep "Rust Sorting Hat" |
+| CR-006 | The Dutch stem is "Over het algemeen geldt: ik…" | The published Dutch items leave out "ik" and start with the verb, so the sentence stays correct |
+| CR-006 | After a language switch, the mark on an earlier answer is gone. On the version page the switcher leads back to the age gate | Neither page has an address, and the birth month must not be passed on (FR-27) |
+| CR-006 | Errors are now rendered by one middleware | Only there is the language of the address known |
+| CR-006 | Trait names are translated freely, such as "Zorgvuldigheid" and "Kesungguhan" for Conscientiousness | Plain words for readers of 13 and up, instead of the academic terms |
 
 ## Questions for the owner
 
@@ -113,6 +125,8 @@ Collected here and asked together at the end of the stage. Real blockers are the
 | 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
 | 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
 | 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly. **Owner, 2026-12-26: yes, keep them out** |
+| CR-006 | ~~Should the Dutch pages use the Dutch book names of the houses?~~ | **Yes** (owner, 2026-12-27): Griffoendor, Huffelpuf, Ravenklauw, Zwadderich, set in `data/nl/items.toml`. In page code use `Domain::house_name`, not `House::name`, which is always English. CR-007 needs this too |
+| CR-006 | Could a native speaker read both translations, above all the 47 Dutch and 37 Indonesian statements we translated ourselves? | They are labelled as our own and untested |
 
 ## Resume log
 
@@ -124,3 +138,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |
 | 2026-12-25 | Opus 5.6 | 2.1 → 2.7 | Whole stage in one session, in the worktree `.claude/worktrees/stage-2`. |
 | 2026-12-26 | Opus 5.6 | 3.1 → 3.6 | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |
+| 2026-12-27 | Opus 5.6 | L.1 → L.4 | CR-006 in one session, in the worktree `.claude/worktrees/cr-006`. PR #4 was still open, so this is built on `stage/3-release`. |
