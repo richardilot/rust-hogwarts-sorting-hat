@@ -5,6 +5,7 @@
 !askama.toml
 !benches
 !data
+!examples
 !src
 !static
 !templates

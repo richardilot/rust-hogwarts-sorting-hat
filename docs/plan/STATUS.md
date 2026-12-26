@@ -125,6 +125,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | ID | Severity | Req | Description | Fix commit | Status |
 |---|---|---|---|---|---|
 | D-01 | Medium | FR-13 | The source note under a question can name the trait being measured ("VIA character strengths (Valor/Bravery)", "HEXACO Honesty-Humility scales"), which could influence the answer. Fix the labels in `data/items.toml` in checkpoint 2.1. | the commit titled `2.1:` | fixed 2026-12-25; `no_question_page_names_a_trait` guards it |
+| D-02 | Major | FR-18, 3.2 | The container image stopped building after 3.3, because `Cargo.toml` names an example that the build could not see. Found by building it again at the end of 3.5. | the commit titled `3.5: fix the container build` | fixed 2026-12-26; CI now builds the image and tests the container |
 
 ## Session log
 
@@ -138,4 +139,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-24 | Opus 5.6 | Plan change | CR-001 / ADR-004: living Hat and hall added to documents 01–06, `PROGRESS.md` and `CLAUDE.md`. No code changed. |
 | 2026-12-25 | Opus 5.6 | Mock-up and plan change | Clickable mock-up of the hall, one question, the Hat's states and all four reveals, with its art sources. CR-003 / ADR-005 added to documents 00, 01, 03, 04, 05, `PROGRESS.md` and `CLAUDE.md`. Defect D-01 found and logged. No app code changed. |
 | 2026-12-26 | Opus 5.6 | Stage 2 | Checkpoints 2.1–2.7. Written content with a lint test, full result pages, about and error pages, and the mock-up's look on every page. D-01 fixed. The missing SD3 review citation is completed. No deviations from the requirements; one content question for the owner is in `PROGRESS.md`. |
-| 2026-12-26 | Opus 5.6 | Stage 3 | Checkpoints 3.1–3.5. Request timeout, `--healthcheck`, container image, conformance suite, benchmark script with a trial run, traceability matrix filled in. No defects found against a **M** requirement; compression was changed because memory under load came too close to its limit. FR-19 (priority C) is deferred. Open: 3.6, with the owner. |
+| 2026-12-26 | Opus 5.6 | Stage 3 | Checkpoints 3.1–3.5. Request timeout, `--healthcheck`, container image, conformance suite, benchmark script with a trial run, traceability matrix filled in. One defect (D-02) found and fixed; compression was changed because memory under load came too close to its limit. FR-19 (priority C) is deferred. Open: 3.6, with the owner. |

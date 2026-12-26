@@ -3,7 +3,9 @@
 FROM rust:1-bookworm AS build
 WORKDIR /app
 COPY Cargo.toml Cargo.lock askama.toml ./
+# Cargo.toml names the benchmark and the example, so Cargo wants to see them.
 COPY benches benches
+COPY examples examples
 COPY data data
 COPY static static
 COPY templates templates
