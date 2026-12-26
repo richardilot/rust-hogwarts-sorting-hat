@@ -8,13 +8,13 @@ branch and folder. Everything a session needs to start or resume is in this file
 | Field | Value |
 |---|---|
 | Branch | `stage/cr-007-share-card`, in the worktree `.claude/worktrees/cr-007`. Built on `stage/3-release` |
-| Current checkpoint | W.2 |
-| State | The card's text is in the page, hidden, with privacy tests |
-| **Next action** | W.2: write `static/js/share-card.js` (draws the `<template>` of `_share_card.html`), then load it from `app.js` |
+| Current checkpoint | W.3 |
+| State | Both pictures work for all houses. Buttons are written, not yet verified |
+| **Next action** | W.3: check the buttons in headless Edge: keyboard, names, a stubbed share window, saving over plain http, requests |
 | Failing or unfinished | nothing |
 
 - [x] W.1 Card content, with privacy tests
-- [ ] W.2 The picture, story and post size
+- [x] W.2 The picture, story and post size
 - [ ] W.3 Share and save buttons
 - [ ] W.4 Join with CR-006, translations, documents, close
 
@@ -117,3 +117,7 @@ Indonesian run longer. Copy SC-1 to SC-8 into 01 (new FR), 03, 04 and 06; add th
 | W.1 | `ShareCard` renders its own template, and `result.html` prints it with one line instead of an `include` | An included template can read every field of the result page. This one can't reach a trait or a score, even by accident |
 | W.1 | The low-confidence note and the Hatstall note are not on the card | SC-3 names the first; SC-2 doesn't list the second |
 | W.1 | The privacy test also covers an all-dark Slytherin and 400 pseudo-random answer sets, and allows no number besides the four matches | A score or percentile then can't hide under any wording |
+| W.2 | A third small script, `share-card-button.js` (0.4 KB), shows the section and loads the drawing script on request. `app.js` is unchanged | `app.js` is already at 2.0 KB of its 2 KB, and CR-006 is changing it |
+| W.2 | The preview is the canvas itself, not an `<img>` | The CSP doesn't allow `blob:` pictures, and it stays as it is |
+| W.2 | Stars only around the crest; numbers in Cinzel | Behind the text, stars looked like stray full stops, and Cormorant's 0 looks like an "o" |
+| W.2 | No English text needed a dropped reason. The smallest text is 30 px | Longest texts of all houses, both sizes. PNGs are 1.1 to 1.5 MB |

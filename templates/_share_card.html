@@ -1,8 +1,8 @@
-<section class="share card-maker" data-card-script="{{ crate::web::assets::asset_url("js/share-card.js") }}" hidden>
+<section class="share card-maker" hidden>
   <link rel="stylesheet" href="{{ crate::web::assets::asset_url("css/share-card.css") }}">
   <h2>Show your friends</h2>
   <p>Make a picture for a story or a chat. It shows your house, your match with each house and a few words from the Hat. Your answers, your scores and this page's address stay out of it.</p>
-  <p class="actions"><button class="ghost" type="button" data-make-card>Make a picture</button></p>
+  <p class="actions"><button class="ghost" type="button" data-make-card="{{ crate::web::assets::asset_url("js/share-card.js") }}">Make a picture</button></p>
   <div class="card-panel" hidden>
     <fieldset>
       <legend>Shape</legend>
@@ -31,4 +31,5 @@
     <p><span>{{ welcome.0 }}</span>{{ welcome.1 }}</p>
     <footer>An unofficial fan project. For fun, not a diagnosis.</footer>
   </template>
+  <script src="{{ crate::web::assets::asset_url("js/share-card-button.js") }}" defer></script>
 </section>

@@ -247,7 +247,7 @@ mod tests {
         }
     }
 
-    // SC-6: `app.js` shows the section, so without JavaScript it stays hidden.
+    // SC-6: a script shows the section, so without JavaScript it stays hidden.
     #[test]
     fn the_section_starts_hidden() {
         let domain = domain();

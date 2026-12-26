@@ -1,1 +1,7 @@
-/* The wizard card (CR-007). */
+/* The wizard card (CR-007). The picture itself is drawn by share-card.js. */
+.card-panel { margin-top: 1.25rem; }
+.card-panel fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; }
+.card-panel legend { margin: 0 auto; padding: 0; font: 600 1.0625rem/1.1 var(--label); }
+.card-panel .option input { border-radius: 50%; }
+.card-panel .option input:checked::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--gold-400); }
+.card-panel canvas { display: block; width: min(100%, 18rem); height: auto; margin: 1rem auto 0; border-radius: 4px; box-shadow: 0 12px 28px rgb(0 0 0/.6); }
