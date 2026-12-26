@@ -10,7 +10,7 @@ question; adults 18+ may opt in to an Extended version with 27 more Short Dark T
 a neutral self-declared age gate, a scoring engine, a themed result page with explanations, a science/about page,
 and performance benchmarks.
 
-**Out of scope (v1):** accounts, databases, storing answers server-side, analytics, i18n,
+**Out of scope (v1):** accounts, databases, storing answers server-side, analytics,
 an admin panel, multiplayer or house leaderboards, a native mobile app, sound or a spoken Hat voice.
 
 ## 2. Users
@@ -54,6 +54,7 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 | FR-27 | M | **Age data handling:** birth month and year are used only inside `POST /start` and never stored, logged, echoed into URLs, hidden fields or result codes (02 §11.1). |
 | FR-28 | M | **Living Hat:** an animated Hat (the one in the mock-up, CR-003) is present on the landing page, on every quiz screen and at the reveal. It idles (breathes, blinks, shifts its folds) and gives a short "considering" reaction each time an answer is submitted. Before the reveal, everything it does or says depends **only on the item position and mode, never on the answer** (02 §5b). It gives its verdict at the reveal, from the real scores. |
 | FR-29 | M | **The hall:** every page is set in an original candlelit hall with tall windows, long tables and rows of robed students seen from behind. At the reveal the crowd rises and cheers in the sorted house's colours. The celebration is the same size for every house. |
+| FR-30 | M | **Languages (CR-006):** every page exists in English, Indonesian and Dutch, with a switcher on each page. English addresses have no prefix; the others start with `/id` and `/nl`. A result code gives the same result in every language. Switching during the quiz keeps all answers. The note under a question names the translator, and says so when the translation is our own. No cookie, and no automatic choice by browser language. |
 
 ## 4. Non-functional requirements
 
@@ -98,7 +99,7 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 |---|---|
 | C-01 | Language: **Rust (edition 2024)**, stable toolchain ≥ 1.88 (needed by askama 0.16). |
 | C-02 | Stack is fixed: **axum 0.8 + askama 0.16 (+ askama_web) + HTMX 2.0.x + tower-http**. A design spike on 2026-11-30 proved these compile together (3.9 MB release binary). |
-| C-03 | Item texts are used **verbatim** from published instruments: IPIP (public domain) for Standard, SD3 (research use with attribution) for Extended. No invented "personality" items in scored scales. |
+| C-03 | Item texts are used **verbatim** from published instruments: IPIP (public domain) for Standard, SD3 (research use with attribution) for Extended. No invented "personality" items in scored scales. Translations (CR-006) use published wording verbatim where we found it; every other translated statement is labelled as our own. |
 | C-06 | **Release blockers before any public deployment:** RB-1 SD3 authors' permission; RB-2 review of the age gate against UU PDP / COPPA by someone qualified (see `STATUS.md`). |
 | C-04 | IP guardrails in `00-overview.md` §6. |
 | C-05 | Development happens in Claude sessions in staged chunks (`05-stages.md`). A stage may span several sessions, so work must be saved at every checkpoint and be resumable from the repo alone (05 §2). |

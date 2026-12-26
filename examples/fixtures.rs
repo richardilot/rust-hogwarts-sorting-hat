@@ -6,7 +6,7 @@
 use std::{error::Error, fs, path::PathBuf};
 
 use rust_sorting_hat::domain::{
-    Domain, age, code,
+    Domain, Lang, age, code,
     explain::ShadowIntensity,
     mode::Mode,
     model::{Answers, Choice, House, Item, Trait},
@@ -31,12 +31,13 @@ fn folder() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("conformance/fixtures")
 }
 
-fn fixtures(domain: &Domain) -> [(&'static str, String); 4] {
+fn fixtures(domain: &Domain) -> [(&'static str, String); 5] {
     [
         ("results.json", results(domain)),
         ("invalid-codes.json", invalid_codes()),
         ("quiz.json", quiz(domain)),
         ("age.json", ages()),
+        ("languages.json", languages()),
     ]
     .map(|(name, value)| (name, format!("{value:#}\n")))
 }
@@ -225,6 +226,28 @@ fn quiz(domain: &Domain) -> Value {
         "standard": { "labels": domain.standard_scale.labels, "items": list(&domain.items) },
         "dark": { "labels": domain.dark_scale.labels, "items": list(&domain.dark_items) },
     })
+}
+
+/// The same as `quiz.json` in the other languages, plus the names that a result page shows (CR-006).
+fn languages() -> Value {
+    let others = Lang::ALL.into_iter().filter(|&lang| lang != Lang::English);
+    let entries = others.map(|lang| {
+        let domain = Domain::load_in(lang).expect("the translations are valid");
+        let list = |items: &[Item]| -> Value {
+            items
+                .iter()
+                .map(|item| json!({ "text": item.text, "translator": item.translator }))
+                .collect()
+        };
+        let entry = json!({
+            "stem": domain.stem,
+            "traits": domain.trait_names,
+            "standard": { "labels": domain.standard_scale.labels, "items": list(&domain.items) },
+            "dark": { "labels": domain.dark_scale.labels, "items": list(&domain.dark_items) },
+        });
+        (lang.code().to_owned(), entry)
+    });
+    Value::Object(entries.collect())
 }
 
 // ── The age rule ────────────────────────────────────────────────────────────────────────────────

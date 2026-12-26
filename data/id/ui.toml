@@ -3,7 +3,7 @@
 [common]
 app = "The Rust Sorting Hat"
 languages = "Bahasa"
-still = "Hentikan gerak aula"
+still = "Tenangkan aula"
 begin = "Mulai Seleksi"
 continue = "Lanjut"
 how = "Bagaimana cara kerjanya?"

@@ -114,3 +114,64 @@ impl Translation {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::domain::Lang;
+
+    const DUTCH: &str = include_str!("../../data/nl/items.toml");
+
+    // C-03: our own wording must never pass for a published translation.
+    #[test]
+    fn every_translated_item_names_its_translator() {
+        for (lang, published) in [(Lang::Indonesian, 30), (Lang::Dutch, 20)] {
+            let domain = Domain::load_in(lang).unwrap();
+            let own = &domain.dark_items[0].translator;
+            let by_us = |item: &&Item| item.translator == *own;
+            assert!(own.is_some());
+            assert_eq!(domain.dark_items.iter().filter(by_us).count(), 27);
+            assert_eq!(domain.items.iter().filter(by_us).count(), 40 - published);
+        }
+        let english = Domain::load().unwrap();
+        assert!(english.items.iter().all(|item| item.translator.is_none()));
+    }
+
+    #[test]
+    fn a_translation_keeps_the_order_the_keys_and_the_scoring() {
+        let english = Domain::load().unwrap();
+        for lang in Lang::ALL {
+            let domain = Domain::load_in(lang).unwrap();
+            let shape = |domain: &Domain| -> Vec<_> {
+                let items = domain.items.iter().chain(&domain.dark_items);
+                items
+                    .map(|item| (item.id.clone(), item.measures, item.key))
+                    .collect()
+            };
+            assert_eq!(shape(&domain), shape(&english));
+            assert_eq!(domain.standard.weights, english.standard.weights);
+            assert_eq!(domain.extended.offsets, english.extended.offsets);
+        }
+    }
+
+    #[track_caller]
+    fn assert_rejected(from: &str, to: &str, expected: &str) {
+        assert!(DUTCH.contains(from));
+        let translation: Translation = toml::from_str(&DUTCH.replacen(from, to, 1)).unwrap();
+        let error = translation.apply(&mut Domain::load().unwrap()).unwrap_err();
+        assert!(error.to_string().contains(expected), "{error}");
+    }
+
+    #[test]
+    fn an_incomplete_translation_is_rejected() {
+        assert_rejected("E1 =", "E9 =", "item E1 is missing");
+        assert_rejected("by = \"mini\"", "by = \"owl\"", "no translator");
+        assert_rejected("B = \"Moed\"", "Z = \"Moed\"", "trait B has no name");
+        assert_rejected("Modesty =", "Pride =", "facet Modesty is missing");
+        assert_rejected(
+            "[items]",
+            "[items]\nX1 = { by = \"own\", text = \"?\" }",
+            "unknown item",
+        );
+    }
+}

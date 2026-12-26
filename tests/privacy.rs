@@ -57,6 +57,10 @@ async fn logs_never_contain_a_birth_month_or_answers() {
         post("/start", body).await;
         post_htmx("/start", body).await;
     }
+    // The other languages have their own routes (CR-006).
+    post("/nl/start", "bm=11&by=1987").await;
+    post("/id/start", "bm=13&by=1987").await;
+    post("/nl/quiz/language", "m=s&a=5432154321").await;
     get("/start?bm=11&by=1987").await;
     get("/nowhere?bm=11&by=1987").await;
 
