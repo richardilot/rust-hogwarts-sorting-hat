@@ -11,7 +11,8 @@ use super::{
     lang::Lang,
     mode::Mode,
     model::{
-        Choice, DARK_ITEMS, HOUSES, Item, Key, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS, Trait,
+        Choice, DARK_ITEMS, HOUSES, House, Item, Key, STANDARD_ITEMS, STANDARD_TRAITS, TRAITS,
+        Trait,
     },
     stats,
     translation::Translation,
@@ -246,6 +247,8 @@ pub struct Domain {
     pub hat_question: HatQuestion,
     pub interlude: Interlude,
     pub trait_names: [String; TRAITS],
+    /// Dutch readers know the houses by other names (CR-006). In `House` order.
+    pub(super) house_names: [String; HOUSES],
     pub tuning: Tuning,
     pub shadow: ShadowRules,
     pub standard: ModeScoring,
@@ -254,6 +257,11 @@ pub struct Domain {
 }
 
 impl Domain {
+    /// The house's name in this language. `House::name` is always the English one.
+    pub fn house_name(&self, house: &House) -> &str {
+        &self.house_names[house.index()]
+    }
+
     /// Loads and validates the embedded data files, in English.
     pub fn load() -> Result<Self, DataError> {
         Self::from_toml(ITEMS_TOML, SCORING_TOML, CONTENT_TOML)
@@ -360,6 +368,7 @@ impl Domain {
                 text: raw.dark.interlude_text,
             },
             trait_names,
+            house_names: House::ALL.map(|house| house.name().to_owned()),
             tuning: scoring.tuning,
             shadow: scoring.extended.shadow,
             standard,

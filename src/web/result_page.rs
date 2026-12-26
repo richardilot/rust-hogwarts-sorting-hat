@@ -27,7 +27,7 @@ pub struct ResultPage<'a> {
     /// What the Hat mutters before it shouts (04 §4.3).
     thoughts: [&'a str; 3],
     low_effort: bool,
-    hatstall: Option<Hatstall>,
+    hatstall: Option<Hatstall<'a>>,
     matches: Vec<Match>,
     reasons: Vec<Reason<'a>>,
     radar: Radar,
@@ -42,9 +42,9 @@ pub struct ResultPage<'a> {
 }
 
 /// FR-10: the two houses the Hat could not choose between.
-struct Hatstall {
-    first: &'static str,
-    second: &'static str,
+struct Hatstall<'a> {
+    first: &'a str,
+    second: &'a str,
     wish_granted: bool,
 }
 
@@ -114,8 +114,8 @@ impl<'a> ResultPage<'a> {
             thoughts: thoughts(domain, profile),
             low_effort: profile.low_effort,
             hatstall: profile.hatstall.then(|| Hatstall {
-                first: first.name(),
-                second: runner_up.name(),
+                first: domain.house_name(&first),
+                second: domain.house_name(&runner_up),
                 wish_granted: profile.choice_used,
             }),
             matches: matches(profile),

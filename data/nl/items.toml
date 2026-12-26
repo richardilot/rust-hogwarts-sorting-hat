@@ -18,6 +18,13 @@ mini = "Blanken, Dekker & Van Someren"
 neo = "Blanken, Dekker & Van Someren"
 own = "van onszelf, niet getoetst"
 
+# The names in the Dutch books (owner, 2026-12-27).
+[houses]
+gryffindor = "Griffoendor"
+hufflepuff = "Huffelpuf"
+ravenclaw = "Ravenklauw"
+slytherin = "Zwadderich"
+
 [traits]
 E = "Extraversie"
 A = "Vriendelijkheid"

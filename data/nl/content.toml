@@ -4,7 +4,7 @@
 [houses.gryffindor]
 tagline = "Als eerste door de deur, en dan de deur openhouden voor jou."
 description = [
-  "Gryffindor is de afdeling voor mensen die iets doen. Niet omdat ze geen angst kennen, maar omdat iets anders zwaarder weegt dan die angst. Als iedereen wacht tot iemand iets zegt, heeft een Gryffindor het meestal al gezegd.",
+  "Griffoendor is de afdeling voor mensen die iets doen. Niet omdat ze geen angst kennen, maar omdat iets anders zwaarder weegt dan die angst. Als iedereen wacht tot iemand iets zegt, heeft een Griffoendor het meestal al gezegd.",
   "Het is een luidruchtige, warme en gulle plek. Mensen juichen hier hard, ruziën hard en vergeven snel, en niemand hoeft iets moeilijks alleen te doen.",
 ]
 strengths = ["Je stapt naar voren terwijl anderen nog twijfelen", "Je zegt wat er gezegd moet worden", "Je maakt de mensen om je heen een beetje dapperder"]
@@ -23,13 +23,13 @@ research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
 text = "Je blijft rustig als een plan omvalt, en juist dan is een dappere vriend het hardst nodig."
 hat = "Vaste handen. Al beefde de vloer, dan vroeg jij wie het nog meer voelde."
 [houses.gryffindor.links.B]
-text = "Je doet het terwijl je knieën nog knikken. Dat is precies wat moed is, en Gryffindor kent niets mooiers."
+text = "Je doet het terwijl je knieën nog knikken. Dat is precies wat moed is, en Griffoendor kent niets mooiers."
 hat = "Hmm. Je hoort een vreemd geluid en loopt ernaartoe."
 
 [houses.hufflepuff]
 tagline = "Bewust aardig, en daar juist sterk door."
 description = [
-  "Hufflepuff is de afdeling voor mensen die er zijn. Ze onthouden je naam, houden een stoel voor je vrij en weten nog waar je vorige week over inzat. Van buiten lijkt dat vanzelf te gaan. Het is een keuze, elke dag opnieuw.",
+  "Huffelpuf is de afdeling voor mensen die er zijn. Ze onthouden je naam, houden een stoel voor je vrij en weten nog waar je vorige week over inzat. Van buiten lijkt dat vanzelf te gaan. Het is een keuze, elke dag opnieuw.",
   "Eerlijk delen telt hier, en hard werken waar niemand voor klapt ook. Zoek je mensen die er nog zijn als het feest voorbij is? Dan zitten ze hier.",
 ]
 strengths = ["Je maakt plaats voor anderen", "Je houdt je woord, ook als niemand kijkt", "Je blijft tot het werk af is"]
@@ -41,7 +41,7 @@ also = [
   "Je wint liever samen dan dat je in je eentje schittert.",
 ]
 [houses.hufflepuff.links.A]
-text = "Je merkt hoe mensen zich voelen en je doet er iets mee. Daar is Hufflepuff van gemaakt."
+text = "Je merkt hoe mensen zich voelen en je doet er iets mee. Daar is Huffelpuf van gemaakt."
 hat = "Ah. Jij zag die stille aan het eind van de bank."
 research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
 [houses.hufflepuff.links.C]
@@ -60,7 +60,7 @@ research = "Baran et al. 2025"
 [houses.ravenclaw]
 tagline = "Nieuwsgierig genoeg om te verdwalen, slim genoeg om de kaart te tekenen."
 description = [
-  "Ravenclaw is de afdeling voor mensen die een goede vraag niet met rust kunnen laten. Ze lezen de voetnoten. Ze vragen één keer vaker ‘maar waarom?’ dan strikt beleefd is, en ze zijn verrukt als het antwoord vreemd blijkt te zijn.",
+  "Ravenklauw is de afdeling voor mensen die een goede vraag niet met rust kunnen laten. Ze lezen de voetnoten. Ze vragen één keer vaker ‘maar waarom?’ dan strikt beleefd is, en ze zijn verrukt als het antwoord vreemd blijkt te zijn.",
   "Je hebt geen tienen nodig om hier te horen. Wel een hoofd dat graag speelt. Rare ideeën krijgen hier een eerlijke kans, en ongelijk hebben is gewoon de eerste versie van gelijk hebben.",
 ]
 strengths = ["Je volgt een vraag tot op de bodem", "Je ziet patronen waar anderen langslopen", "Je laat vreemde ideeën mogelijk klinken"]
@@ -75,15 +75,15 @@ also = [
 text = "Je legt je ideeën op volgorde, dus ze zijn er nog als je ze nodig hebt."
 hat = "En netjes op de plank gezet. Grotendeels."
 [houses.ravenclaw.links.O]
-text = "Je jaagt op ideeën omdat het leuk is, niet omdat het moet. Bij Ravenclaw heet dat een geslaagde avond."
+text = "Je jaagt op ideeën omdat het leuk is, niet omdat het moet. Bij Ravenklauw heet dat een geslaagde avond."
 hat = "Lieve help, wat is het hier druk. Is dat een bibliotheek?"
 research = "Jakob et al. 2019"
 
 [houses.slytherin]
 tagline = "Het oog op de top, en een plan voor het weer."
 description = [
-  "Slytherin is de afdeling voor mensen die iets willen, en eerlijk genoeg tegen zichzelf zijn om dat toe te geven. Ze kijken drie stappen vooruit, merken uit welke hoek de wind waait en gaan door als anderen er al mee ophouden.",
-  "Ambitie is hier geen vies woord. Slytherins zorgen fel voor hun eigen mensen, en wie het verst komt, weet dat een top maar saai is zonder goed gezelschap.",
+  "Zwadderich is de afdeling voor mensen die iets willen, en eerlijk genoeg tegen zichzelf zijn om dat toe te geven. Ze kijken drie stappen vooruit, merken uit welke hoek de wind waait en gaan door als anderen er al mee ophouden.",
+  "Ambitie is hier geen vies woord. Bij Zwadderich zorgen ze fel voor hun eigen mensen, en wie het verst komt, weet dat een top maar saai is zonder goed gezelschap.",
 ]
 strengths = ["Je weet wat je wilt", "Je denkt een paar zetten vooruit", "Je houdt je hoofd koel als het erop aankomt"]
 watch_out = "Je weet wat je wilt en je gaat ervoor. Zorg wel dat de mensen met wie je klimt aan jouw kant blijven."
@@ -101,7 +101,7 @@ text = "Je praat niet mee om de lieve vrede te bewaren. Mensen weten altijd dat 
 hat = "Jij knikt niet mee om aardig te zijn, hè? Verfrissend."
 research = "Lee & Ashton 2005"
 [houses.slytherin.links.H]
-text = "Je weet wat je waard bent en je verstopt het niet. Slytherin houdt van mensen die hoog mikken en dat ook zeggen."
+text = "Je weet wat je waard bent en je verstopt het niet. Zwadderich houdt van mensen die hoog mikken en dat ook zeggen."
 hat = "Je weet wat je wilt, en je krijgt er geen kleur van."
 research = "Baran et al. 2025"
 [houses.slytherin.links.B]
@@ -110,15 +110,15 @@ hat = "Koel onder druk. Ik voelde amper een rimpeling."
 research = "Baran et al. 2025"
 # Extended mode only
 [houses.slytherin.links.M]
-text = "Je denkt een paar zetten vooruit en kiest je moment. Slytherin heeft altijd wel tijd gehad voor een strateeg."
+text = "Je denkt een paar zetten vooruit en kiest je moment. Zwadderich heeft altijd wel tijd gehad voor een strateeg."
 hat = "O, een plan. En een plan achter het plan."
 research = "Crysel et al. 2015; Baran et al. 2025"
 [houses.slytherin.links.N]
-text = "Je verwacht dat je opvalt, en je geniet ervan als dat gebeurt. Bij Slytherin kan die honger ergens heen."
+text = "Je verwacht dat je opvalt, en je geniet ervan als dat gebeurt. Bij Zwadderich kan die honger ergens heen."
 hat = "Je vroeg je al af wanneer ik aan jou toekwam. Groot gelijk."
 research = "Crysel et al. 2015; Baran et al. 2025"
 [houses.slytherin.links.P]
-text = "Je bent snel, je schrikt niet gauw en je speelt om een hoge inzet. Slytherin stuurt zoiets zelden weg."
+text = "Je bent snel, je schrikt niet gauw en je speelt om een hoge inzet. Zwadderich stuurt zoiets zelden weg."
 hat = "Van risico ga jij grijnzen. Dat voel ik hierboven."
 research = "Crysel et al. 2015; Baran et al. 2025"
 
@@ -239,7 +239,7 @@ strong = "Als het duister je ooit riep, zou het je roem beloven, en jij hing al 
 [shadow.gryffindor_borrowed]
 kind = "Dark"
 name = "De Geleende Moed"
-anchor = "Ingedeeld bij Gryffindor met een score voor Moed onder het gemiddelde."
+anchor = "Ingedeeld bij Griffoendor met een score voor Moed onder het gemiddelde."
 evidence = "Ontwerphypothese. Geen enkel onderzoek heeft dit verband getoetst."
 faint = "Als het duister je ooit riep, zou het je een veilig plekje bieden, vlak achter de sterkste persoon in de kamer. Jij zou beleefd bedanken en je vrienden gaan zoeken."
 stirring = "Als het duister je ooit riep, zou het fluisteren dat je nooit meer bang hoeft te zijn, zolang je maar dicht bij iemand staat die ontzag inboezemt. Het zou verleidelijk zijn. Tot je merkte hoe klein je je voelt in andermans schaduw."
@@ -249,7 +249,7 @@ strong = "Als het duister je ooit riep, zou het je zijn moed lenen, en misschien
 kind = "Obsession"
 name = "Blinde Trouw"
 anchor = "Hoge Vriendelijkheid en Zorgvuldigheid."
-evidence = "Zwakke steun: Jakob et al. (2019) vonden een verband tussen Hufflepuff en waarde hechten aan traditie en conformiteit. De rest is een ontwerphypothese."
+evidence = "Zwakke steun: Jakob et al. (2019) vonden een verband tussen Huffelpuf en waarde hechten aan traditie en conformiteit. De rest is een ontwerphypothese."
 faint = "Als het duister je ooit riep, zou het zich moeten verkleden als een vriend in nood. Zelfs dan zou je vragen of het sorry wil zeggen tegen de mensen die het pijn deed, en daarmee was het klaar."
 stirring = "Als het duister je ooit riep, zou het je niet vragen om wreed te zijn. Het zou je vragen om trouw te zijn. Je zou uit vriendelijkheid net iets te lang blijven, tot je zag wie ervoor betaalde."
 strong = "Als het duister je ooit riep, zou het komen als iemand die je op handen draagt, met één klein verzoek, en dan nog een. Je zou je kring koste wat kost beschermen en nooit de rekening optellen. De Hoed zou je vragen wat van die trouw te bewaren voor wat juist is."
@@ -267,7 +267,7 @@ strong = "Als het duister je ooit riep, hoefde het je niet te verleiden. Het hoe
 kind = "Dark"
 name = "Heerschappij"
 anchor = "Hoog Machiavellisme en Narcisme, met een lage Eerlijkheid-bescheidenheid."
-evidence = "Het verband tussen deze eigenschappen en Slytherin wordt door onderzoek gesteund (Crysel et al. 2015; Baran et al. 2025). Het verhaal is verzonnen."
+evidence = "Het verband tussen deze eigenschappen en Zwadderich wordt door onderzoek gesteund (Crysel et al. 2015; Baran et al. 2025). Het verhaal is verzonnen."
 faint = "Als het duister je ooit riep, zou het je een kroon aanbieden. Je zou naar de prijs kijken, en naar het gezelschap, en besluiten dat je ook zonder prima kunt klimmen."
 stirring = "Als het duister je ooit riep, zou het jouw taal spreken: een plek vlak bij de top, en een lange lijst van mensen die ooit aan je twijfelden. Je zou er langer over nadenken dan je wilt toegeven. Dan zou je merken dat niemand aan die tafel ooit weg mag."
 strong = "Als het duister je ooit riep, zat jij al in de goede stoel. Macht, en een honger naar superioriteit die zichzelf ambitie noemt: je zou die afspraak uit je hoofd kennen. De Hoed zou alleen vragen wie er nog naast je staat als je gewonnen hebt."

@@ -16,6 +16,13 @@ scale = ["Sangat tidak sesuai", "Agak tidak sesuai", "Di antara keduanya", "Agak
 akhtar = "Hanif Akhtar"
 own = "dari kami, belum diuji"
 
+# The same names as in English.
+[houses]
+gryffindor = "Gryffindor"
+hufflepuff = "Hufflepuff"
+ravenclaw = "Ravenclaw"
+slytherin = "Slytherin"
+
 [traits]
 E = "Ekstraversi"
 A = "Keramahan"

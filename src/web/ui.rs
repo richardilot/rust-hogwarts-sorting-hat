@@ -4,7 +4,7 @@ use std::fmt::Display;
 
 use serde::Deserialize;
 
-use crate::domain::{DataError, Lang, model::House};
+use crate::domain::{DataError, Lang};
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -250,16 +250,16 @@ impl ResultText {
         }
     }
 
-    pub fn why(&self, house: &House) -> String {
-        fill(&self.why, &[("{house}", &house.name())])
+    pub fn why(&self, house: &str) -> String {
+        fill(&self.why, &[("{house}", &house)])
     }
 
-    pub fn welcome(&self, house: &House) -> String {
-        fill(&self.welcome, &[("{house}", &house.name())])
+    pub fn welcome(&self, house: &str) -> String {
+        fill(&self.welcome, &[("{house}", &house)])
     }
 
-    pub fn second(&self, house: &House) -> String {
-        fill(&self.second, &[("{house}", &house.name())])
+    pub fn second(&self, house: &str) -> String {
+        fill(&self.second, &[("{house}", &house)])
     }
 
     pub fn out_of_100(&self, percentile: &u8) -> String {

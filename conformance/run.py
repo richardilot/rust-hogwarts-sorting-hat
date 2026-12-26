@@ -501,6 +501,8 @@ def a_result_has_the_same_numbers_in_every_language(server):
         for lang, texts in load("languages.json").items():
             page = server.get(f"/{lang}/r/{case['code']}").html
             equal(numbers(page), english, f"{case['name']} in {lang}")
+            heading = re.search(r'id="house"[^>]*>([^<]+)', page).group(1)
+            expect(heading in texts["houses"], f"{heading!r} is not a house in {lang}")
             table = re.search(r'<table class="traits">.*?</table>', page, re.S).group(0)
             equal(re.findall(r'<th scope="row">([^<]+)', table), texts["traits"][:7], f"traits in {lang}")
 

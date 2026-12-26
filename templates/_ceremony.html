@@ -4,7 +4,7 @@
     <div class="hat"><div class="spr"></div>{% include "_sparks.html" %}</div>
     <div class="voice">
       <div class="mutter">{% for thought in thoughts %}<p>{{ thought }}</p>{% endfor %}</div>
-      <p class="shout"><span class="foil">{{ house.name() }}!</span></p>
+      <p class="shout"><span class="foil">{{ ed.domain.house_name(house) }}!</span></p>
     </div>
   </div>
   <button class="ghost skip" type="button">{{ ed.ui.result.skip }} ›</button>

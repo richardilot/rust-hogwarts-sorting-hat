@@ -340,3 +340,42 @@ async fn errors_are_in_the_language_of_the_address() {
     assert_eq!(get("/nl/healthz").await.status(), StatusCode::NOT_FOUND);
     assert_eq!(get("/nl/").await.status(), StatusCode::OK);
 }
+
+// The owner's choice of 2026-12-27: Dutch pages use the names of the Dutch books, everywhere.
+#[tokio::test]
+async fn houses_have_their_own_names_in_dutch() {
+    let d = &*DOMAIN;
+    let dutch = EDITIONS.get(Lang::Dutch);
+    let english = ["Gryffindor", "Hufflepuff", "Ravenclaw", "Slytherin"];
+    let names = ["Griffoendor", "Huffelpuf", "Ravenklauw", "Zwadderich"];
+
+    let question =
+        text(post("/nl/quiz/language", &format!("m=s&a={}", "3".repeat(40))).await).await;
+    for name in names {
+        assert!(question.contains(name), "{name}");
+    }
+
+    let about = page("/nl/about").await;
+    // The titles of the studies are English.
+    let (prose, _) = about.split_once("<h2>Bronnen</h2>").unwrap();
+    let mut pages = vec![question, prose.to_owned()];
+    for (answers, name) in [
+        (testdata::lion(d), names[0]),
+        (testdata::badger(d), names[1]),
+        (testdata::eagle(d), names[2]),
+        (testdata::serpent(d), names[3]),
+        (testdata::tie_wish(d), ""),
+        (testdata::x_serpent(d), names[3]),
+        (testdata::x_lion_borrowed(d), names[0]),
+        (testdata::x_badger(d), names[1]),
+    ] {
+        let html = page(&dutch.path(&result_path(&answers))).await;
+        assert!(html.contains(&format!("tabindex=\"-1\">{name}")), "{name}");
+        pages.push(html);
+    }
+    for html in pages {
+        for name in english {
+            assert!(!html.contains(name), "{name}");
+        }
+    }
+}

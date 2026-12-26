@@ -241,6 +241,7 @@ fn languages() -> Value {
         };
         let entry = json!({
             "stem": domain.stem,
+            "houses": House::ALL.map(|house| domain.house_name(&house)),
             "traits": domain.trait_names,
             "standard": { "labels": domain.standard_scale.labels, "items": list(&domain.items) },
             "dark": { "labels": domain.dark_scale.labels, "items": list(&domain.dark_items) },

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ house.name() }} · {{ ed.ui.common.app }}{% endblock %}
+{% block title %}{{ ed.domain.house_name(house) }} · {{ ed.ui.common.app }}{% endblock %}
 {% block body_attributes %} data-page="result" data-house="{{ house.slug() }}"{% endblock %}
 {% block hall %}{% include "_hall_cheer.html" %}{% endblock %}
 {% block disclaimer %}{% if extended %}{{ ed.ui.common.disclaimer_extended }}{% else %}{{ ed.ui.common.disclaimer }}{% endif %}{% endblock %}
@@ -10,7 +10,7 @@
   <header class="banner">
     <img class="sigil" src="{{ crate::web::assets::house_asset_url("crest", house, "") }}" alt="" width="656" height="748">
     <p class="lead">{{ ed.ui.result.lead }}</p>
-    <h1 class="foil" id="house" tabindex="-1">{{ house.name() }}</h1>
+    <h1 class="foil" id="house" tabindex="-1">{{ ed.domain.house_name(house) }}</h1>
     <p class="tag">{{ copy.tagline }}</p>
   </header>
 
@@ -28,7 +28,7 @@
       <ul class="bars">
         {% for row in matches %}
         <li data-house="{{ row.house.slug() }}"{% if loop.first %} class="won"{% endif %}>
-          <div><span>{{ row.house.name() }}{% if loop.first %} {{ ed.ui.result.your_house }}{% endif %}</span><span class="pct">{{ row.percent }} %</span></div>
+          <div><span>{{ ed.domain.house_name(row.house) }}{% if loop.first %} {{ ed.ui.result.your_house }}{% endif %}</span><span class="pct">{{ row.percent }} %</span></div>
           <svg class="track" aria-hidden="true"><rect width="{{ row.percent }}%" height="100%"/></svg>
         </li>
         {% endfor %}
@@ -42,7 +42,7 @@
     </section>
 
     <section class="parchment">
-      <h2>{{ ed.ui.result.why(house) }}</h2>
+      <h2>{{ ed.ui.result.why(ed.domain.house_name(house)) }}</h2>
       <ul class="reasons">
         {% for reason in reasons %}
         <li>
@@ -63,7 +63,7 @@
     </section>
 
     <section class="parchment wide">
-      <h2>{{ ed.ui.result.welcome(house) }}</h2>
+      <h2>{{ ed.ui.result.welcome(ed.domain.house_name(house)) }}</h2>
       <div class="columns">
         {% for paragraph in copy.description %}<p>{{ paragraph }}</p>{% endfor %}
       </div>
@@ -97,7 +97,7 @@
     <section class="second wide" data-house="{{ second.slug() }}">
       <img class="sigil" src="{{ crate::web::assets::house_asset_url("crest", second, "") }}" alt="" width="656" height="748" loading="lazy">
       <div>
-        <h2>{{ ed.ui.result.second(second) }}</h2>
+        <h2>{{ ed.ui.result.second(ed.domain.house_name(second)) }}</h2>
         <p>{{ second_copy.tagline }}</p>
       </div>
     </section>

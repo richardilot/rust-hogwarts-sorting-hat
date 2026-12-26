@@ -9,7 +9,7 @@ use serde::Deserialize;
 
 use super::{
     data::{DataError, Domain, ensure, invalid},
-    model::{Choice, Item, Trait},
+    model::{Choice, House, Item, Trait},
 };
 
 #[derive(Deserialize)]
@@ -20,6 +20,8 @@ pub(super) struct Translation {
     scale: [String; 5],
     /// Who translated an item, by key. The text is shown under the question.
     translators: HashMap<String, String>,
+    /// By slug, such as `gryffindor`.
+    houses: HashMap<String, String>,
     traits: HashMap<String, String>,
     facets: HashMap<String, String>,
     hat_question: HatQuestionText,
@@ -70,6 +72,13 @@ impl Translation {
             };
         }
 
+        for house in House::ALL {
+            domain.house_names[house.index()] = match self.houses.remove(house.slug()) {
+                Some(name) => name,
+                None => return invalid(format!("translation: {} has no name", house.slug())),
+            };
+        }
+
         domain.stem = self.stem;
         domain.standard_scale.instruction = self.instruction;
         domain.standard_scale.labels = self.scale;
@@ -83,10 +92,10 @@ impl Translation {
         question.prompt = self.hat_question.prompt;
         question.note = self.hat_question.note;
         for (choice, label) in &mut question.options {
-            // The houses keep their names in every language.
-            if *choice == Choice::HatDecides {
-                label.clone_from(&self.hat_question.hat_decides);
-            }
+            label.clone_from(match choice {
+                Choice::HatDecides => &self.hat_question.hat_decides,
+                Choice::Prefer(house) => &domain.house_names[house.index()],
+            });
         }
         Ok(())
     }
@@ -167,6 +176,7 @@ mod tests {
         assert_rejected("E1 =", "E9 =", "item E1 is missing");
         assert_rejected("by = \"mini\"", "by = \"owl\"", "no translator");
         assert_rejected("B = \"Moed\"", "Z = \"Moed\"", "trait B has no name");
+        assert_rejected("ravenclaw =", "owl =", "ravenclaw has no name");
         assert_rejected("Modesty =", "Pride =", "facet Modesty is missing");
         assert_rejected(
             "[items]",

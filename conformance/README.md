@@ -18,7 +18,7 @@ exit status is 0 only if all of them pass. One check waits 10 seconds for a time
 | `fixtures/results.json` | 10 golden answer sets (06 §2) and 40 pseudo-random ones, each with its code and everything that is computed from it |
 | `fixtures/invalid-codes.json` | Result codes that must be refused with a 400 |
 | `fixtures/quiz.json` | The items in order, their answer labels and source labels |
-| `fixtures/languages.json` | The items, labels and trait names in the other languages, by language code (CR-006) |
+| `fixtures/languages.json` | The items, labels, trait names and house names in the other languages, by language code (CR-006) |
 | `fixtures/age.json` | The age rule, judged in June 2026 |
 
 A port should also test its scoring directly against `results.json`, because the pages show only rounded numbers.

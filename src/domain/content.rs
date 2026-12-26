@@ -573,7 +573,11 @@ mod tests {
     }
 
     fn check_quiz_lines(domain: &Domain, never: &[&str]) {
-        let mut hints: Vec<String> = House::ALL.map(|h| h.name().to_lowercase()).to_vec();
+        let mut hints: Vec<String> = House::ALL
+            .iter()
+            .flat_map(|h| [h.name(), domain.house_name(h)])
+            .map(str::to_lowercase)
+            .collect();
         for t in Trait::ALL {
             for name in [
                 &domain.trait_names[t.index()],
@@ -609,11 +613,12 @@ mod tests {
     #[test]
     fn the_hats_thoughts_do_not_name_a_house() {
         for lang in Lang::ALL {
-            check_thoughts(&load(lang).content);
+            check_thoughts(&load(lang));
         }
     }
 
-    fn check_thoughts(content: &Content) {
+    fn check_thoughts(domain: &Domain) {
+        let content = &domain.content;
         let hat = &content.hat;
         let links = House::ALL.into_iter().flat_map(|house| {
             let copy = content.house(house);
@@ -626,6 +631,7 @@ mod tests {
         {
             for house in House::ALL {
                 assert!(!line.contains(house.name()), "{line}");
+                assert!(!line.contains(domain.house_name(&house)), "{line}");
             }
         }
     }

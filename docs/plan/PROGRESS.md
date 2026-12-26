@@ -125,7 +125,7 @@ Collected here and asked together at the end of the stage. Real blockers are the
 | 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
 | 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
 | 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly. **Owner, 2026-12-26: yes, keep them out** |
-| CR-006 | Should the Dutch pages use the Dutch book names of the houses? | Kept Gryffindor, Hufflepuff, Ravenclaw and Slytherin everywhere: the most conservative choice, and the studies use them too |
+| CR-006 | ~~Should the Dutch pages use the Dutch book names of the houses?~~ | **Yes** (owner, 2026-12-27): Griffoendor, Huffelpuf, Ravenklauw, Zwadderich, set in `data/nl/items.toml`. In page code use `Domain::house_name`, not `House::name`, which is always English. CR-007 needs this too |
 | CR-006 | Could a native speaker read both translations, above all the 47 Dutch and 37 Indonesian statements we translated ourselves? | They are labelled as our own and untested |
 
 ## Resume log

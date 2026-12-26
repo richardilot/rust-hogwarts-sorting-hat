@@ -119,6 +119,12 @@
         "Sangat setuju"
       ]
     },
+    "houses": [
+      "Gryffindor",
+      "Hufflepuff",
+      "Ravenclaw",
+      "Slytherin"
+    ],
     "standard": {
       "items": [
         {
@@ -424,6 +430,12 @@
         "Helemaal mee eens"
       ]
     },
+    "houses": [
+      "Griffoendor",
+      "Huffelpuf",
+      "Ravenklauw",
+      "Zwadderich"
+    ],
     "standard": {
       "items": [
         {
