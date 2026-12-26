@@ -94,6 +94,16 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
   the Lighthouse target of 95 may be missed. RB-3 is now a real task, not only a check. This replaces ADR-004's rejection
   of a copy of the film's Hat, and its SVG budget.
 
+### ADR-006 — Three languages, chosen in the address (2026-12-27, requested by owner; details proposed)
+- **Context:** the owner wants a language switcher for English, Indonesian and Dutch. The app has no cookies and stores nothing.
+- **Decision:** English keeps every existing address. Indonesian lives under `/id`, Dutch under `/nl`. A result code is the same in
+  every language, so any result opens in all three. Item texts come from published translations where we found the wording;
+  every other statement is our own translation, and the note under the question says so.
+- **Alternatives rejected:** a cookie (NFR-S1); `?lang=` (easy to lose, and forms drop it); choosing by `Accept-Language` (the same
+  link would then show different pages to different people); machine translations.
+- **Consequences:** three texts to maintain for every change. Norms and house offsets still come from English-language data, so
+  percentiles are rougher in the other two languages; the pages say so. The scoring and the result codes do not change.
+
 ## Change requests (after design sign-off)
 
 | CR | Date | Requested by | Change | Affects | Decision |
@@ -103,7 +113,7 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 | CR-003 | 2026-12-25 | Owner | Stage 2 builds the look of the mock-up: pre-rendered art, a Hat close to the film and game Hat, shield crests with animals, a 1000 KB page limit, and a private-use exception to "original art only" | 00 §6; FR-28, NFR-P7, NFR-P8; 03 §§2, 4; 04 §§1, 3, 6; checkpoints 2.1, 2.5, 2.6; RB-3; `CLAUDE.md` | Approved by the owner 2026-12-25 (ADR-005) |
 | CR-004 | 2026-12-26 | Claude | `Referrer-Policy: same-origin` instead of `no-referrer`. Browsers then name the origin in our own form posts, so the cross-site check works over plain `http://` too. Other sites still receive no referrer | NFR-S2; 03 §5; `src/web/security.rs`, its tests, `conformance/run.py` | Approved by the owner 2026-12-27. Done; fixes D-03 |
 | CR-005 | 2026-12-27 | Owner | "Save as PDF" button and a print stylesheet. The PDF leaves out the address, and the answer breakdown too unless the visitor ticks a box (added at the owner's request the same day). A "Share on WhatsApp" link waits until the app has a public address | FR-16; 04 §4.3; `result.html`, `app.css`, `app.js` | PDF approved by the owner 2026-12-27, done. WhatsApp postponed until the app is public |
-| CR-006 | 2026-12-27 | Owner | Language switcher. 01 puts i18n out of scope for v1, so this comes after `v1.0.0`. It covers every page, `data/content.toml` and the quiz statements. Statements should come from published translations where they exist; anything we translate ourselves must be labelled as such. The choice needs a place in the URL, because the app has no cookies. The norms and house offsets come from English data | 01 scope and new FR; 02 §§1, 11; 03 routes; 04; `data/*`, all templates, content lint, conformance | **Proposed.** Waiting for the owner: which languages, and whether it comes before or after Stage 4 |
+| CR-006 | 2026-12-27 | Owner | Language switcher. 01 puts i18n out of scope for v1, so this comes after `v1.0.0`. It covers every page, `data/content.toml` and the quiz statements. Statements should come from published translations where they exist; anything we translate ourselves must be labelled as such. The choice needs a place in the URL, because the app has no cookies. The norms and house offsets come from English data | 01 scope and new FR; 02 §§1, 11; 03 routes; 04; `data/*`, all templates, content lint, conformance | Approved by the owner 2026-12-27: English, Indonesian and Dutch, before Stage 4 (ADR-006). In progress on `stage/cr-006-languages` |
 
 ## Measurements (indicative until checkpoint 3.6)
 

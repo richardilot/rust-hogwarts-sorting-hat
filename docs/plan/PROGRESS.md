@@ -9,14 +9,14 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 3 · Release |
-| Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
-| Current checkpoint | 3.6 Owner measurements, release |
-| State | Stage 3 complete. Pull request #4 is ready for the owner to merge |
-| **Next action** | After the owner merges PR #4: record the sign-off in `STATUS.md`, tag the merge commit on `main` as `v1.0.0` and push the tag, delete the merged branch, then start Stage 4 at 4.1 on a new branch from `main` |
+| Stage | CR-006 · Languages, between Stage 3 and Stage 4 (owner's request, 2026-12-27) |
+| Branch | `stage/cr-006-languages`, in the worktree `.claude/worktrees/cr-006`. It is built on `stage/3-release`, because PR #4 was still open when this started |
+| Current checkpoint | L.1 |
+| State | Plan written (ADR-006). No code yet |
+| **Next action** | L.1: move the fixed page texts from `templates/` and `src/web` into `data/ui.toml`, without changing the English pages |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
-| After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
+| Still waiting for the merge of PR #4 | Record the Stage 3 sign-off in `STATUS.md`, tag the merge commit on `main` as `v1.0.0` and push the tag, delete `stage/3-release` locally and on GitHub. Never delete `learn`. |
 
 ## Checkpoints
 
@@ -48,6 +48,12 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 3.4 Benchmark script & performance report
 - [x] 3.5 Verification & defect fixing
 - [x] 3.6 Owner measurements, release
+
+**CR-006 · Languages**
+- [ ] L.1 Page texts in data files; English pages unchanged
+- [ ] L.2 Addresses, language switcher, errors in the right language
+- [ ] L.3 Indonesian and Dutch texts, content lint per language
+- [ ] L.4 Conformance, browser check, documents, close
 
 **Stage 4 · Documentation**
 - [ ] 4.1 README
