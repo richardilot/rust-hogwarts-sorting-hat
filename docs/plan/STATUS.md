@@ -10,7 +10,7 @@ where work stopped, see `PROGRESS.md`.
 | Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
 | 1 · Playable quiz | Opus 5.6 | Low | ✅ signed off | owner, 2026-12-25 (PR #1 merged, Stage 2 started) | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
 | 2 · Finished app | Opus 5.6 | Medium | ✅ signed off | owner, 2026-12-26 (PR #3 merged, Stage 3 started) | Finished 2026-12-26. Checkpoints 2.1–2.7. Screenshots in `docs/screenshots/stage-2`. |
-| 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | 🟡 awaiting sign-off | | Finished 2026-12-27. Checkpoints 3.1–3.6 |
+| 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ✅ signed off | owner, 2026-12-27 (PR #4 merged) | Finished 2026-12-27. Checkpoints 3.1–3.6. Tagged `v1.0.0` |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
 
 Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · ✅ signed off · ⛔ blocked
@@ -94,6 +94,16 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
   the Lighthouse target of 95 may be missed. RB-3 is now a real task, not only a check. This replaces ADR-004's rejection
   of a copy of the film's Hat, and its SVG budget.
 
+### ADR-006 — Three languages, chosen in the address (2026-12-27, requested by owner; details proposed)
+- **Context:** the owner wants a language switcher for English, Indonesian and Dutch. The app has no cookies and stores nothing.
+- **Decision:** English keeps every existing address. Indonesian lives under `/id`, Dutch under `/nl`. A result code is the same in
+  every language, so any result opens in all three. Item texts come from published translations where we found the wording;
+  every other statement is our own translation, and the note under the question says so.
+- **Alternatives rejected:** a cookie (NFR-S1); `?lang=` (easy to lose, and forms drop it); choosing by `Accept-Language` (the same
+  link would then show different pages to different people); machine translations.
+- **Consequences:** three texts to maintain for every change. Norms and house offsets still come from English-language data, so
+  percentiles are rougher in the other two languages; the pages say so. The scoring and the result codes do not change.
+
 ## Change requests (after design sign-off)
 
 | CR | Date | Requested by | Change | Affects | Decision |
@@ -103,7 +113,7 @@ Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · 
 | CR-003 | 2026-12-25 | Owner | Stage 2 builds the look of the mock-up: pre-rendered art, a Hat close to the film and game Hat, shield crests with animals, a 1000 KB page limit, and a private-use exception to "original art only" | 00 §6; FR-28, NFR-P7, NFR-P8; 03 §§2, 4; 04 §§1, 3, 6; checkpoints 2.1, 2.5, 2.6; RB-3; `CLAUDE.md` | Approved by the owner 2026-12-25 (ADR-005) |
 | CR-004 | 2026-12-26 | Claude | `Referrer-Policy: same-origin` instead of `no-referrer`. Browsers then name the origin in our own form posts, so the cross-site check works over plain `http://` too. Other sites still receive no referrer | NFR-S2; 03 §5; `src/web/security.rs`, its tests, `conformance/run.py` | Approved by the owner 2026-12-27. Done; fixes D-03 |
 | CR-005 | 2026-12-27 | Owner | "Save as PDF" button and a print stylesheet. The PDF leaves out the address, and the answer breakdown too unless the visitor ticks a box (added at the owner's request the same day). A "Share on WhatsApp" link waits until the app has a public address | FR-16; 04 §4.3; `result.html`, `app.css`, `app.js` | PDF approved by the owner 2026-12-27, done. WhatsApp postponed until the app is public |
-| CR-006 | 2026-12-27 | Owner | Language switcher. 01 puts i18n out of scope for v1, so this comes after `v1.0.0`. It covers every page, `data/content.toml` and the quiz statements. Statements should come from published translations where they exist; anything we translate ourselves must be labelled as such. The choice needs a place in the URL, because the app has no cookies. The norms and house offsets come from English data | 01 scope and new FR; 02 §§1, 11; 03 routes; 04; `data/*`, all templates, content lint, conformance | **Proposed.** Waiting for the owner: which languages, and whether it comes before or after Stage 4 |
+| CR-006 | 2026-12-27 | Owner | Language switcher. 01 puts i18n out of scope for v1, so this comes after `v1.0.0`. It covers every page, `data/content.toml` and the quiz statements. Statements should come from published translations where they exist; anything we translate ourselves must be labelled as such. The choice needs a place in the URL, because the app has no cookies. The norms and house offsets come from English data | 01 scope and new FR; 02 §§1, 11; 03 routes; 04; `data/*`, all templates, content lint, conformance | Approved by the owner 2026-12-27: English, Indonesian and Dutch, before Stage 4 (ADR-006). Done on `stage/cr-006-languages` |
 
 ## Measurements (indicative until checkpoint 3.6)
 
@@ -122,6 +132,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 3.2 | Memory of the idle container | 4 MB | |
 | 3.4 | Full benchmark, trial run | every limit of NFR-P1 to P6 and P9 is met; see `docs/perf-report.md` | |
 | 3.5 | Page weight, heaviest page (Extended result, 1440 px, scrolled to the end) | 919 KB | ≤ 1000 KB (NFR-P7) |
+| CR-006 | Quick benchmark with three languages (trial run, not the final method) | `GET /r/{code}` 66,332 req/s, p99 3.37 ms; answer p99 1.57 ms; memory 7.2 MiB idle, 35.5 MiB under load; cold start 12.4 ms; binary 5.7 MB | all within NFR-P2 to P6. The figures in `docs/perf-report.md` are from before CR-006 |
 
 ## Defects
 
@@ -145,3 +156,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-26 | Opus 5.6 | Stage 2 | Checkpoints 2.1–2.7. Written content with a lint test, full result pages, about and error pages, and the mock-up's look on every page. D-01 fixed. The missing SD3 review citation is completed. No deviations from the requirements; one content question for the owner is in `PROGRESS.md`. |
 | 2026-12-26 | Opus 5.6 | Stage 3 | Checkpoints 3.1–3.5. Request timeout, `--healthcheck`, container image, conformance suite, benchmark script with a trial run, traceability matrix filled in. One defect (D-02) found and fixed; compression was changed because memory under load came too close to its limit. FR-19 (priority C) is deferred. |
 | 2026-12-27 | Opus 5.6 + owner | Stage 3 | Checkpoint 3.6. The owner's final benchmark passes every limit; Lighthouse is recorded in `docs/perf-report.md`. The owner reports that the phone test and the VoiceOver pass are good. CR-004 (fixes D-03) and CR-005 (Save as PDF, answers optional) are done. |
+| 2026-12-27 | Opus 5.6 | CR-006 | English, Indonesian and Dutch on every page, with a switcher. Published translations for 30 Indonesian and 20 Dutch items; the rest is our own and labelled. Scoring, result codes and English addresses unchanged. Built on `stage/3-release`, because PR #4 was merged only during the session. |

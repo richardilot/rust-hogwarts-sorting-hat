@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ ed.lang.code() }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070a14">
   <meta name="htmx-config" content='{"includeIndicatorStyles":false,"allowEval":false}'>
-  <title>{% block title %}The Rust Sorting Hat{% endblock %}</title>
+  <title>{% block title %}{{ ed.ui.common.app }}{% endblock %}</title>
   <link rel="icon" href="{{ crate::web::assets::asset_url("img/favicon.svg") }}" type="image/svg+xml">
   <link rel="preload" href="{{ crate::web::assets::asset_url("fonts/cinzel-700-normal.woff2") }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ crate::web::assets::asset_url("fonts/cormorant-garamond-500-normal.woff2") }}" as="font" type="font/woff2" crossorigin>
@@ -15,13 +15,18 @@
 </head>
 <body{% block body_attributes %}{% endblock %}>
   {% block hall %}{% include "_hall.html" %}{% endblock %}
-  <label class="still"><input type="checkbox" id="still" autocomplete="off">Still the hall</label>
+  {% block languages %}
+  <nav class="languages" aria-label="{{ ed.ui.common.languages }}">
+    {% for lang in Lang::ALL %}<a href="{{ ed.path_in(lang, here) }}" lang="{{ lang.code() }}" hreflang="{{ lang.code() }}"{% if lang == ed.lang %} aria-current="true"{% endif %}><abbr>{{ lang.code() }}</abbr><span class="vh"> {{ lang.name() }}</span></a>{% endfor %}
+  </nav>
+  {% endblock %}
+  <label class="still"><input type="checkbox" id="still" autocomplete="off">{{ ed.ui.common.still }}</label>
   <main>
     {% block content %}{% endblock %}
   </main>
   <footer>
-    <p>This sorting is for fun. It uses real {% block items_are %}public-domain{% endblock %} personality items, but it is not a validated test and not a psychological or medical assessment. Houses don't make anyone good or bad.</p>
-    <p>An unofficial fan project, not affiliated with or endorsed by J.K. Rowling, Warner Bros. or their partners.</p>
+    <p>{% block disclaimer %}{{ ed.ui.common.disclaimer }}{% endblock %}</p>
+    <p>{{ ed.ui.common.unofficial }}</p>
   </footer>
 </body>
 </html>

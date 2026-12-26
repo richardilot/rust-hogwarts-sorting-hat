@@ -55,6 +55,16 @@ mode below is unchanged and remains the only mode for anyone under 18.
   item against ipip.ori.org.** Each item has `verified = false` in `items.toml` until a human or
   agent has checked it; flip it to `true` after checking.
 
+### Translations (CR-006)
+
+- `data/id/items.toml` and `data/nl/items.toml` name the translator of every item. Published wording was copied by a
+  script from ipip.ori.org on 2026-12-27; only the final full stop is ours.
+- **Indonesian:** 30 of the 40 Standard items from Akhtar (Akhtar & Azwar, 2019). **Dutch:** 20 of 40 from Blanken, Dekker &
+  Van Someren (2018): the Mini-IPIP first, then the IPIP-NEO-120. The HEXACO and VIA items, the other ten Dutch items and all
+  27 SD3 items are our own translations and have never been tested. No published SD3 wording was found in either language.
+- The response scales and the stems are our own translations too. Norms, weights and offsets stay those of §§4 and 7, which rest
+  on English-language data. Pages in other languages say that the figures are rougher.
+
 ## 2. Response scale
 
 The 5-point scale follows IPIP instructions. Show this instruction once, above the first

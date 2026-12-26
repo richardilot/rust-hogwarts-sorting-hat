@@ -1,24 +1,24 @@
 {% extends "base.html" %}
-{% block title %}Choose your Sorting · The Rust Sorting Hat{% endblock %}
+{% block title %}{{ ed.ui.version.title }} · {{ ed.ui.common.app }}{% endblock %}
 {% block body_attributes %} data-page="gate"{% endblock %}
 {% block content %}
 <div class="versions">
-  <h1 class="foil">Choose your Sorting</h1>
-  <form action="/start/version" method="post">
+  <h1 class="foil">{{ ed.ui.version.title }}</h1>
+  <form action="{{ ed.path("/start/version") }}" method="post">
     <section class="parchment">
-      <h2>The Standard Sorting</h2>
-      <p class="length">40 questions · about 7 minutes</p>
-      <p>The classic. Seven everyday traits, four houses and one opinionated hat.</p>
-      <button class="seal" type="submit" name="v" value="s" aria-label="Begin the Standard Sorting">{% include "_seal.html" %}<span>Begin</span></button>
+      <h2>{{ ed.ui.version.standard }}</h2>
+      <p class="length">{{ ed.ui.version.standard_length }}</p>
+      <p>{{ ed.ui.version.standard_text }}</p>
+      <button class="seal" type="submit" name="v" value="s" aria-label="{{ ed.ui.version.begin_standard }}">{% include "_seal.html" %}<span>{{ ed.ui.version.begin }}</span></button>
     </section>
     <section class="midnight">
-      <h2>The Extended Sorting <span class="chip">18+</span></h2>
-      <p class="length">67 questions · about 12 minutes</p>
-      <p>Adds everyday “dark” traits and your house's Shadow Side.</p>
+      <h2>{{ ed.ui.version.extended }} <span class="chip">18+</span></h2>
+      <p class="length">{{ ed.ui.version.extended_length }}</p>
+      <p>{{ ed.ui.version.extended_text }}</p>
       <details>
-        <summary class="ghost">Choose the Extended Sorting</summary>
-        <p>The Extended Sorting adds 27 questions from a research scale of “dark” personality traits. Some are blunt — about revenge, manipulation, risk-taking, the law and casual sex. Your answers aren't stored. You can choose the Standard Sorting instead.</p>
-        <button class="ghost" type="submit" name="v" value="x">I understand — begin</button>
+        <summary class="ghost">{{ ed.ui.version.choose_extended }}</summary>
+        <p>{{ ed.ui.version.notice }}</p>
+        <button class="ghost" type="submit" name="v" value="x">{{ ed.ui.version.accept }}</button>
       </details>
     </section>
   </form>

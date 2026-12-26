@@ -1,0 +1,273 @@
+# Indonesian translation of data/content.toml (CR-006). The structure, the rules and the comments are there.
+# `kind` and `research` are the same in every language. A test compares them.
+
+[houses.gryffindor]
+tagline = "Paling dulu melewati pintu, lalu menahannya tetap terbuka untukmu."
+description = [
+  "Gryffindor adalah asrama bagi orang yang bertindak. Bukan karena mereka tidak punya rasa takut, tetapi karena ada hal yang lebih penting daripada rasa takut itu. Ketika semua orang menunggu seseorang bicara, seorang Gryffindor biasanya sudah mengatakannya.",
+  "Tempat ini ramai, hangat, dan murah hati. Orang-orang di sini bersorak keras, berdebat keras, dan cepat memaafkan, dan tak seorang pun harus menghadapi hal sulit sendirian.",
+]
+strengths = ["Kamu maju saat orang lain masih menimbang-nimbang", "Kamu mengatakan hal yang memang perlu dikatakan", "Kamu membuat orang di sekitarmu sedikit lebih berani"]
+watch_out = "Tidak semua pintu perlu didobrak. Beberapa ada gagangnya."
+closing = "Ya. Aku tahu persis siapa yang menyimpan kursi untukmu."
+also = [
+  "Kamu pernah berkata “biar aku saja” sebelum benar-benar tahu apa yang harus dikerjakan.",
+  "Tantangan sulit kamu lewatkan, bahkan ketika yang menantangmu hanya anak tangga.",
+  "Kamu lebih suka mencoba lalu tersandung daripada semalaman bertanya-tanya.",
+]
+[houses.gryffindor.links.E]
+text = "Kamu mengajak orang lain ikut serta. Gagasan berani melaju lebih jauh ketika ada yang mengucapkannya keras-keras."
+hat = "Teman yang menyenangkan pula. Sudut-sudut sepi hampir tidak mengenalmu."
+research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
+[houses.gryffindor.links.ES]
+text = "Kamu tetap tenang ketika rencana berantakan, dan saat itulah teman yang berani paling dibutuhkan."
+hat = "Tangan yang mantap. Lantai berguncang pun, kamu akan bertanya siapa lagi yang merasakannya."
+[houses.gryffindor.links.B]
+text = "Kamu bertindak meski lututmu masih gemetar. Itulah keberanian seutuhnya, dan Gryffindor menghargainya di atas segalanya."
+hat = "Hmm. Kamu mendengar suara aneh, lalu berjalan mendekatinya."
+
+[houses.hufflepuff]
+tagline = "Sengaja berbuat baik, dan justru kuat karenanya."
+description = [
+  "Hufflepuff adalah asrama bagi orang yang selalu hadir. Mereka mengingat namamu, menyisakan kursi untukmu, dan masih ingat apa yang kamu risaukan minggu lalu. Dari luar tampak mudah. Sebenarnya itu pilihan, yang dibuat lagi setiap hari.",
+  "Keadilan penting di sini, begitu juga kerja keras yang tidak ditepuktangani siapa pun. Kalau kamu mencari orang yang masih di sampingmu setelah pesta usai, di sinilah mereka duduk.",
+]
+strengths = ["Kamu memberi tempat bagi orang lain", "Kamu menepati janji meski tidak ada yang memeriksa", "Kamu bertahan sampai pekerjaan selesai"]
+watch_out = "Kamu membawa tas orang lain sekaligus tasmu sendiri. Letakkan satu sesekali."
+closing = "Nah, sudah jelas. Mereka akan senang menerimamu."
+also = [
+  "Kamu menyimpan biskuit terakhir untuk siapa pun yang tampaknya membutuhkannya.",
+  "Orang-orang bercerita kepadamu. Kamu tidak pernah benar-benar tahu alasannya.",
+  "Kamu lebih suka menang bersama daripada bersinar sendirian.",
+]
+[houses.hufflepuff.links.A]
+text = "Kamu menangkap perasaan orang lain dan berbuat sesuatu untuk mereka. Hufflepuff dibangun persis dari hal itu."
+hat = "Ah. Kamu melihat si pendiam di ujung bangku."
+research = "Crysel et al. 2015; Jakob et al. 2019; Baran et al. 2025"
+[houses.hufflepuff.links.C]
+text = "Kamu menuntaskan apa yang kamu mulai. Kesetiaan itu indah, dan datang tepat waktu dengan tugas selesai lebih indah lagi."
+hat = "Semuanya terlipat, semuanya tuntas. Pinggiran topiku terkesan."
+research = "Jakob et al. 2019"
+[houses.hufflepuff.links.ES]
+text = "Perasaanmu dalam. Begitulah caramu mengenali hari buruk seorang teman sebelum ia berkata apa-apa."
+hat = "Kamu merasakan cuaca di sebuah ruangan sebelum jendelanya dibuka."
+research = "Baran et al. 2025"
+[houses.hufflepuff.links.H]
+text = "Kamu orang yang sama, siapa pun yang melihat. Di asrama yang bertumpu pada rasa percaya, itu emas."
+hat = "Dan sama sekali tidak ada pamer di dalam sini. Damai sekali."
+research = "Baran et al. 2025"
+
+[houses.ravenclaw]
+tagline = "Cukup penasaran untuk tersesat, cukup pintar untuk menggambar petanya."
+description = [
+  "Ravenclaw adalah asrama bagi orang yang tidak bisa membiarkan pertanyaan bagus begitu saja. Mereka membaca catatan kaki. Mereka bertanya “tapi kenapa?” sekali lebih banyak daripada yang sopan, dan mereka girang ketika jawabannya ternyata aneh.",
+  "Kamu tidak perlu nilai sempurna untuk betah di sini. Yang kamu perlukan adalah pikiran yang suka bermain. Gagasan ganjil didengarkan dengan adil, dan keliru hanyalah draf pertama dari benar.",
+]
+strengths = ["Kamu mengikuti sebuah pertanyaan sampai ke dasarnya", "Kamu melihat pola yang dilewatkan orang lain", "Kamu membuat gagasan aneh terdengar mungkin"]
+watch_out = "Gagasan tidak bisa menyisakan kursi untukmu saat makan malam. Sesekali naiklah ke permukaan, untuk menghirup udara dan menemui orang-orang."
+closing = "Oh, aku tahu siapa yang akan menyukaimu."
+also = [
+  "Kamu pernah mencari satu hal kecil, lalu muncul dua jam kemudian dengan bahagia dan terlalu banyak tahu tentang burung hantu.",
+  "Kamu punya setidaknya satu buku yang kamu beli karena catatan kakinya.",
+  "Ketika seseorang berkata “tidak ada yang tahu”, kamu mendengar sebuah undangan.",
+]
+[houses.ravenclaw.links.C]
+text = "Kamu menata gagasanmu, jadi semuanya masih ada ketika kamu memerlukannya."
+hat = "Tersusun rapi di rak pula. Sebagian besar."
+[houses.ravenclaw.links.O]
+text = "Kamu mengejar gagasan karena menyenangkan, bukan karena disuruh. Ravenclaw menyebutnya malam yang indah."
+hat = "Astaga, ramai sekali di sini. Apakah itu perpustakaan?"
+research = "Jakob et al. 2019"
+
+[houses.slytherin]
+tagline = "Mata tertuju ke puncak, dengan rencana untuk segala cuaca."
+description = [
+  "Slytherin adalah asrama bagi orang yang menginginkan sesuatu dan cukup jujur pada diri sendiri untuk mengakuinya. Mereka melihat tiga langkah ke depan, tahu ke mana angin bertiup, dan terus berjalan setelah orang lain berhenti.",
+  "Ambisi bukan kata yang buruk di sini. Para Slytherin menjaga orang-orangnya dengan sengit, dan yang paling berhasil tahu bahwa puncak itu membosankan tanpa teman yang baik.",
+]
+strengths = ["Kamu tahu apa yang kamu inginkan", "Kamu berpikir beberapa langkah ke depan", "Kamu tetap tenang pada saat yang menentukan"]
+watch_out = "Kamu tahu apa yang kamu inginkan dan kamu mengejarnya. Pastikan saja orang-orang yang mendaki bersamamu tetap di pihakmu."
+closing = "Bagus. Aku tahu tempat yang tepat untuk itu."
+also = [
+  "Kamu punya rencana. Kamu juga punya rencana kalau rencana itu gagal.",
+  "Kamu ingat siapa yang menolongmu, dan kamu memastikan itu sepadan bagi mereka.",
+  "“Lumayan” belum pernah terdengar lumayan bagimu.",
+]
+[houses.slytherin.links.E]
+text = "Kamu nyaman di tengah keramaian, dan kamu tahu ruangan penuh orang adalah ruangan penuh kemungkinan."
+hat = "Kamu masuk dan langsung tahu siapa saja yang hadir. Cerdik."
+[houses.slytherin.links.A]
+text = "Kamu tidak setuju hanya demi menjaga suasana. Orang selalu tahu bahwa pendapatmu sungguh-sungguh."
+hat = "Kamu tidak mengangguk hanya supaya disukai, ya? Menyegarkan."
+research = "Lee & Ashton 2005"
+[houses.slytherin.links.H]
+text = "Kamu tahu nilaimu dan tidak menyembunyikannya. Slytherin suka orang yang membidik tinggi dan mengatakannya."
+hat = "Kamu tahu apa yang kamu inginkan, dan pipimu tidak memerah karenanya."
+research = "Baran et al. 2025"
+[houses.slytherin.links.B]
+text = "Kamu tetap tenang ketika taruhannya naik, jadi rencanamu bertahan saat bertemu dunia nyata."
+hat = "Tenang di bawah tekanan. Aku hampir tidak merasakan getaran."
+research = "Baran et al. 2025"
+# Extended mode only
+[houses.slytherin.links.M]
+text = "Kamu berpikir beberapa langkah ke depan dan memilih waktumu. Slytherin selalu punya tempat untuk seorang ahli strategi."
+hat = "Oh, sebuah rencana. Dan rencana di balik rencana itu."
+research = "Crysel et al. 2015; Baran et al. 2025"
+[houses.slytherin.links.N]
+text = "Kamu berharap menonjol dan menikmatinya ketika itu terjadi. Slytherin memberi hasrat itu tempat untuk tumbuh."
+hat = "Kamu sudah bertanya-tanya kapan giliranmu. Memang sudah sepantasnya."
+research = "Crysel et al. 2015; Baran et al. 2025"
+[houses.slytherin.links.P]
+text = "Kamu bergerak cepat, tidak mudah goyah, dan bermain dengan taruhan tinggi. Slytherin jarang menolak yang seperti itu."
+hat = "Risiko membuatmu menyeringai. Aku bisa merasakannya dari atas sini."
+research = "Crysel et al. 2015; Baran et al. 2025"
+
+[traits.E]
+short = "Ekstraversi"
+meaning = "Seberapa banyak energi yang kamu dapat dari orang dan keramaian."
+high = "Kebersamaan mengisi tenagamu, dan kamu ikut menghidupkan ruangan."
+middle = "Kamu suka keramaian yang seru, dan juga jalan pulang sesudahnya."
+low = "Pikiranmu paling jernih ketika suaranya dikecilkan."
+[traits.A]
+short = "Keramahan"
+meaning = "Seberapa mudah kamu bersikap hangat kepada orang lain dan mengalah."
+high = "Kebaikan adalah pilihan pertamamu, dan orang merasakannya."
+middle = "Kamu pada dasarnya baik, dan tegas ketika perlu."
+low = "Kamu mengatakan yang kamu pikirkan, dan tidak ada yang perlu menebak."
+[traits.C]
+short = "Kesungguhan"
+meaning = "Seberapa besar kamu menyukai keteraturan, rencana, dan hal yang tuntas."
+high = "Kamu membuat daftarnya, lalu mengerjakan daftarnya."
+middle = "Kamu bisa teratur ketika sesuatu memang layak."
+low = "Kamu bepergian ringan dan mencari jalan sambil melangkah."
+[traits.ES]
+short = "Stabilitas"
+meaning = "Seberapa tenang kamu ketika keadaan kacau."
+high = "Perlu banyak hal untuk membuatmu goyah."
+middle = "Kamu goyah sesekali, lalu kembali tegak."
+low = "Perasaanmu dalam, dan kamu melihat risiko lebih awal."
+[traits.O]
+short = "Imajinasi"
+meaning = "Seberapa besar kamu menikmati gagasan, teka-teki, dan khayalan."
+high = "Kepalamu penuh pintu, dan kamu membuka semuanya."
+middle = "Kamu paling suka gagasan bagus yang ada gunanya."
+low = "Kamu percaya pada yang nyata, praktis, dan ada di depanmu."
+[traits.H]
+short = "Kejujuran"
+meaning = "Seberapa rendah hati dan apa adanya kamu terhadap orang lain."
+high = "Yang orang lihat adalah yang mereka dapat, tanpa gembar-gembor."
+middle = "Kamu adil kepada orang lain, dan kamu tahu nilaimu sendiri."
+low = "Kamu membidik tinggi, dan tidak keberatan orang mengetahuinya."
+[traits.B]
+short = "Keberanian"
+meaning = "Seberapa bersedia kamu bertindak saat sedang takut."
+high = "Rasa takut boleh ikut bersuara, tetapi tidak pernah punya kata terakhir."
+middle = "Kamu memilih perjuanganmu, lalu hadir untuknya."
+low = "Kamu melihat dulu sebelum melompat, dan begitulah orang mendarat dengan selamat."
+
+# Extended mode only
+[traits.M]
+short = "Machiavellianisme"
+meaning = "Seberapa strategis kamu memikirkan orang dan kekuasaan."
+high = "Kamu merencanakan langkahmu dan menyimpan beberapa kartu untuk diri sendiri."
+middle = "Kamu bisa bermain jangka panjang, meski tidak selalu berminat."
+low = "Kamu lebih suka mengatakannya langsung daripada bermain jangka panjang."
+[traits.N]
+short = "Narsisme"
+meaning = "Seberapa besar kamu menikmati kekaguman dan posisi terdepan."
+high = "Kamu suka sorotan, dan kamu yakin pantas mendapatkannya."
+middle = "Pujian itu menyenangkan, dan tanpa itu pun kamu baik-baik saja."
+low = "Kamu senang membiarkan orang lain menerima tepuk tangan."
+[traits.P]
+short = "Psikopati"
+meaning = "Seberapa tertarik kamu pada risiko, dorongan sesaat, dan balasan cepat."
+high = "Kamu bertindak cepat, menguji batas, dan tidak mudah takut."
+middle = "Kamu punya sisi nekat, dan rem yang berfungsi."
+low = "Kamu berpikir sebelum melompat, dan kamu lembut kepada orang lain."
+
+[hat]
+fallback = ["Hmm. Kamu tidak mudah dibaca. Aku cukup menyukainya.", "Coba kulihat di balik tirai di dalam sini."]
+hatstall = "Nah, ini sulit. Dua asrama, dan keduanya benar."
+uniform = "Aneh. Setiap laci di dalam sini berlabel sama."
+
+[[quiz_lines.standard]]
+at = 1
+line = "Nah, kamu datang. Santai saja, aku cuma topi."
+[[quiz_lines.standard]]
+at = 11
+line = "Sudah seperempat jalan. Aku masih terjaga di sini."
+[[quiz_lines.standard]]
+at = 21
+line = "Setengah jalan. Tolong, ada yang bisa merapikan sumbu lilin itu?"
+[[quiz_lines.standard]]
+at = 31
+line = "Sepuluh lagi. Jahitanku masih bertahan dengan baik."
+[[quiz_lines.standard]]
+at = 41
+line = "Satu hal terakhir, dan kali ini pertanyaan sungguhan."
+
+[[quiz_lines.extended]]
+at = 1
+line = "Nah, kamu datang. Santai saja, aku cuma topi."
+[[quiz_lines.extended]]
+at = 18
+line = "Sudah seperempat jalan. Aku masih terjaga di sini."
+[[quiz_lines.extended]]
+at = 35
+line = "Setengah jalan. Tolong, ada yang bisa merapikan sumbu lilin itu?"
+[[quiz_lines.extended]]
+at = 52
+line = "Tiga perempat selesai. Jahitanku masih bertahan dengan baik."
+[[quiz_lines.extended]]
+at = 68
+line = "Satu hal terakhir, dan kali ini pertanyaan sungguhan."
+
+[shadow_intensity]
+faint = "Bayanganmu samar. Kegelapan harus bekerja keras untuk mendapatkanmu."
+stirring = "Sesuatu di dalam dirimu akan mendengar panggilan itu, lalu membantahnya."
+strong = "Sang Topi akan mengawasimu dengan saksama."
+
+[shadow.gryffindor]
+kind = "Dark"
+name = "Kejayaan & Kenekatan"
+anchor = "Psikopati tinggi (skala SD3 ini mencakup kenekatan), dengan Keberanian dan Ekstraversi tinggi."
+evidence = "Hipotesis rancangan. Belum ada penelitian yang menguji hubungan ini."
+faint = "Andai kegelapan memanggil, ia akan menawarimu pertarungan yang layak dinyanyikan. Kamu akan bertanya siapa yang terluka, lalu menutup pintunya."
+stirring = "Andai kegelapan memanggil, ia akan datang sebagai tantangan. Sebagian dirimu sudah mengikat tali sepatu, mengejar debar dan gemuruh penonton. Sebagian lagi akan ingat bahwa ditakuti tidak sama dengan berani."
+strong = "Andai kegelapan memanggil, ia akan menjanjikan kejayaan, dan kamu sudah setengah jalan memanjat tembok sebelum kalimatnya selesai. Bahayanya bukan bahwa kamu akan ditakut-takuti. Bahayanya, kamu mungkin terlalu menikmati pertempuran untuk bertanya demi apa semua itu."
+
+[shadow.gryffindor_borrowed]
+kind = "Dark"
+name = "Keberanian Pinjaman"
+anchor = "Masuk Gryffindor dengan skor Keberanian di bawah rata-rata."
+evidence = "Hipotesis rancangan. Belum ada penelitian yang menguji hubungan ini."
+faint = "Andai kegelapan memanggil, ia akan menawarimu tempat aman, tepat di belakang orang terkuat di ruangan itu. Kamu akan berterima kasih dengan sopan, lalu pergi mencari teman-temanmu."
+stirring = "Andai kegelapan memanggil, ia akan berbisik bahwa kamu tak perlu takut lagi, asalkan berdiri dekat seseorang yang disegani. Kamu akan tergoda. Lalu kamu akan sadar betapa kecilnya dirimu di dalam bayangan orang lain."
+strong = "Andai kegelapan memanggil, ia akan meminjamimu keberaniannya, dan kamu mungkin tidak menanyakan harganya. Berdiri di samping tongkat sihir terkuat terasa seperti keberanian. Sang Topi akan mengingatkanmu bahwa keberanianmu sendiri, segoyah apa pun, adalah satu-satunya yang boleh kamu simpan."
+
+[shadow.hufflepuff]
+kind = "Obsession"
+name = "Kesetiaan Buta"
+anchor = "Keramahan dan Kesungguhan tinggi."
+evidence = "Dukungan lemah: Jakob et al. (2019) mengaitkan Hufflepuff dengan sikap menghargai tradisi dan keseragaman. Selebihnya hipotesis rancangan."
+faint = "Andai kegelapan memanggil, ia harus menyamar sebagai teman yang sedang kesusahan. Itu pun kamu akan memintanya meminta maaf kepada orang-orang yang disakitinya, dan selesailah urusannya."
+stirring = "Andai kegelapan memanggil, ia tidak akan memintamu berbuat kejam. Ia akan memintamu setia. Kamu akan bertahan sedikit terlalu lama karena kebaikanmu, sampai kamu melihat siapa yang menanggung akibatnya."
+strong = "Andai kegelapan memanggil, ia akan datang sebagai seseorang yang kamu sayangi, meminta satu bantuan kecil, lalu satu lagi. Kamu akan menjaga lingkaranmu dengan segala cara dan tidak pernah menghitung biayanya. Sang Topi akan memintamu menyisakan sebagian kesetiaan itu untuk hal yang benar."
+
+[shadow.ravenclaw]
+kind = "Obsession"
+name = "Pengetahuan Terlarang"
+anchor = "Intelek & Imajinasi tinggi dan Machiavellianisme tinggi."
+evidence = "Hipotesis rancangan. Belum ada penelitian yang menguji hubungan ini."
+faint = "Andai kegelapan memanggil, ia akan meninggalkan buku terkunci di mejamu. Kamu akan mempelajari gemboknya dengan penuh minat, menulis catatan singkat tentangnya, lalu menyerahkan bukunya."
+stirring = "Andai kegelapan memanggil, ia akan datang sebagai pertanyaan yang tidak boleh diajukan siapa pun. Kamu akan meyakinkan diri bahwa kamu hanya ingin memahaminya. Itu akan tetap benar selama cukup banyak bab."
+strong = "Andai kegelapan memanggil, ia tidak perlu menggodamu. Ia cukup berkata bahwa belum pernah ada yang memecahkan hal ini. Kamu akan membaca melewati setiap peringatan demi mengakali kematian itu sendiri, lalu bertahun-tahun kemudian mengangkat kepala dan mendapati perpustakaan kosong dan teman-temanmu sudah lama pergi."
+
+[shadow.slytherin]
+kind = "Dark"
+name = "Kekuasaan"
+anchor = "Machiavellianisme dan Narsisme tinggi, dengan Kejujuran-Kerendahan Hati rendah."
+evidence = "Hubungan antara sifat-sifat ini dan Slytherin didukung penelitian (Crysel et al. 2015; Baran et al. 2025). Ceritanya rekaan."
+faint = "Andai kegelapan memanggil, ia akan menawarimu mahkota. Kamu akan memeriksa harganya, melihat siapa saja temannya, lalu memutuskan bahwa kamu bisa mendaki dengan baik tanpanya."
+stirring = "Andai kegelapan memanggil, ia akan berbicara dalam bahasamu: tempat di dekat puncak, dan daftar panjang orang yang pernah meragukanmu. Kamu akan menimbangnya lebih lama daripada yang mau kamu akui. Lalu kamu akan sadar bahwa tak seorang pun di meja itu boleh pergi."
+strong = "Andai kegelapan memanggil, ia akan mendapatimu sudah duduk di kursi terbaik. Kuasa, dan rasa lapar akan keunggulan yang menyebut dirinya ambisi: kamu akan hafal perjanjian itu di luar kepala. Sang Topi hanya akan bertanya siapa yang masih berdiri di sampingmu setelah kamu menang."

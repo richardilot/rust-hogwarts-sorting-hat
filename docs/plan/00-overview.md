@@ -11,7 +11,8 @@ made-up quiz questions. The result page explains *why*: which of the visitor's
 measured traits match the house, based on the published studies that link Hogwarts houses to
 personality traits.
 
-Working title: **Rust Sorting Hat** (private repo). See §6 before any public release.
+App name: **The Witch and Wizard Sorting Hat** (owner, 2026-12-27). The project, repo and program keep the working title
+**Rust Sorting Hat** (private repo). See §6 before any public release.
 
 ## 2. A correction that shapes the whole design
 

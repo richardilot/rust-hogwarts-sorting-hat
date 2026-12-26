@@ -397,7 +397,7 @@ def compare_result(response, case):
     equal(headings[:len(names)], names, "top reasons")
 
     details = re.search(r"<details.*?</details>", page, re.S).group(0)
-    scores = [int(score) for score in re.findall(r"<td>(\d)</td></tr>", details)]
+    scores = [int(score) for score in re.findall(r"<td[^>]*>(\d)</td></tr>", details)]
     equal(len(scores), len(case["answers"]), "rows in the answer breakdown")
     total = sum(trait["mean"] * items_of(trait["key"]) for trait in traits)
     expect(abs(sum(scores) - total) < 0.01, "the breakdown does not add up to the trait scores")
@@ -435,6 +435,76 @@ def compare_panels(page, wanted, traits):
     expect(f"{wanted['shadow']['name']}</p>" in shadow, "wrong shadow")
     current = re.search(r'aria-current="true">(\w+)<', shadow)
     equal(current and current.group(1).lower(), wanted["shadow"]["intensity"], "intensity")
+
+
+@check("FR-30")
+def every_page_links_to_its_other_languages(server):
+    code = load("results.json")[1]["code"]
+    for path in ["/", "/start", "/about", f"/r/{code}"]:
+        addresses = {lang: localised(lang, path) for lang in ["en", *load("languages.json")]}
+        for lang, address in addresses.items():
+            page = server.get(address).html
+            expect(f'<html lang="{lang}">' in page, f"{address} does not declare its language")
+            for other, target in addresses.items():
+                expect(f'href="{target}" lang="{other}"' in page, f"{address} does not link to {target}")
+    for path in ["/nl/no-such-page", "/id/r/x"]:
+        response = server.request("GET", path)
+        expect(response.status in (400, 404), f"{path}: {response.status}")
+        expect(f'<html lang="{path[1:3]}">' in response.html, f"{path}: the error is in another language")
+
+
+def localised(lang, path):
+    """English has no prefix. The landing page of the others has no slash at the end."""
+    return path if lang == "en" else f"/{lang}{path}".rstrip("/")
+
+
+@check("FR-30")
+def the_quiz_can_be_played_in_every_language(server):
+    golden = load("results.json")
+    for lang, texts in load("languages.json").items():
+        for case in (golden[1], golden[7]):
+            play_in(server, lang, texts, case)
+
+
+def play_in(server, lang, texts, case):
+    items = texts["standard"]["items"] + (texts["dark"]["items"] if case["mode"] == "x" else [])
+    page = server.post(f"/{lang}/start/version", {"v": case["mode"]}).html
+    for index, (item, digit) in enumerate(zip(items, case["answers"])):
+        labels = texts["standard" if index < STANDARD_ITEMS else "dark"]["labels"]
+        stem = [texts["stem"]] if index < STANDARD_ITEMS else []
+        for part in [lower_first(item["text"]), item["translator"], *labels, *stem]:
+            expect(part in page, f"{lang}, question {index + 1}: {part!r} is missing")
+        page = server.post(f"/{lang}/quiz/answer", {**state(page), "v": digit}).html
+        if case["mode"] == "x" and index + 1 == STANDARD_ITEMS:
+            page = server.post(f"/{lang}/quiz/answer", state(page)).html
+    form = {**state(page), "c": case["choice"]}
+    target = server.post(f"/{lang}/quiz/answer", form, status=303).headers.get("location")
+    equal(target, f"/{lang}/r/{case['code']}", "result address")
+
+
+@check("FR-30")
+def changing_the_language_keeps_the_answers(server):
+    for mode, answers in [("s", ""), ("s", "1234"), ("s", "3" * 40), ("x", "2" * 40), ("x", "5" * 67)]:
+        for prefix in ["", *(f"/{lang}" for lang in load("languages.json"))]:
+            page = server.post(f"{prefix}/quiz/language", {"m": mode, "a": answers}).html
+            equal(state(page), {"m": mode, "a": answers}, "state")
+            expect(f'action="{prefix}/quiz/answer"' in page, "the quiz goes on in another language")
+
+
+@check("FR-30, FR-09")
+def a_result_has_the_same_numbers_in_every_language(server):
+    def numbers(page):
+        return re.findall(r'<rect width="(\d+)%"', page), re.findall(r'data-house="(\w+)"', page)
+
+    for case in load("results.json"):
+        english = numbers(server.get(f"/r/{case['code']}").html)
+        for lang, texts in load("languages.json").items():
+            page = server.get(f"/{lang}/r/{case['code']}").html
+            equal(numbers(page), english, f"{case['name']} in {lang}")
+            heading = re.search(r'id="house"[^>]*>([^<]+)', page).group(1)
+            expect(heading in texts["houses"], f"{heading!r} is not a house in {lang}")
+            table = re.search(r'<table class="traits">.*?</table>', page, re.S).group(0)
+            equal(re.findall(r'<th scope="row">([^<]+)', table), texts["traits"][:7], f"traits in {lang}")
 
 
 @check("FR-09")

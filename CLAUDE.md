@@ -13,6 +13,8 @@ It is an unofficial fan project, kept in a private repo.
   `docs/plan/STATUS.md`.
 - Science data: `data/items.toml`, `data/scoring.toml`. Item texts are verbatim IPIP. Never
   reword them. Changing item `order` or count requires bumping the result-code VERSION.
+- Translations: `data/id/`, `data/nl/` and `templates/about/` (CR-006, 03 §4). A change to any English text needs the same
+  change in both. Items marked `akhtar`, `mini` or `neo` are published wording: never reword them.
 - Progress: `docs/plan/PROGRESS.md` is the save file (exact next action). `docs/plan/STATUS.md` holds
   stages, decisions, blockers and defects.
 
@@ -49,6 +51,7 @@ keep them very readable. On `learn`, **never write their function bodies**: expl
   **Only exception:** Extended-mode (18+) result pages may name the constructs Machiavellianism,
   Narcissism, Psychopathy and Dark Triad, always framed as "everyday, subclinical, not a
   diagnosis" (02 §11.8). "Evil" is never allowed.
+- These rules hold in every language. The banned words per language are in the tests of `src/domain/content.rs`.
 - Never reproduce blood-purity or supremacy framing, even as lore.
 - Age gate: birth month and year are never stored, logged or put in URLs, hidden fields or
   result codes (FR-27).

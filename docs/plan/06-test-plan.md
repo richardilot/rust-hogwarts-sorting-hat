@@ -76,12 +76,13 @@ bigger difference means a bug in one of the two.
 | FR-27 | HTTP + log capture: `bm`/`by` absent from logs, URLs, hidden fields and codes | `logs_never_contain_a_birth_month_or_answers`, `an_implausible_birth_month_is_refused_without_an_echo` | pass |
 | FR-28 | HTTP: for every item, the card returned for `v` = 1…5 is identical once the hidden answer state is masked. Content lint: quiz lines name no house or trait. Manual: Hat states | `the_next_card_does_not_depend_on_the_answer`, `quiz_lines_are_neutral`; Hat states inspected in 2.6 | pass |
 | FR-29 | HTTP: hall markup present and `aria-hidden`, outside `#card`. Manual: cheer per house; scene does not restart between questions | `the_hall_and_its_pause_control_are_outside_the_card`; headless Edge: the hall's 93 animations keep running between questions; cheer inspected in 2.6 | pass |
+| FR-30 | HTTP: every page, a whole quiz, results and errors per language. Lint: tone rules per language. Manual: layout | `tests/languages.rs`, `every_translated_item_names_its_translator`, `translations_match_the_original_in_everything_but_words`, the tone tests in `content.rs`; conformance: four checks; headless Edge at 360 and 1280 px, with a switch in the middle of a quiz | pass; read-through of both translations: owner |
 | NFR-S4 | HTTP: cross-site POST → 403; same-origin POST → 200 | `cross_site_posts_are_refused`, `rejects_other_sites` | pass |
 | NFR-P1…P9 | `docs/perf-report.md` | Final run of 2026-12-27: P1–P7 and P9 within limits. P8: 86 and 81, below the target of 95, accepted by CR-003 | pass; P8 accepted |
 | NFR-Q1 | CI green on `main` | CI on `main` and on the stage's pull request | CI |
 | NFR-Q2 | `grep -rn "unwrap()\|expect(" src/web` reviewed; `forbid(unsafe_code)` present | `clippy` refuses `unwrap`, `expect` and `panic!` outside tests; `forbid(unsafe_code)` in all three crates | pass |
 | NFR-Q3 | `src/domain` has no `axum`/`askama` imports (grep in CI) | Domain purity step in CI | pass |
-| NFR-Q4 | `just conformance URL=http://127.0.0.1:3000` passes 100 % | 22 of 22 checks. Two faults planted on purpose were both caught | pass |
+| NFR-Q4 | `just conformance URL=http://127.0.0.1:3000` passes 100 % | 26 of 26 checks since CR-006. Two faults planted on purpose were both caught | pass |
 | NFR-S1 | HTTP: no `Set-Cookie` on any route; manual: no third-party requests in DevTools | `pages_carry_the_security_headers_and_no_cookies`; headless Edge: 948 requests, all to the app itself | pass |
 | NFR-S2 | HTTP: header assertions on `/`, `/quiz`, `/r/..` | `pages_carry_the_security_headers_and_no_cookies`; conformance: headers on every response | pass |
 | NFR-S3 | HTTP: invalid inputs, 4 KB body limit | `a_body_over_4_kb_is_refused`, `a_stalled_body_times_out_after_ten_seconds` | pass |

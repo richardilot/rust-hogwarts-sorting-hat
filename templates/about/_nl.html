@@ -1,0 +1,69 @@
+  <h1>Hoe werkt dit?</h1>
+  <p class="intro">Echte vragenlijststellingen, een beetje rekenwerk en één heel oude hoed.</p>
+
+  <h2>Wat dit is</h2>
+  <p>De meeste afdelingsquizzen verzinnen hun vragen zelf. Deze leent ze uit het persoonlijkheidsonderzoek. Je beoordeelt 40 korte stellingen over jezelf, plus één vraag van de Hoed, en uit je antwoorden komen zeven scores. De Hoed vergelijkt die scores daarna met waar elke afdeling om bekendstaat.</p>
+  <p>Het is <strong>geïnspireerd op onderzoek, en gemaakt voor de lol</strong>. De test als geheel is nooit gevalideerd, en het is geen psychologisch of medisch onderzoek. Een afdeling maakt niemand goed of slecht.</p>
+
+  <h2>Waarom niet de DSM-5?</h2>
+  <p>Mensen verwachten soms dat een persoonlijkheidsquiz de DSM-5 gebruikt. Dat is een handboek waarmee behandelaars psychische stoornissen vaststellen. Het is geen persoonlijkheidstest en hoort niet thuis in een quiz als deze. Psychologen beschrijven alledaagse persoonlijkheid met eigenschappen: dingen die iedereen heeft, de een wat meer en de ander wat minder.</p>
+
+  <h2>De eigenschappen die we meten</h2>
+  <dl class="traits-list">
+    {% for (name, meaning) in traits %}
+    <div><dt>{{ name }}</dt><dd>{{ meaning }}</dd></div>
+    {% endfor %}
+  </dl>
+  <p>De eerste vijf zijn de <strong>Big Five</strong>, de best onderzochte beschrijving van persoonlijkheid. Eerlijkheid-bescheidenheid komt uit het <strong>HEXACO</strong>-model, dat haar als zesde eigenschap toevoegt. Moed is een van de <strong>VIA</strong>-karaktersterktes. Alle 40 stellingen komen uit de <a href="https://ipip.ori.org/">International Personality Item Pool</a> (IPIP), een verzameling in het publieke domein die onderzoekers over de hele wereld gebruiken.</p>
+
+  <h2 id="translation">Over deze vertaling</h2>
+  <p>De stellingen zijn oorspronkelijk Engels. Voor 20 van de 40 gebruiken we de gepubliceerde Nederlandse vertaling van Tessa Blanken, Kim Dekker en Eus van Someren, woord voor woord. De andere 20, en alle 27 stellingen van de Uitgebreide Sortering, <strong>hebben we zelf vertaald. Die vertaling is niet wetenschappelijk getoetst.</strong> Onder elke vraag staat van wie de vertaling is.</p>
+  <p>De cijfers waarmee we je vergelijken komen uit Engelstalige bronnen. Een vertaalde stelling kan net iets anders overkomen, dus in het Nederlands zijn de percentages nog wat ruwer.</p>
+
+  <h2>Hoe de Hoed beslist</h2>
+  <ol>
+    <li><strong>Hij berekent je scores.</strong> Elke eigenschap is het gemiddelde van vijf of zes antwoorden. Sommige stellingen tellen omgekeerd, dus ‘Praat niet veel’ verlaagt Extraversie.</li>
+    <li><strong>Hij vergelijkt je met doorsneemensen.</strong> Een score van 78 betekent ‘hoger dan ongeveer 78 van de 100’.</li>
+    <li><strong>Hij weegt de eigenschappen per afdeling.</strong> Moed telt het zwaarst voor Griffoendor, Vriendelijkheid voor Huffelpuf, en Intellect &amp; verbeelding voor Ravenklauw. Zwadderich zoekt een lage score op Eerlijkheid-bescheidenheid: mensen die hoog mikken en dat niet verstoppen.</li>
+    <li><strong>Hij houdt het eerlijk.</strong> We hebben een miljoen bezoekers nagebootst en de weegschaal bijgesteld tot elke afdeling ongeveer een kwart van hen kreeg.</li>
+    <li><strong>Hij luistert naar je, soms.</strong> Liggen je twee beste afdelingen bijna gelijk, dan is dat een Hatstall. Alleen dan telt je antwoord op de vraag van de Hoed, en alleen als je op een van die twee hoopte.</li>
+  </ol>
+  <p>De gewichten zijn <strong>inschattingen op basis van gepubliceerde resultaten</strong>. Ze zijn niet uit gegevens berekend. Op je uitslagpagina staat bij elke reden ‘onderzoek’ of ‘ontwerphypothese’, zodat je het verschil ziet.</p>
+
+  <h2>Wat het onderzoek vond</h2>
+  <p>Drie collegiaal getoetste studies hebben gekeken of leden van de afdelingen in persoonlijkheid verschillen.</p>
+  <ul>
+    <li><strong>Crysel en collega's (2015)</strong> vonden dat mensen uit Huffelpuf vriendelijker waren en dat mensen uit Ravenklauw meer plezier hadden in nadenken. Mensen uit Griffoendor waren iets extraverter, en mensen uit Zwadderich scoorden hoger op eigenschappen die met macht en eigenbelang te maken hebben.</li>
+    <li><strong>Jakob en collega's (2019)</strong> herhaalden het idee met meer mensen. Het patroon leek erop, maar de verschillen waren klein, en ze verdwenen bij mensen die tegen hun wens waren ingedeeld.</li>
+    <li><strong>Baran en collega's (2025)</strong> gebruikten het HEXACO-model. Mensen uit Huffelpuf scoorden hoger op Vriendelijkheid en Eerlijkheid-bescheidenheid, mensen uit Ravenklauw hadden meer plezier in nadenken, en mensen uit Zwadderich waren strategischer en competitiever. De verschillen waren duidelijker bij mensen die de boeken hadden gelezen.</li>
+  </ul>
+
+  <h2>Beperkingen</h2>
+  <ul>
+    <li>De verschillen in deze studies zijn klein tot middelgroot, en ze hangen er deels van af of fans een afdeling <em>willen</em>.</li>
+    <li>De cijfers voor ‘doorsneemensen’ zijn voorlopig, dus elk percentage is een benadering.</li>
+    <li>Het verband tussen Moed en Griffoendor is onze eigen hypothese. Geen enkele studie had het gemeten.</li>
+    <li>Iedereen komt graag goed voor de dag, zelfs bij een hoed. Daarom vertelt de quiz niet welke eigenschap een stelling meet.</li>
+    <li>Tijdens de quiz kijkt een bewegende Hoed mee. Hij reageert op elk antwoord hetzelfde, maar we hebben niet getest of hij beïnvloedt hoe mensen antwoorden.</li>
+  </ul>
+
+  <h2 id="extended">De Uitgebreide Sortering</h2>
+  <p>Volwassenen kunnen een langere versie kiezen. Daar komen de 27 stellingen van de SD3 bij, een gepubliceerde onderzoeksschaal voor alledaagse ‘duistere’ persoonlijkheidstrekken, en een verhaal over de Schaduwkant van elke afdeling. Dat vraagt extra voorzichtigheid:</p>
+  <ul>
+    <li>De cijfers voor doorsneemensen, en de manier waarop deze eigenschappen samenhangen, zijn voorlopige schattingen. De percentages zijn dus benaderingen.</li>
+    <li>Onderzoekers discussiëren nog over hoe goed de schaal werkt, en twee van de drie delen overlappen sterk. Lees de scores als ruwe hints over alledaagse persoonlijkheid. Het is geen diagnose, en je moet er geen echte beslissingen op baseren.</li>
+    <li>Eén stelling lijkt bijna precies op een stelling uit de Standaardsortering, dus dat antwoord telt iets zwaarder.</li>
+    <li>De Schaduwkant is een verhaal, geen meting, en verandert nooit iets aan je afdeling. Behalve bij Zwadderich zijn de verbanden met eigenschappen giswerk.</li>
+    <li>We vragen naar een geboortemaand en -jaar en geloven je op je woord. Dat is geen bewijs van leeftijd.</li>
+  </ul>
+  <p>De SD3 is van de makers, Daniel Jones en Delroy Paulhus. Hij is vrij te gebruiken voor onderzoek met naamsvermelding, maar hoort niet tot het publieke domein.</p>
+
+  <h2>Privacy</h2>
+  <p>Niets wat je invult wordt op de server bewaard. Er zijn geen accounts, geen cookies en geen trackers, en de pagina's laden niets van andere websites. Tijdens het spelen reizen je antwoorden mee in de pagina zelf. Je geboortemaand en -jaar worden één keer gebruikt, om je vragen te kiezen, en daarna vergeten.</p>
+  <p>Je uitslaglink <em>is</em> je uitslag: al je antwoorden zitten in de code aan het eind. Iedereen die de link van je krijgt, kan dezelfde pagina openen, met al je antwoorden erbij.</p>
+
+  <h2>Bronnen</h2>
+  {% include "about/_references.html" %}
+
+  <h2>Niet verbonden</h2>
+  <p>Dit is een onofficieel fanproject. Het is niet verbonden aan of goedgekeurd door J.K. Rowling, Warner Bros. Entertainment of Wizarding World Digital. De namen van de afdelingen zijn van hun eigenaren. De lettertypen zijn Cinzel, Cormorant Garamond en Cormorant SC, onder de <a href="https://openfontlicense.org">SIL Open Font License</a>.</p>
