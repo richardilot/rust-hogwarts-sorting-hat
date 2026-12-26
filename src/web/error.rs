@@ -20,6 +20,8 @@ pub enum AppError {
     MethodNotAllowed,
     /// The body is over the 4 KB limit (NFR-S3).
     TooLarge,
+    /// The body did not arrive in time (03 §5).
+    Timeout,
     /// Our own fault.
     Internal,
 }
@@ -32,6 +34,7 @@ impl AppError {
             Self::NotFound => StatusCode::NOT_FOUND,
             Self::MethodNotAllowed => StatusCode::METHOD_NOT_ALLOWED,
             Self::TooLarge => StatusCode::PAYLOAD_TOO_LARGE,
+            Self::Timeout => StatusCode::REQUEST_TIMEOUT,
             Self::Internal => StatusCode::INTERNAL_SERVER_ERROR,
         }
     }
@@ -66,6 +69,10 @@ impl AppError {
                 "That's a very long scroll",
                 "The Hat only needs short answers.",
             ),
+            Self::Timeout => (
+                "The Hat dozed off waiting",
+                "Your answer took too long to arrive. Please send it again.",
+            ),
         };
         ErrorPage { title, message }
     }
@@ -77,14 +84,17 @@ impl IntoResponse for AppError {
     }
 }
 
-/// Middleware: a failure that did not come from `AppError`, such as a template that could not be
-/// rendered, still gets a themed page.
-pub async fn theme_server_errors(response: Response) -> Response {
-    let has_page = response.headers().contains_key(CONTENT_TYPE);
-    if response.status() == StatusCode::INTERNAL_SERVER_ERROR && !has_page {
-        return AppError::Internal.into_response();
+/// Middleware: a failure that did not come from `AppError` still gets a themed page. That is a
+/// template that could not be rendered, or the timeout layer.
+pub async fn theme_bare_errors(response: Response) -> Response {
+    if response.headers().contains_key(CONTENT_TYPE) {
+        return response;
     }
-    response
+    match response.status() {
+        StatusCode::INTERNAL_SERVER_ERROR => AppError::Internal.into_response(),
+        StatusCode::REQUEST_TIMEOUT => AppError::Timeout.into_response(),
+        _ => response,
+    }
 }
 
 #[cfg(test)]
@@ -96,7 +106,7 @@ mod tests {
     #[tokio::test]
     async fn a_bare_server_error_becomes_a_themed_page() {
         let bare = StatusCode::INTERNAL_SERVER_ERROR.into_response();
-        let themed = theme_server_errors(bare).await;
+        let themed = theme_bare_errors(bare).await;
         assert_eq!(themed.status(), StatusCode::INTERNAL_SERVER_ERROR);
         let html = body::to_bytes(themed.into_body(), 100_000).await.unwrap();
         assert!(String::from_utf8_lossy(&html).contains("The Hat has lost its thread"));

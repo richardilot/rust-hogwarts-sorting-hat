@@ -1,0 +1,12 @@
+# Only what the build needs.
+*
+!Cargo.toml
+!Cargo.lock
+!askama.toml
+!benches
+!data
+!examples
+!src
+!static
+!templates
+**/.DS_Store

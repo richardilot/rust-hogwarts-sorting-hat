@@ -40,7 +40,7 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 | FR-13 | S | Each question shows a small footnote with the source inventory (e.g. "IPIP · Big-Five Factor Markers"). It does **not** show the trait name or keying, to avoid biasing answers. |
 | FR-14 | M | Without JavaScript the full quiz still works through plain HTML form posts (progressive enhancement). With JS, HTMX swaps only the question card. |
 | FR-15 | S | Keyboard shortcuts: keys `1`–`5` answer, `Backspace` goes back. |
-| FR-16 | S | A "Copy share link" button and a "Take it again" link on the result page. |
+| FR-16 | S | A "Copy share link" button, a "Save as PDF" button and a "Take it again" link on the result page. The PDF never shows the address, which contains the answers. It shows the answer breakdown only if the visitor ticks "Include my answers in the PDF", which is off by default (CR-005). |
 | FR-17 | M | Invalid or tampered result codes and quiz state give a themed 400/404 page, never a panic. |
 | FR-18 | M | `/healthz` returns `200 ok` (for Docker and uptime checks). |
 | FR-19 | C | An Open Graph meta image per house, so shared links preview nicely. |
@@ -83,7 +83,7 @@ Reference machine: the owner's Apple Silicon MacBook Pro, **release build**, loc
 | NFR-Q4 | **Portability contract:** a language-neutral conformance suite (JSON golden fixtures + HTTP contract tests) defines the app's behaviour. Any re-implementation, such as a Node/PHP port for the benchmark, must pass it 100 % before its numbers are compared. Architecture: a modular monolith (pure domain + web layer), deliberately **not** microservices, since a network hop would cost more than scoring itself. |
 | NFR-S1 | Stateless: **no cookies, no database, no server-side answer storage, no third-party requests** (fonts and JS are self-hosted). Age inputs follow FR-27. |
 | NFR-S4 | All POST routes reject cross-site requests: `Sec-Fetch-Site` must be `same-origin`/`none` (or absent), and `Origin`, if present, must match the host. This is CSRF defence-in-depth for a cookie-less app. |
-| NFR-S2 | Security headers: CSP `default-src 'self'` (no inline scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` locked down, `frame-ancestors 'none'`. |
+| NFR-S2 | Security headers: CSP `default-src 'self'` (no inline scripts), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` (CR-004), `Permissions-Policy` locked down, `frame-ancestors 'none'`. |
 | NFR-S3 | All inputs are strictly validated (answer digits 1–5, length bounds, code version and range). Request body limit is 4 KB. |
 | NFR-A1 | WCAG 2.2 AA: contrast ≥ 4.5:1 for text, visible focus, radio-group semantics, `aria-live` on HTMX swaps, and nothing conveyed by colour alone. |
 | NFR-A2 | `prefers-reduced-motion` disables the candle flicker, the Hat animation, the crowd and parallax. The Hat and hall stay visible as a still picture. |

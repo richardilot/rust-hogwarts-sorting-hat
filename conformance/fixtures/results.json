@@ -1,0 +1,5403 @@
+[
+  {
+    "answers": "3333333333333333333333333333333333333333",
+    "choice": 0,
+    "code": "AQCw-tzVX1Ku4fiUsQ4AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.4574,
+        "hufflepuff": -1.4377,
+        "ravenclaw": -1.3159,
+        "slytherin": 0.46
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": true,
+      "match_pct": {
+        "gryffindor": 13.1854,
+        "hufflepuff": 1.8564,
+        "ravenclaw": 2.3685,
+        "slytherin": 82.5897
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "A",
+        "H"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.0,
+          "name": "Extraversion",
+          "pct": 50.0,
+          "pomp": 50.0,
+          "z": 0.0
+        },
+        {
+          "key": "A",
+          "mean": 3.0,
+          "name": "Agreeableness",
+          "pct": 12.6549,
+          "pomp": 50.0,
+          "z": -1.1429
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "NEUTRAL"
+  },
+  {
+    "answers": "5333335133333153333351333331533333513333",
+    "choice": 0,
+    "code": "AQCqHT3Oncl-n-i6rQ4AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 3.0226,
+        "hufflepuff": -1.4377,
+        "ravenclaw": -1.3159,
+        "slytherin": 1.6059
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 94.4176,
+        "hufflepuff": 0.0126,
+        "ravenclaw": 0.0161,
+        "slytherin": 5.5537
+      },
+      "ranked": [
+        "gryffindor",
+        "slytherin",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B",
+        "E",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 5.0,
+          "name": "Extraversion",
+          "pct": 98.6866,
+          "pomp": 100.0,
+          "z": 2.2222
+        },
+        {
+          "key": "A",
+          "mean": 3.0,
+          "name": "Agreeableness",
+          "pct": 12.6549,
+          "pomp": 50.0,
+          "z": -1.1429
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 5.0,
+          "name": "Bravery",
+          "pct": 98.3938,
+          "pomp": 100.0,
+          "z": 2.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "LION"
+  },
+  {
+    "answers": "3553353311331335533533113313355331331133",
+    "choice": 0,
+    "code": "AQAG_NDGo3UXQEnyIA4AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.4574,
+        "hufflepuff": 3.224,
+        "ravenclaw": -0.7929,
+        "slytherin": -3.0618
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0634,
+        "hufflepuff": 99.9039,
+        "ravenclaw": 0.0324,
+        "slytherin": 0.0003
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "ravenclaw",
+        "slytherin"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "H",
+        "A",
+        "C"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.0,
+          "name": "Extraversion",
+          "pct": 50.0,
+          "pomp": 50.0,
+          "z": 0.0
+        },
+        {
+          "key": "A",
+          "mean": 5.0,
+          "name": "Agreeableness",
+          "pct": 95.6762,
+          "pomp": 100.0,
+          "z": 1.7143
+        },
+        {
+          "key": "C",
+          "mean": 5.0,
+          "name": "Conscientiousness",
+          "pct": 98.3551,
+          "pomp": 100.0,
+          "z": 2.1333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 5.0,
+          "name": "Honesty-Humility",
+          "pct": 99.2421,
+          "pomp": 100.0,
+          "z": 2.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "BADGER"
+  },
+  {
+    "answers": "3333533333313333335333333133333353333331",
+    "choice": 0,
+    "code": "AQDotj8RPjge5tpa8AIAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.4574,
+        "hufflepuff": -1.4377,
+        "ravenclaw": 1.9528,
+        "slytherin": 0.46
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.761,
+        "hufflepuff": 0.1071,
+        "ravenclaw": 94.3655,
+        "slytherin": 4.7664
+      },
+      "ranked": [
+        "ravenclaw",
+        "slytherin",
+        "gryffindor",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.0,
+          "name": "Extraversion",
+          "pct": 50.0,
+          "pomp": 50.0,
+          "z": 0.0
+        },
+        {
+          "key": "A",
+          "mean": 3.0,
+          "name": "Agreeableness",
+          "pct": 12.6549,
+          "pomp": 50.0,
+          "z": -1.1429
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 5.0,
+          "name": "Intellect & Imagination",
+          "pct": 97.236,
+          "pomp": 100.0,
+          "z": 1.9167
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "EAGLE"
+  },
+  {
+    "answers": "4133314253335241333142533352413335425333",
+    "choice": 0,
+    "code": "AQDPT9VyC_nfTSTsxw4AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.2826,
+        "hufflepuff": -4.2552,
+        "ravenclaw": -1.3159,
+        "slytherin": 3.951
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.4788,
+        "hufflepuff": 0.0,
+        "ravenclaw": 0.0026,
+        "slytherin": 99.5186
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A",
+        "E"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.0,
+          "name": "Extraversion",
+          "pct": 86.674,
+          "pomp": 75.0,
+          "z": 1.1111
+        },
+        {
+          "key": "A",
+          "mean": 1.0,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 1.0,
+          "name": "Honesty-Humility",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "B",
+          "mean": 4.0,
+          "name": "Bravery",
+          "pct": 76.2475,
+          "pomp": 75.0,
+          "z": 0.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "SERPENT"
+  },
+  {
+    "answers": "1252455211214134252445321424153323352322",
+    "choice": 1,
+    "code": "AQGPqnndEWmt3QbInAcAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.09,
+        "hufflepuff": 0.0916,
+        "ravenclaw": -0.8691,
+        "slytherin": -0.6404
+      },
+      "choice_used": true,
+      "hatstall": true,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 41.9785,
+        "hufflepuff": 42.115,
+        "ravenclaw": 6.1648,
+        "slytherin": 9.7416
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "slytherin",
+        "ravenclaw"
+      ],
+      "shadow": null,
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.8333,
+          "name": "Extraversion",
+          "pct": 9.7437,
+          "pomp": 20.8333,
+          "z": -1.2963
+        },
+        {
+          "key": "A",
+          "mean": 3.8333,
+          "name": "Agreeableness",
+          "pct": 51.899,
+          "pomp": 70.8333,
+          "z": 0.0476
+        },
+        {
+          "key": "C",
+          "mean": 3.6667,
+          "name": "Conscientiousness",
+          "pct": 63.8913,
+          "pomp": 66.6667,
+          "z": 0.3556
+        },
+        {
+          "key": "ES",
+          "mean": 3.8333,
+          "name": "Emotional Stability",
+          "pct": 85.0648,
+          "pomp": 70.8333,
+          "z": 1.0392
+        },
+        {
+          "key": "O",
+          "mean": 3.1667,
+          "name": "Intellect & Imagination",
+          "pct": 12.7375,
+          "pomp": 54.1667,
+          "z": -1.1389
+        },
+        {
+          "key": "H",
+          "mean": 3.6,
+          "name": "Honesty-Humility",
+          "pct": 66.5882,
+          "pomp": 65.0,
+          "z": 0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.8,
+          "name": "Bravery",
+          "pct": 66.5882,
+          "pomp": 70.0,
+          "z": 0.4286
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "TIE_WISH"
+  },
+  {
+    "answers": "1252455211214134252445321424153323352322",
+    "choice": 3,
+    "code": "AQOPqnndEWmt3QbInAcAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.09,
+        "hufflepuff": 0.0916,
+        "ravenclaw": -0.8691,
+        "slytherin": -0.6404
+      },
+      "choice_used": false,
+      "hatstall": true,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 41.9785,
+        "hufflepuff": 42.115,
+        "ravenclaw": 6.1648,
+        "slytherin": 9.7416
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "slytherin",
+        "ravenclaw"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "H",
+        "C",
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.8333,
+          "name": "Extraversion",
+          "pct": 9.7437,
+          "pomp": 20.8333,
+          "z": -1.2963
+        },
+        {
+          "key": "A",
+          "mean": 3.8333,
+          "name": "Agreeableness",
+          "pct": 51.899,
+          "pomp": 70.8333,
+          "z": 0.0476
+        },
+        {
+          "key": "C",
+          "mean": 3.6667,
+          "name": "Conscientiousness",
+          "pct": 63.8913,
+          "pomp": 66.6667,
+          "z": 0.3556
+        },
+        {
+          "key": "ES",
+          "mean": 3.8333,
+          "name": "Emotional Stability",
+          "pct": 85.0648,
+          "pomp": 70.8333,
+          "z": 1.0392
+        },
+        {
+          "key": "O",
+          "mean": 3.1667,
+          "name": "Intellect & Imagination",
+          "pct": 12.7375,
+          "pomp": 54.1667,
+          "z": -1.1389
+        },
+        {
+          "key": "H",
+          "mean": 3.6,
+          "name": "Honesty-Humility",
+          "pct": 66.5882,
+          "pomp": 65.0,
+          "z": 0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.8,
+          "name": "Bravery",
+          "pct": 66.5882,
+          "pomp": 70.0,
+          "z": 0.4286
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "TIE_NOWISH"
+  },
+  {
+    "answers": "4133314253335241333142533352413335425333555555555515551515515555155",
+    "choice": 0,
+    "code": "AgDPT9VyC_nfTSTsxw4AAAAAmDkLYC15FmQ",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.3653,
+        "hufflepuff": -4.2207,
+        "ravenclaw": -1.264,
+        "slytherin": 5.9822
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0098,
+        "hufflepuff": 0.0,
+        "ravenclaw": 0.0001,
+        "slytherin": 99.9902
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "strong",
+        "name": "Dominion",
+        "z_dt": 2.9744
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "M",
+        "P",
+        "H"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.0,
+          "name": "Extraversion",
+          "pct": 86.674,
+          "pomp": 75.0,
+          "z": 1.1111
+        },
+        {
+          "key": "A",
+          "mean": 1.0,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 1.0,
+          "name": "Honesty-Humility",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "B",
+          "mean": 4.0,
+          "name": "Bravery",
+          "pct": 76.2475,
+          "pomp": 75.0,
+          "z": 0.7143
+        },
+        {
+          "key": "M",
+          "mean": 5.0,
+          "name": "Machiavellianism",
+          "pct": 99.8267,
+          "pomp": 100.0,
+          "z": 2.9231
+        },
+        {
+          "key": "N",
+          "mean": 5.0,
+          "name": "Narcissism",
+          "pct": 99.865,
+          "pomp": 100.0,
+          "z": 3.0
+        },
+        {
+          "key": "P",
+          "mean": 5.0,
+          "name": "Psychopathy",
+          "pct": 99.865,
+          "pomp": 100.0,
+          "z": 3.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_SERPENT"
+  },
+  {
+    "answers": "3553353311331335533533113313355331331133111111111151115151151111511",
+    "choice": 0,
+    "code": "AgAG_NDGo3UXQEnyIA4AAAAABM4EmmZOTwM",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.3747,
+        "hufflepuff": 3.2585,
+        "ravenclaw": -0.741,
+        "slytherin": -5.6339
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0698,
+        "hufflepuff": 99.8967,
+        "ravenclaw": 0.0335,
+        "slytherin": 0.0
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "ravenclaw",
+        "slytherin"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "hufflepuff",
+        "intensity": "faint",
+        "name": "Blind Loyalty",
+        "z_dt": -2.6667
+      },
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "H",
+        "A",
+        "C"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.0,
+          "name": "Extraversion",
+          "pct": 50.0,
+          "pomp": 50.0,
+          "z": 0.0
+        },
+        {
+          "key": "A",
+          "mean": 5.0,
+          "name": "Agreeableness",
+          "pct": 95.6762,
+          "pomp": 100.0,
+          "z": 1.7143
+        },
+        {
+          "key": "C",
+          "mean": 5.0,
+          "name": "Conscientiousness",
+          "pct": 98.3551,
+          "pomp": 100.0,
+          "z": 2.1333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 5.0,
+          "name": "Honesty-Humility",
+          "pct": 99.2421,
+          "pomp": 100.0,
+          "z": 2.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        },
+        {
+          "key": "M",
+          "mean": 1.0,
+          "name": "Machiavellianism",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "N",
+          "mean": 1.0,
+          "name": "Narcissism",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "P",
+          "mean": 1.0,
+          "name": "Psychopathy",
+          "pct": 2.275,
+          "pomp": 0.0,
+          "z": -2.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_BADGER"
+  },
+  {
+    "answers": "5335333133133353353331331333533133313313111111111151115151151111511",
+    "choice": 0,
+    "code": "AgAMJngg6q1-awboUgwAAAAABM4EmmZOTwM",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.3187,
+        "hufflepuff": -1.7419,
+        "ravenclaw": -1.264,
+        "slytherin": -3.8605
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 99.2124,
+        "hufflepuff": 0.2178,
+        "ravenclaw": 0.5666,
+        "slytherin": 0.0031
+      },
+      "ranked": [
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff",
+        "slytherin"
+      ],
+      "shadow": {
+        "borrowed_courage": true,
+        "house": "gryffindor",
+        "intensity": "faint",
+        "name": "The Borrowed Courage",
+        "z_dt": -2.6667
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "E",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 5.0,
+          "name": "Extraversion",
+          "pct": 98.6866,
+          "pomp": 100.0,
+          "z": 2.2222
+        },
+        {
+          "key": "A",
+          "mean": 3.0,
+          "name": "Agreeableness",
+          "pct": 12.6549,
+          "pomp": 50.0,
+          "z": -1.1429
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 5.0,
+          "name": "Emotional Stability",
+          "pct": 99.2062,
+          "pomp": 100.0,
+          "z": 2.4118
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        },
+        {
+          "key": "M",
+          "mean": 1.0,
+          "name": "Machiavellianism",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "N",
+          "mean": 1.0,
+          "name": "Narcissism",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "P",
+          "mean": 1.0,
+          "name": "Psychopathy",
+          "pct": 2.275,
+          "pomp": 0.0,
+          "z": -2.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_LION_BORROWED"
+  },
+  {
+    "answers": "3222352355511441124532344113532552413451",
+    "choice": 1,
+    "code": "AQGBQr83qQBZI374gQUAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.5807,
+        "hufflepuff": -1.1996,
+        "ravenclaw": 0.7869,
+        "slytherin": -1.2646
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 5.8964,
+        "hufflepuff": 1.7101,
+        "ravenclaw": 90.8919,
+        "slytherin": 1.5016
+      },
+      "ranked": [
+        "ravenclaw",
+        "gryffindor",
+        "hufflepuff",
+        "slytherin"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.0,
+          "name": "Extraversion",
+          "pct": 86.674,
+          "pomp": 75.0,
+          "z": 1.1111
+        },
+        {
+          "key": "A",
+          "mean": 2.1667,
+          "name": "Agreeableness",
+          "pct": 0.9815,
+          "pomp": 29.1667,
+          "z": -2.3333
+        },
+        {
+          "key": "C",
+          "mean": 1.6667,
+          "name": "Conscientiousness",
+          "pct": 1.0413,
+          "pomp": 16.6667,
+          "z": -2.3111
+        },
+        {
+          "key": "ES",
+          "mean": 1.5,
+          "name": "Emotional Stability",
+          "pct": 4.4015,
+          "pomp": 12.5,
+          "z": -1.7059
+        },
+        {
+          "key": "O",
+          "mean": 4.5,
+          "name": "Intellect & Imagination",
+          "pct": 86.067,
+          "pomp": 87.5,
+          "z": 1.0833
+        },
+        {
+          "key": "H",
+          "mean": 4.8,
+          "name": "Honesty-Humility",
+          "pct": 98.3938,
+          "pomp": 95.0,
+          "z": 2.1429
+        },
+        {
+          "key": "B",
+          "mean": 2.8,
+          "name": "Bravery",
+          "pct": 15.8655,
+          "pomp": 45.0,
+          "z": -1.0
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_01"
+  },
+  {
+    "answers": "4325515143125153245152341141423253524511243443343515451525223232324",
+    "choice": 3,
+    "code": "AgM8NId-Wk5WCgd2GQEAAAAAp2mr97zuEUQ",
+    "expected": {
+      "affinity": {
+        "gryffindor": 3.2247,
+        "hufflepuff": -3.7512,
+        "ravenclaw": 1.5144,
+        "slytherin": 3.0534
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 57.3827,
+        "hufflepuff": 0.0001,
+        "ravenclaw": 1.8759,
+        "slytherin": 40.7413
+      },
+      "ranked": [
+        "gryffindor",
+        "slytherin",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "gryffindor",
+        "intensity": "strong",
+        "name": "Glory & Recklessness",
+        "z_dt": 1.3647
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B",
+        "E",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.3333,
+          "name": "Extraversion",
+          "pct": 93.0761,
+          "pomp": 83.3333,
+          "z": 1.4815
+        },
+        {
+          "key": "A",
+          "mean": 2.5,
+          "name": "Agreeableness",
+          "pct": 3.1645,
+          "pomp": 37.5,
+          "z": -1.8571
+        },
+        {
+          "key": "C",
+          "mean": 2.1667,
+          "name": "Conscientiousness",
+          "pct": 5.0042,
+          "pomp": 29.1667,
+          "z": -1.6444
+        },
+        {
+          "key": "ES",
+          "mean": 4.6667,
+          "name": "Emotional Stability",
+          "pct": 97.8288,
+          "pomp": 91.6667,
+          "z": 2.0196
+        },
+        {
+          "key": "O",
+          "mean": 4.8333,
+          "name": "Intellect & Imagination",
+          "pct": 94.9382,
+          "pomp": 95.8333,
+          "z": 1.6389
+        },
+        {
+          "key": "H",
+          "mean": 1.6,
+          "name": "Honesty-Humility",
+          "pct": 0.7579,
+          "pomp": 15.0,
+          "z": -2.4286
+        },
+        {
+          "key": "B",
+          "mean": 5.0,
+          "name": "Bravery",
+          "pct": 98.3938,
+          "pomp": 100.0,
+          "z": 2.1429
+        },
+        {
+          "key": "M",
+          "mean": 3.3333,
+          "name": "Machiavellianism",
+          "pct": 64.0193,
+          "pomp": 58.3333,
+          "z": 0.359
+        },
+        {
+          "key": "N",
+          "mean": 4.7778,
+          "name": "Narcissism",
+          "pct": 99.865,
+          "pomp": 94.4444,
+          "z": 3.0
+        },
+        {
+          "key": "P",
+          "mean": 2.7778,
+          "name": "Psychopathy",
+          "pct": 76.8843,
+          "pomp": 44.4444,
+          "z": 0.735
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_01"
+  },
+  {
+    "answers": "5324353143431352234451533213513342314323",
+    "choice": 4,
+    "code": "AQRNMDmpbFtCwOHMiw0AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.1732,
+        "hufflepuff": -1.5093,
+        "ravenclaw": -0.5859,
+        "slytherin": -0.4233
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 92.9908,
+        "hufflepuff": 0.4349,
+        "ravenclaw": 2.7574,
+        "slytherin": 3.8169
+      },
+      "ranked": [
+        "gryffindor",
+        "slytherin",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "E",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 5.0,
+          "name": "Extraversion",
+          "pct": 98.6866,
+          "pomp": 100.0,
+          "z": 2.2222
+        },
+        {
+          "key": "A",
+          "mean": 1.8333,
+          "name": "Agreeableness",
+          "pct": 0.2481,
+          "pomp": 20.8333,
+          "z": -2.8095
+        },
+        {
+          "key": "C",
+          "mean": 2.6667,
+          "name": "Conscientiousness",
+          "pct": 16.4092,
+          "pomp": 41.6667,
+          "z": -0.9778
+        },
+        {
+          "key": "ES",
+          "mean": 3.1667,
+          "name": "Emotional Stability",
+          "pct": 60.0601,
+          "pomp": 54.1667,
+          "z": 0.2549
+        },
+        {
+          "key": "O",
+          "mean": 3.5,
+          "name": "Intellect & Imagination",
+          "pct": 27.9834,
+          "pomp": 62.5,
+          "z": -0.5833
+        },
+        {
+          "key": "H",
+          "mean": 4.6,
+          "name": "Honesty-Humility",
+          "pct": 96.8355,
+          "pomp": 90.0,
+          "z": 1.8571
+        },
+        {
+          "key": "B",
+          "mean": 3.4,
+          "name": "Bravery",
+          "pct": 44.3202,
+          "pomp": 60.0,
+          "z": -0.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_02"
+  },
+  {
+    "answers": "3211214223554252113131335444521424322555322211233535342414241112521",
+    "choice": 1,
+    "code": "AgFNGF0KWfKfCLu0Nh0AAAAAIit0Wa9mnAc",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.0634,
+        "hufflepuff": -3.0556,
+        "ravenclaw": -3.1652,
+        "slytherin": 0.1224
+      },
+      "choice_used": true,
+      "hatstall": true,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 46.9752,
+        "hufflepuff": 0.0918,
+        "ravenclaw": 0.0737,
+        "slytherin": 52.8593
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "hufflepuff",
+        "ravenclaw"
+      ],
+      "shadow": {
+        "borrowed_courage": true,
+        "house": "gryffindor",
+        "intensity": "faint",
+        "name": "The Borrowed Courage",
+        "z_dt": -0.2175
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "E"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.3333,
+          "name": "Extraversion",
+          "pct": 93.0761,
+          "pomp": 83.3333,
+          "z": 1.4815
+        },
+        {
+          "key": "A",
+          "mean": 2.8333,
+          "name": "Agreeableness",
+          "pct": 8.3647,
+          "pomp": 45.8333,
+          "z": -1.381
+        },
+        {
+          "key": "C",
+          "mean": 1.6667,
+          "name": "Conscientiousness",
+          "pct": 1.0413,
+          "pomp": 16.6667,
+          "z": -2.3111
+        },
+        {
+          "key": "ES",
+          "mean": 1.1667,
+          "name": "Emotional Stability",
+          "pct": 1.7951,
+          "pomp": 4.1667,
+          "z": -2.098
+        },
+        {
+          "key": "O",
+          "mean": 1.8333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 20.8333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 1.6,
+          "name": "Honesty-Humility",
+          "pct": 0.7579,
+          "pomp": 15.0,
+          "z": -2.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.2,
+          "name": "Bravery",
+          "pct": 33.4118,
+          "pomp": 55.0,
+          "z": -0.4286
+        },
+        {
+          "key": "M",
+          "mean": 2.1111,
+          "name": "Machiavellianism",
+          "pct": 6.4084,
+          "pomp": 27.7778,
+          "z": -1.5214
+        },
+        {
+          "key": "N",
+          "mean": 4.1111,
+          "name": "Narcissism",
+          "pct": 98.5562,
+          "pomp": 77.7778,
+          "z": 2.1852
+        },
+        {
+          "key": "P",
+          "mean": 1.4444,
+          "name": "Psychopathy",
+          "pct": 9.4047,
+          "pomp": 11.1111,
+          "z": -1.3162
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_02"
+  },
+  {
+    "answers": "1354425532124125455254311131244153551111",
+    "choice": 2,
+    "code": "AQJpPMz6RuZj4_jTCwAAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.6222,
+        "hufflepuff": -0.665,
+        "ravenclaw": 1.8002,
+        "slytherin": 1.2566
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 34.2553,
+        "hufflepuff": 0.3532,
+        "ravenclaw": 48.9047,
+        "slytherin": 16.4868
+      },
+      "ranked": [
+        "ravenclaw",
+        "gryffindor",
+        "slytherin",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O",
+        "C"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.5,
+          "name": "Extraversion",
+          "pct": 4.779,
+          "pomp": 12.5,
+          "z": -1.6667
+        },
+        {
+          "key": "A",
+          "mean": 3.8333,
+          "name": "Agreeableness",
+          "pct": 51.899,
+          "pomp": 70.8333,
+          "z": 0.0476
+        },
+        {
+          "key": "C",
+          "mean": 4.5,
+          "name": "Conscientiousness",
+          "pct": 92.8767,
+          "pomp": 87.5,
+          "z": 1.4667
+        },
+        {
+          "key": "ES",
+          "mean": 4.8333,
+          "name": "Emotional Stability",
+          "pct": 98.6644,
+          "pomp": 95.8333,
+          "z": 2.2157
+        },
+        {
+          "key": "O",
+          "mean": 4.6667,
+          "name": "Intellect & Imagination",
+          "pct": 91.3261,
+          "pomp": 91.6667,
+          "z": 1.3611
+        },
+        {
+          "key": "H",
+          "mean": 2.4,
+          "name": "Honesty-Humility",
+          "pct": 9.9271,
+          "pomp": 35.0,
+          "z": -1.2857
+        },
+        {
+          "key": "B",
+          "mean": 5.0,
+          "name": "Bravery",
+          "pct": 98.3938,
+          "pomp": 100.0,
+          "z": 2.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_03"
+  },
+  {
+    "answers": "2231513242525231414122545254412554425351344233233515541514151121521",
+    "choice": 3,
+    "code": "AgOvljy2S2EH6Yt1YAUAAAAAPtutzveSegc",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.6841,
+        "hufflepuff": -3.882,
+        "ravenclaw": 1.1875,
+        "slytherin": 1.4771
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.8432,
+        "hufflepuff": 0.0014,
+        "ravenclaw": 35.6106,
+        "slytherin": 63.5448
+      },
+      "ranked": [
+        "slytherin",
+        "ravenclaw",
+        "gryffindor",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "stirring",
+        "name": "Dominion",
+        "z_dt": 0.396
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "N",
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.5,
+          "name": "Extraversion",
+          "pct": 71.0743,
+          "pomp": 62.5,
+          "z": 0.5556
+        },
+        {
+          "key": "A",
+          "mean": 1.3333,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 1.0,
+          "name": "Emotional Stability",
+          "pct": 1.0892,
+          "pomp": 0.0,
+          "z": -2.2941
+        },
+        {
+          "key": "O",
+          "mean": 4.5,
+          "name": "Intellect & Imagination",
+          "pct": 86.067,
+          "pomp": 87.5,
+          "z": 1.0833
+        },
+        {
+          "key": "H",
+          "mean": 1.2,
+          "name": "Honesty-Humility",
+          "pct": 0.135,
+          "pomp": 5.0,
+          "z": -3.0
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        },
+        {
+          "key": "M",
+          "mean": 3.0,
+          "name": "Machiavellianism",
+          "pct": 43.8866,
+          "pomp": 50.0,
+          "z": -0.1538
+        },
+        {
+          "key": "N",
+          "mean": 4.7778,
+          "name": "Narcissism",
+          "pct": 99.865,
+          "pomp": 94.4444,
+          "z": 3.0
+        },
+        {
+          "key": "P",
+          "mean": 1.2222,
+          "name": "Psychopathy",
+          "pct": 4.8647,
+          "pomp": 5.5556,
+          "z": -1.6581
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_03"
+  },
+  {
+    "answers": "4451354221541154421443115521435411532154",
+    "choice": 1,
+    "code": "AQEKfvVCdOyeqLplaBYAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.4136,
+        "hufflepuff": 2.0689,
+        "ravenclaw": -2.389,
+        "slytherin": -1.2888
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 21.2154,
+        "hufflepuff": 78.6787,
+        "ravenclaw": 0.0106,
+        "slytherin": 0.0954
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "slytherin",
+        "ravenclaw"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "H",
+        "C",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.8333,
+          "name": "Extraversion",
+          "pct": 82.2758,
+          "pomp": 70.8333,
+          "z": 0.9259
+        },
+        {
+          "key": "A",
+          "mean": 4.0,
+          "name": "Agreeableness",
+          "pct": 61.2451,
+          "pomp": 75.0,
+          "z": 0.2857
+        },
+        {
+          "key": "C",
+          "mean": 4.8333,
+          "name": "Conscientiousness",
+          "pct": 97.2005,
+          "pomp": 95.8333,
+          "z": 1.9111
+        },
+        {
+          "key": "ES",
+          "mean": 1.3333,
+          "name": "Emotional Stability",
+          "pct": 2.8588,
+          "pomp": 8.3333,
+          "z": -1.902
+        },
+        {
+          "key": "O",
+          "mean": 1.6667,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 16.6667,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 4.6,
+          "name": "Honesty-Humility",
+          "pct": 96.8355,
+          "pomp": 90.0,
+          "z": 1.8571
+        },
+        {
+          "key": "B",
+          "mean": 4.6,
+          "name": "Bravery",
+          "pct": 94.1958,
+          "pomp": 90.0,
+          "z": 1.5714
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_04"
+  },
+  {
+    "answers": "5135552252111552254411421325412231325411111211112251115151414455245",
+    "choice": 2,
+    "code": "AgJ5Ilnwp_p8USke6AAAAAAAGBPuoIpixWA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.6678,
+        "hufflepuff": -1.8142,
+        "ravenclaw": 0.5992,
+        "slytherin": -2.2787
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 7.2758,
+        "hufflepuff": 0.7348,
+        "ravenclaw": 91.6992,
+        "slytherin": 0.2902
+      },
+      "ranked": [
+        "ravenclaw",
+        "gryffindor",
+        "hufflepuff",
+        "slytherin"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "ravenclaw",
+        "intensity": "faint",
+        "name": "Forbidden Knowledge",
+        "z_dt": -0.9012
+      },
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.5,
+          "name": "Extraversion",
+          "pct": 95.221,
+          "pomp": 87.5,
+          "z": 1.6667
+        },
+        {
+          "key": "A",
+          "mean": 1.3333,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 2.8333,
+          "name": "Conscientiousness",
+          "pct": 22.4958,
+          "pomp": 45.8333,
+          "z": -0.7556
+        },
+        {
+          "key": "ES",
+          "mean": 4.8333,
+          "name": "Emotional Stability",
+          "pct": 98.6644,
+          "pomp": 95.8333,
+          "z": 2.2157
+        },
+        {
+          "key": "O",
+          "mean": 4.1667,
+          "name": "Intellect & Imagination",
+          "pct": 70.1173,
+          "pomp": 79.1667,
+          "z": 0.5278
+        },
+        {
+          "key": "H",
+          "mean": 4.6,
+          "name": "Honesty-Humility",
+          "pct": 96.8355,
+          "pomp": 90.0,
+          "z": 1.8571
+        },
+        {
+          "key": "B",
+          "mean": 1.6,
+          "name": "Bravery",
+          "pct": 0.3321,
+          "pomp": 15.0,
+          "z": -2.7143
+        },
+        {
+          "key": "M",
+          "mean": 1.2222,
+          "name": "Machiavellianism",
+          "pct": 0.1933,
+          "pomp": 5.5556,
+          "z": -2.8889
+        },
+        {
+          "key": "N",
+          "mean": 1.1111,
+          "name": "Narcissism",
+          "pct": 0.244,
+          "pomp": 2.7778,
+          "z": -2.8148
+        },
+        {
+          "key": "P",
+          "mean": 4.4444,
+          "name": "Psychopathy",
+          "pct": 99.865,
+          "pomp": 86.1111,
+          "z": 3.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_04"
+  },
+  {
+    "answers": "3111252345551342121532354425431411143455",
+    "choice": 3,
+    "code": "AQMUWsL50QK1YQAaCh0AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.8989,
+        "hufflepuff": -1.2682,
+        "ravenclaw": -3.3478,
+        "slytherin": -1.7808
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 17.0873,
+        "hufflepuff": 60.3292,
+        "ravenclaw": 0.9422,
+        "slytherin": 21.6413
+      },
+      "ranked": [
+        "hufflepuff",
+        "slytherin",
+        "gryffindor",
+        "ravenclaw"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "H",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.3333,
+          "name": "Extraversion",
+          "pct": 64.4447,
+          "pomp": 58.3333,
+          "z": 0.3704
+        },
+        {
+          "key": "A",
+          "mean": 2.3333,
+          "name": "Agreeableness",
+          "pct": 1.8075,
+          "pomp": 33.3333,
+          "z": -2.0952
+        },
+        {
+          "key": "C",
+          "mean": 1.1667,
+          "name": "Conscientiousness",
+          "pct": 0.1452,
+          "pomp": 4.1667,
+          "z": -2.9778
+        },
+        {
+          "key": "ES",
+          "mean": 1.5,
+          "name": "Emotional Stability",
+          "pct": 4.4015,
+          "pomp": 12.5,
+          "z": -1.7059
+        },
+        {
+          "key": "O",
+          "mean": 1.3333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 4.8,
+          "name": "Honesty-Humility",
+          "pct": 98.3938,
+          "pomp": 95.0,
+          "z": 2.1429
+        },
+        {
+          "key": "B",
+          "mean": 2.0,
+          "name": "Bravery",
+          "pct": 1.6062,
+          "pomp": 25.0,
+          "z": -2.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_05"
+  },
+  {
+    "answers": "4334125123145154241153333442444315522415221232331231133152251122412",
+    "choice": 0,
+    "code": "AgCD752UdaRk9GnaRxgAAAAAQcdwmZZXXBc",
+    "expected": {
+      "affinity": {
+        "gryffindor": 2.6997,
+        "hufflepuff": -2.2832,
+        "ravenclaw": -2.8601,
+        "slytherin": -0.8395
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 99.9096,
+        "hufflepuff": 0.0047,
+        "ravenclaw": 0.0015,
+        "slytherin": 0.0842
+      },
+      "ranked": [
+        "gryffindor",
+        "slytherin",
+        "hufflepuff",
+        "ravenclaw"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "gryffindor",
+        "intensity": "faint",
+        "name": "Glory & Recklessness",
+        "z_dt": -1.3951
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B",
+        "E",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.1667,
+          "name": "Extraversion",
+          "pct": 90.2563,
+          "pomp": 79.1667,
+          "z": 1.2963
+        },
+        {
+          "key": "A",
+          "mean": 3.6667,
+          "name": "Agreeableness",
+          "pct": 42.4468,
+          "pomp": 66.6667,
+          "z": -0.1905
+        },
+        {
+          "key": "C",
+          "mean": 2.8333,
+          "name": "Conscientiousness",
+          "pct": 22.4958,
+          "pomp": 45.8333,
+          "z": -0.7556
+        },
+        {
+          "key": "ES",
+          "mean": 4.0,
+          "name": "Emotional Stability",
+          "pct": 89.1639,
+          "pomp": 75.0,
+          "z": 1.2353
+        },
+        {
+          "key": "O",
+          "mean": 1.3333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 1.4,
+          "name": "Honesty-Humility",
+          "pct": 0.3321,
+          "pomp": 10.0,
+          "z": -2.7143
+        },
+        {
+          "key": "B",
+          "mean": 4.8,
+          "name": "Bravery",
+          "pct": 96.8355,
+          "pomp": 95.0,
+          "z": 1.8571
+        },
+        {
+          "key": "M",
+          "mean": 2.1111,
+          "name": "Machiavellianism",
+          "pct": 6.4084,
+          "pomp": 27.7778,
+          "z": -1.5214
+        },
+        {
+          "key": "N",
+          "mean": 1.8889,
+          "name": "Narcissism",
+          "pct": 6.4442,
+          "pomp": 22.2222,
+          "z": -1.5185
+        },
+        {
+          "key": "P",
+          "mean": 1.5556,
+          "name": "Psychopathy",
+          "pct": 12.6043,
+          "pomp": 13.8889,
+          "z": -1.1453
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_05"
+  },
+  {
+    "answers": "2225234533144322141344531551231114533533",
+    "choice": 2,
+    "code": "AQLulGxtn4-R2sj2Kg8AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.8522,
+        "hufflepuff": -3.5952,
+        "ravenclaw": -3.1735,
+        "slytherin": 2.0587
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 8.2181,
+        "hufflepuff": 0.0011,
+        "ravenclaw": 0.0026,
+        "slytherin": 91.7782
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A",
+        "B"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.0,
+          "name": "Extraversion",
+          "pct": 13.326,
+          "pomp": 25.0,
+          "z": -1.1111
+        },
+        {
+          "key": "A",
+          "mean": 2.3333,
+          "name": "Agreeableness",
+          "pct": 1.8075,
+          "pomp": 33.3333,
+          "z": -2.0952
+        },
+        {
+          "key": "C",
+          "mean": 1.8333,
+          "name": "Conscientiousness",
+          "pct": 1.8359,
+          "pomp": 20.8333,
+          "z": -2.0889
+        },
+        {
+          "key": "ES",
+          "mean": 4.5,
+          "name": "Emotional Stability",
+          "pct": 96.5888,
+          "pomp": 87.5,
+          "z": 1.8235
+        },
+        {
+          "key": "O",
+          "mean": 1.6667,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 16.6667,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 2.2,
+          "name": "Honesty-Humility",
+          "pct": 5.8042,
+          "pomp": 30.0,
+          "z": -1.5714
+        },
+        {
+          "key": "B",
+          "mean": 4.2,
+          "name": "Bravery",
+          "pct": 84.1345,
+          "pomp": 80.0,
+          "z": 1.0
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_06"
+  },
+  {
+    "answers": "3522425433444133112155133251133445451433342243332535543333434555354",
+    "choice": 2,
+    "code": "AgImvCcYXgTWFH402w4AAAAA62wwEwPQD1E",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.8706,
+        "hufflepuff": -1.8699,
+        "ravenclaw": -1.1659,
+        "slytherin": 2.8151
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 2.0046,
+        "hufflepuff": 0.0084,
+        "ravenclaw": 0.0341,
+        "slytherin": 97.9529
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "strong",
+        "name": "Dominion",
+        "z_dt": 1.4207
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "P",
+        "H",
+        "N"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.8333,
+          "name": "Extraversion",
+          "pct": 9.7437,
+          "pomp": 20.8333,
+          "z": -1.2963
+        },
+        {
+          "key": "A",
+          "mean": 4.0,
+          "name": "Agreeableness",
+          "pct": 61.2451,
+          "pomp": 75.0,
+          "z": 0.2857
+        },
+        {
+          "key": "C",
+          "mean": 2.3333,
+          "name": "Conscientiousness",
+          "pct": 7.7481,
+          "pomp": 33.3333,
+          "z": -1.4222
+        },
+        {
+          "key": "ES",
+          "mean": 2.1667,
+          "name": "Emotional Stability",
+          "pct": 17.8377,
+          "pomp": 29.1667,
+          "z": -0.9216
+        },
+        {
+          "key": "O",
+          "mean": 3.1667,
+          "name": "Intellect & Imagination",
+          "pct": 12.7375,
+          "pomp": 54.1667,
+          "z": -1.1389
+        },
+        {
+          "key": "H",
+          "mean": 1.4,
+          "name": "Honesty-Humility",
+          "pct": 0.3321,
+          "pomp": 10.0,
+          "z": -2.7143
+        },
+        {
+          "key": "B",
+          "mean": 4.8,
+          "name": "Bravery",
+          "pct": 96.8355,
+          "pomp": 95.0,
+          "z": 1.8571
+        },
+        {
+          "key": "M",
+          "mean": 2.8889,
+          "name": "Machiavellianism",
+          "pct": 37.2671,
+          "pomp": 47.2222,
+          "z": -0.3248
+        },
+        {
+          "key": "N",
+          "mean": 3.7778,
+          "name": "Narcissism",
+          "pct": 94.841,
+          "pomp": 69.4444,
+          "z": 1.6296
+        },
+        {
+          "key": "P",
+          "mean": 4.2222,
+          "name": "Psychopathy",
+          "pct": 99.8448,
+          "pomp": 80.5556,
+          "z": 2.9573
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_06"
+  },
+  {
+    "answers": "1123213544434312341114544455213425154445",
+    "choice": 4,
+    "code": "AQTES56gTMXTi20G7BsAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -2.9503,
+        "hufflepuff": -4.4905,
+        "ravenclaw": -3.0428,
+        "slytherin": 2.5991
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0015,
+        "hufflepuff": 0.0001,
+        "ravenclaw": 0.0013,
+        "slytherin": 99.9972
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.3333,
+          "name": "Extraversion",
+          "pct": 3.2023,
+          "pomp": 8.3333,
+          "z": -1.8519
+        },
+        {
+          "key": "A",
+          "mean": 1.5,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 12.5,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 2.3333,
+          "name": "Conscientiousness",
+          "pct": 7.7481,
+          "pomp": 33.3333,
+          "z": -1.4222
+        },
+        {
+          "key": "ES",
+          "mean": 2.5,
+          "name": "Emotional Stability",
+          "pct": 29.826,
+          "pomp": 37.5,
+          "z": -0.5294
+        },
+        {
+          "key": "O",
+          "mean": 1.8333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 20.8333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 1.2,
+          "name": "Honesty-Humility",
+          "pct": 0.135,
+          "pomp": 5.0,
+          "z": -3.0
+        },
+        {
+          "key": "B",
+          "mean": 1.8,
+          "name": "Bravery",
+          "pct": 0.7579,
+          "pomp": 20.0,
+          "z": -2.4286
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_07"
+  },
+  {
+    "answers": "1221322553355321131125554443123424455335122121212322424234151112511",
+    "choice": 0,
+    "code": "AgBs8P9Cnrz9525MkBoAAAAAH0EeKUCqeQM",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.8224,
+        "hufflepuff": -4.1787,
+        "ravenclaw": -3.0344,
+        "slytherin": -1.4962
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 33.1389,
+        "hufflepuff": 0.2977,
+        "ravenclaw": 2.9347,
+        "slytherin": 63.6287
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "faint",
+        "name": "Dominion",
+        "z_dt": -1.3523
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A",
+        "N"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.1667,
+          "name": "Extraversion",
+          "pct": 2.0823,
+          "pomp": 4.1667,
+          "z": -2.037
+        },
+        {
+          "key": "A",
+          "mean": 1.3333,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 2.1667,
+          "name": "Conscientiousness",
+          "pct": 5.0042,
+          "pomp": 29.1667,
+          "z": -1.6444
+        },
+        {
+          "key": "ES",
+          "mean": 2.3333,
+          "name": "Emotional Stability",
+          "pct": 23.4076,
+          "pomp": 33.3333,
+          "z": -0.7255
+        },
+        {
+          "key": "O",
+          "mean": 1.6667,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 16.6667,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 1.6,
+          "name": "Honesty-Humility",
+          "pct": 0.7579,
+          "pomp": 15.0,
+          "z": -2.4286
+        },
+        {
+          "key": "B",
+          "mean": 2.8,
+          "name": "Bravery",
+          "pct": 15.8655,
+          "pomp": 45.0,
+          "z": -1.0
+        },
+        {
+          "key": "M",
+          "mean": 1.5556,
+          "name": "Machiavellianism",
+          "pct": 0.8749,
+          "pomp": 13.8889,
+          "z": -2.3761
+        },
+        {
+          "key": "N",
+          "mean": 2.8889,
+          "name": "Narcissism",
+          "pct": 55.8887,
+          "pomp": 47.2222,
+          "z": 0.1481
+        },
+        {
+          "key": "P",
+          "mean": 1.1111,
+          "name": "Psychopathy",
+          "pct": 3.3695,
+          "pomp": 2.7778,
+          "z": -1.8291
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_07"
+  },
+  {
+    "answers": "4144414151214332445131511153435154225211",
+    "choice": 4,
+    "code": "AQTpXSPyhLQIeIWXbwAAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.6281,
+        "hufflepuff": -3.6249,
+        "ravenclaw": 2.0726,
+        "slytherin": 3.3547
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.3961,
+        "hufflepuff": 0.0001,
+        "ravenclaw": 7.1191,
+        "slytherin": 92.4848
+      },
+      "ranked": [
+        "slytherin",
+        "ravenclaw",
+        "gryffindor",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A",
+        "E"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.1667,
+          "name": "Extraversion",
+          "pct": 90.2563,
+          "pomp": 79.1667,
+          "z": 1.2963
+        },
+        {
+          "key": "A",
+          "mean": 1.5,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 12.5,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 4.5,
+          "name": "Conscientiousness",
+          "pct": 92.8767,
+          "pomp": 87.5,
+          "z": 1.4667
+        },
+        {
+          "key": "ES",
+          "mean": 4.5,
+          "name": "Emotional Stability",
+          "pct": 96.5888,
+          "pomp": 87.5,
+          "z": 1.8235
+        },
+        {
+          "key": "O",
+          "mean": 4.8333,
+          "name": "Intellect & Imagination",
+          "pct": 94.9382,
+          "pomp": 95.8333,
+          "z": 1.6389
+        },
+        {
+          "key": "H",
+          "mean": 1.4,
+          "name": "Honesty-Humility",
+          "pct": 0.3321,
+          "pomp": 10.0,
+          "z": -2.7143
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_08"
+  },
+  {
+    "answers": "2514121413252345121234152535251232241524433543434443223243252211521",
+    "choice": 4,
+    "code": "AgQoellzPi9MG79oxxMAAAAAinLp8xgmdAc",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.7348,
+        "hufflepuff": -0.2593,
+        "ravenclaw": -3.2524,
+        "slytherin": -0.9571
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 4.0142,
+        "hufflepuff": 76.7771,
+        "ravenclaw": 0.193,
+        "slytherin": 19.0157
+      },
+      "ranked": [
+        "hufflepuff",
+        "slytherin",
+        "gryffindor",
+        "ravenclaw"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "hufflepuff",
+        "intensity": "faint",
+        "name": "Blind Loyalty",
+        "z_dt": -0.284
+      },
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.3333,
+          "name": "Extraversion",
+          "pct": 22.9425,
+          "pomp": 33.3333,
+          "z": -0.7407
+        },
+        {
+          "key": "A",
+          "mean": 5.0,
+          "name": "Agreeableness",
+          "pct": 95.6762,
+          "pomp": 100.0,
+          "z": 1.7143
+        },
+        {
+          "key": "C",
+          "mean": 1.3333,
+          "name": "Conscientiousness",
+          "pct": 0.293,
+          "pomp": 8.3333,
+          "z": -2.7556
+        },
+        {
+          "key": "ES",
+          "mean": 3.6667,
+          "name": "Emotional Stability",
+          "pct": 80.0424,
+          "pomp": 66.6667,
+          "z": 0.8431
+        },
+        {
+          "key": "O",
+          "mean": 1.5,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 12.5,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 2.0,
+          "name": "Bravery",
+          "pct": 1.6062,
+          "pomp": 25.0,
+          "z": -2.1429
+        },
+        {
+          "key": "M",
+          "mean": 3.6667,
+          "name": "Machiavellianism",
+          "pct": 80.834,
+          "pomp": 66.6667,
+          "z": 0.8718
+        },
+        {
+          "key": "N",
+          "mean": 2.5556,
+          "name": "Narcissism",
+          "pct": 34.1855,
+          "pomp": 38.8889,
+          "z": -0.4074
+        },
+        {
+          "key": "P",
+          "mean": 1.4444,
+          "name": "Psychopathy",
+          "pct": 9.4047,
+          "pomp": 11.1111,
+          "z": -1.3162
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_08"
+  },
+  {
+    "answers": "2415244524134225152245241233231124452513",
+    "choice": 3,
+    "code": "AQPtfNf7UVeOYyttyQwAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.2474,
+        "hufflepuff": -1.8769,
+        "ravenclaw": -2.2964,
+        "slytherin": 0.4683
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 38.819,
+        "hufflepuff": 0.5544,
+        "ravenclaw": 0.2396,
+        "slytherin": 60.387
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "hufflepuff",
+        "ravenclaw"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "B"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.5,
+          "name": "Extraversion",
+          "pct": 4.779,
+          "pomp": 12.5,
+          "z": -1.6667
+        },
+        {
+          "key": "A",
+          "mean": 4.0,
+          "name": "Agreeableness",
+          "pct": 61.2451,
+          "pomp": 75.0,
+          "z": 0.2857
+        },
+        {
+          "key": "C",
+          "mean": 1.3333,
+          "name": "Conscientiousness",
+          "pct": 0.293,
+          "pomp": 8.3333,
+          "z": -2.7556
+        },
+        {
+          "key": "ES",
+          "mean": 5.0,
+          "name": "Emotional Stability",
+          "pct": 99.2062,
+          "pomp": 100.0,
+          "z": 2.4118
+        },
+        {
+          "key": "O",
+          "mean": 2.6667,
+          "name": "Intellect & Imagination",
+          "pct": 2.4292,
+          "pomp": 41.6667,
+          "z": -1.9722
+        },
+        {
+          "key": "H",
+          "mean": 2.6,
+          "name": "Honesty-Humility",
+          "pct": 15.8655,
+          "pomp": 40.0,
+          "z": -1.0
+        },
+        {
+          "key": "B",
+          "mean": 3.8,
+          "name": "Bravery",
+          "pct": 66.5882,
+          "pomp": 70.0,
+          "z": 0.4286
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_09"
+  },
+  {
+    "answers": "5554322211124455544211122145555134111111334353455252214232322323343",
+    "choice": 4,
+    "code": "AgS8KY3xk-hfS81UAAAAAAAAqKfQNSDNzDc",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.8183,
+        "hufflepuff": 0.4565,
+        "ravenclaw": 0.8497,
+        "slytherin": 0.7335
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 1.558,
+        "hufflepuff": 19.9451,
+        "ravenclaw": 43.7901,
+        "slytherin": 34.7068
+      },
+      "ranked": [
+        "ravenclaw",
+        "slytherin",
+        "hufflepuff",
+        "gryffindor"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "ravenclaw",
+        "intensity": "stirring",
+        "name": "Forbidden Knowledge",
+        "z_dt": 0.2574
+      },
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "C",
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.8333,
+          "name": "Extraversion",
+          "pct": 97.9177,
+          "pomp": 95.8333,
+          "z": 2.037
+        },
+        {
+          "key": "A",
+          "mean": 5.0,
+          "name": "Agreeableness",
+          "pct": 95.6762,
+          "pomp": 100.0,
+          "z": 1.7143
+        },
+        {
+          "key": "C",
+          "mean": 4.8333,
+          "name": "Conscientiousness",
+          "pct": 97.2005,
+          "pomp": 95.8333,
+          "z": 1.9111
+        },
+        {
+          "key": "ES",
+          "mean": 4.5,
+          "name": "Emotional Stability",
+          "pct": 96.5888,
+          "pomp": 87.5,
+          "z": 1.8235
+        },
+        {
+          "key": "O",
+          "mean": 4.0,
+          "name": "Intellect & Imagination",
+          "pct": 59.8706,
+          "pomp": 75.0,
+          "z": 0.25
+        },
+        {
+          "key": "H",
+          "mean": 2.0,
+          "name": "Honesty-Humility",
+          "pct": 3.1645,
+          "pomp": 25.0,
+          "z": -1.8571
+        },
+        {
+          "key": "B",
+          "mean": 1.4,
+          "name": "Bravery",
+          "pct": 0.135,
+          "pomp": 10.0,
+          "z": -3.0
+        },
+        {
+          "key": "M",
+          "mean": 3.8889,
+          "name": "Machiavellianism",
+          "pct": 88.7564,
+          "pomp": 72.2222,
+          "z": 1.2137
+        },
+        {
+          "key": "N",
+          "mean": 1.8889,
+          "name": "Narcissism",
+          "pct": 6.4442,
+          "pomp": 22.2222,
+          "z": -1.5185
+        },
+        {
+          "key": "P",
+          "mean": 3.0,
+          "name": "Psychopathy",
+          "pct": 85.9243,
+          "pomp": 50.0,
+          "z": 1.0769
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_09"
+  },
+  {
+    "answers": "1143222552233521541314413445115223135133",
+    "choice": 0,
+    "code": "AQAgLVWrHLpkzO9MUA4AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -2.9472,
+        "hufflepuff": -2.3884,
+        "ravenclaw": -2.242,
+        "slytherin": 0.7525
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0609,
+        "hufflepuff": 0.1861,
+        "ravenclaw": 0.2494,
+        "slytherin": 99.5037
+      },
+      "ranked": [
+        "slytherin",
+        "ravenclaw",
+        "hufflepuff",
+        "gryffindor"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "A",
+        "H"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.6667,
+          "name": "Extraversion",
+          "pct": 6.9239,
+          "pomp": 16.6667,
+          "z": -1.4815
+        },
+        {
+          "key": "A",
+          "mean": 1.1667,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 4.1667,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 4.6667,
+          "name": "Conscientiousness",
+          "pct": 95.438,
+          "pomp": 91.6667,
+          "z": 1.6889
+        },
+        {
+          "key": "ES",
+          "mean": 3.5,
+          "name": "Emotional Stability",
+          "pct": 74.1203,
+          "pomp": 62.5,
+          "z": 0.6471
+        },
+        {
+          "key": "O",
+          "mean": 2.1667,
+          "name": "Intellect & Imagination",
+          "pct": 0.2512,
+          "pomp": 29.1667,
+          "z": -2.8056
+        },
+        {
+          "key": "H",
+          "mean": 2.6,
+          "name": "Honesty-Humility",
+          "pct": 15.8655,
+          "pomp": 40.0,
+          "z": -1.0
+        },
+        {
+          "key": "B",
+          "mean": 1.2,
+          "name": "Bravery",
+          "pct": 0.135,
+          "pomp": 5.0,
+          "z": -3.0
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_10"
+  },
+  {
+    "answers": "5521413223525254323241255334543553421453354455453515451514515454154",
+    "choice": 0,
+    "code": "AgDshCMLY2ce466qLREAAAAAhJ2BnxB4PE8",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.4852,
+        "hufflepuff": -0.8641,
+        "ravenclaw": -0.3487,
+        "slytherin": 4.1349
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0675,
+        "hufflepuff": 0.0045,
+        "ravenclaw": 0.0127,
+        "slytherin": 99.9152
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "strong",
+        "name": "Dominion",
+        "z_dt": 2.5755
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "P",
+        "M",
+        "N"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.6667,
+          "name": "Extraversion",
+          "pct": 96.7977,
+          "pomp": 91.6667,
+          "z": 1.8519
+        },
+        {
+          "key": "A",
+          "mean": 4.3333,
+          "name": "Agreeableness",
+          "pct": 77.6942,
+          "pomp": 83.3333,
+          "z": 0.7619
+        },
+        {
+          "key": "C",
+          "mean": 2.3333,
+          "name": "Conscientiousness",
+          "pct": 7.7481,
+          "pomp": 33.3333,
+          "z": -1.4222
+        },
+        {
+          "key": "ES",
+          "mean": 1.1667,
+          "name": "Emotional Stability",
+          "pct": 1.7951,
+          "pomp": 4.1667,
+          "z": -2.098
+        },
+        {
+          "key": "O",
+          "mean": 3.6667,
+          "name": "Intellect & Imagination",
+          "pct": 37.9972,
+          "pomp": 66.6667,
+          "z": -0.3056
+        },
+        {
+          "key": "H",
+          "mean": 2.0,
+          "name": "Honesty-Humility",
+          "pct": 3.1645,
+          "pomp": 25.0,
+          "z": -1.8571
+        },
+        {
+          "key": "B",
+          "mean": 3.4,
+          "name": "Bravery",
+          "pct": 44.3202,
+          "pomp": 60.0,
+          "z": -0.1429
+        },
+        {
+          "key": "M",
+          "mean": 4.2222,
+          "name": "Machiavellianism",
+          "pct": 95.7871,
+          "pomp": 80.5556,
+          "z": 1.7265
+        },
+        {
+          "key": "N",
+          "mean": 4.7778,
+          "name": "Narcissism",
+          "pct": 99.865,
+          "pomp": 94.4444,
+          "z": 3.0
+        },
+        {
+          "key": "P",
+          "mean": 4.6667,
+          "name": "Psychopathy",
+          "pct": 99.865,
+          "pomp": 91.6667,
+          "z": 3.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_10"
+  },
+  {
+    "answers": "1215134445245324151345451444131114453315",
+    "choice": 4,
+    "code": "AQQ3Ck892dQ83tFWHhgAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.3683,
+        "hufflepuff": -3.5489,
+        "ravenclaw": -3.3043,
+        "slytherin": 1.4587
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 2.5232,
+        "hufflepuff": 0.0044,
+        "ravenclaw": 0.0071,
+        "slytherin": 97.4654
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.3333,
+          "name": "Extraversion",
+          "pct": 3.2023,
+          "pomp": 8.3333,
+          "z": -1.8519
+        },
+        {
+          "key": "A",
+          "mean": 2.6667,
+          "name": "Agreeableness",
+          "pct": 5.2719,
+          "pomp": 41.6667,
+          "z": -1.619
+        },
+        {
+          "key": "C",
+          "mean": 1.3333,
+          "name": "Conscientiousness",
+          "pct": 0.293,
+          "pomp": 8.3333,
+          "z": -2.7556
+        },
+        {
+          "key": "ES",
+          "mean": 4.8333,
+          "name": "Emotional Stability",
+          "pct": 98.6644,
+          "pomp": 95.8333,
+          "z": 2.2157
+        },
+        {
+          "key": "O",
+          "mean": 1.3333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 2.2,
+          "name": "Honesty-Humility",
+          "pct": 5.8042,
+          "pomp": 30.0,
+          "z": -1.5714
+        },
+        {
+          "key": "B",
+          "mean": 3.4,
+          "name": "Bravery",
+          "pct": 44.3202,
+          "pomp": 60.0,
+          "z": -0.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_11"
+  },
+  {
+    "answers": "3255432432213533544113411144345135132212223133122153135151251322512",
+    "choice": 2,
+    "code": "AgL7CWWm-HqAlegYLgYAAAAArBTZPmB8Mxg",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.8767,
+        "hufflepuff": -1.7083,
+        "ravenclaw": 1.0785,
+        "slytherin": -2.0374
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.2688,
+        "hufflepuff": 0.3765,
+        "ravenclaw": 99.1598,
+        "slytherin": 0.1949
+      },
+      "ranked": [
+        "ravenclaw",
+        "hufflepuff",
+        "gryffindor",
+        "slytherin"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "ravenclaw",
+        "intensity": "faint",
+        "name": "Forbidden Knowledge",
+        "z_dt": -1.585
+      },
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O",
+        "C"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.8333,
+          "name": "Extraversion",
+          "pct": 42.6542,
+          "pomp": 45.8333,
+          "z": -0.1852
+        },
+        {
+          "key": "A",
+          "mean": 3.0,
+          "name": "Agreeableness",
+          "pct": 12.6549,
+          "pomp": 50.0,
+          "z": -1.1429
+        },
+        {
+          "key": "C",
+          "mean": 4.6667,
+          "name": "Conscientiousness",
+          "pct": 95.438,
+          "pomp": 91.6667,
+          "z": 1.6889
+        },
+        {
+          "key": "ES",
+          "mean": 4.6667,
+          "name": "Emotional Stability",
+          "pct": 97.8288,
+          "pomp": 91.6667,
+          "z": 2.0196
+        },
+        {
+          "key": "O",
+          "mean": 4.1667,
+          "name": "Intellect & Imagination",
+          "pct": 70.1173,
+          "pomp": 79.1667,
+          "z": 0.5278
+        },
+        {
+          "key": "H",
+          "mean": 2.0,
+          "name": "Honesty-Humility",
+          "pct": 3.1645,
+          "pomp": 25.0,
+          "z": -1.8571
+        },
+        {
+          "key": "B",
+          "mean": 1.4,
+          "name": "Bravery",
+          "pct": 0.135,
+          "pomp": 10.0,
+          "z": -3.0
+        },
+        {
+          "key": "M",
+          "mean": 2.1111,
+          "name": "Machiavellianism",
+          "pct": 6.4084,
+          "pomp": 27.7778,
+          "z": -1.5214
+        },
+        {
+          "key": "N",
+          "mean": 1.4444,
+          "name": "Narcissism",
+          "pct": 1.1934,
+          "pomp": 11.1111,
+          "z": -2.2593
+        },
+        {
+          "key": "P",
+          "mean": 1.6667,
+          "name": "Psychopathy",
+          "pct": 16.4939,
+          "pomp": 16.6667,
+          "z": -0.9744
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_11"
+  },
+  {
+    "answers": "2553353211211335533542212122235152422223",
+    "choice": 0,
+    "code": "AQBGlbWwC5HHGm5xOg0AAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.5909,
+        "hufflepuff": 1.9883,
+        "ravenclaw": 0.7978,
+        "slytherin": -1.9643
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 5.2974,
+        "hufflepuff": 86.6575,
+        "ravenclaw": 8.0131,
+        "slytherin": 0.032
+      },
+      "ranked": [
+        "hufflepuff",
+        "ravenclaw",
+        "gryffindor",
+        "slytherin"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "H",
+        "C",
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.1667,
+          "name": "Extraversion",
+          "pct": 57.3458,
+          "pomp": 54.1667,
+          "z": 0.1852
+        },
+        {
+          "key": "A",
+          "mean": 4.3333,
+          "name": "Agreeableness",
+          "pct": 77.6942,
+          "pomp": 83.3333,
+          "z": 0.7619
+        },
+        {
+          "key": "C",
+          "mean": 4.8333,
+          "name": "Conscientiousness",
+          "pct": 97.2005,
+          "pomp": 95.8333,
+          "z": 1.9111
+        },
+        {
+          "key": "ES",
+          "mean": 3.8333,
+          "name": "Emotional Stability",
+          "pct": 85.0648,
+          "pomp": 70.8333,
+          "z": 1.0392
+        },
+        {
+          "key": "O",
+          "mean": 4.0,
+          "name": "Intellect & Imagination",
+          "pct": 59.8706,
+          "pomp": 75.0,
+          "z": 0.25
+        },
+        {
+          "key": "H",
+          "mean": 4.6,
+          "name": "Honesty-Humility",
+          "pct": 96.8355,
+          "pomp": 90.0,
+          "z": 1.8571
+        },
+        {
+          "key": "B",
+          "mean": 3.6,
+          "name": "Bravery",
+          "pct": 55.6798,
+          "pomp": 65.0,
+          "z": 0.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_12"
+  },
+  {
+    "answers": "2225323243114233345242521321234232343212333424242152225152231332433",
+    "choice": 4,
+    "code": "AgRPIgfIs9xMX_43PQYAAAAApQ0X1niaWzQ",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.9706,
+        "hufflepuff": -2.3755,
+        "ravenclaw": 0.1851,
+        "slytherin": -0.4401
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 78.8262,
+        "hufflepuff": 0.0978,
+        "ravenclaw": 16.3842,
+        "slytherin": 4.6919
+      },
+      "ranked": [
+        "gryffindor",
+        "ravenclaw",
+        "slytherin",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "gryffindor",
+        "intensity": "faint",
+        "name": "Glory & Recklessness",
+        "z_dt": -0.7303
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "ES",
+        "B"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.8333,
+          "name": "Extraversion",
+          "pct": 42.6542,
+          "pomp": 45.8333,
+          "z": -0.1852
+        },
+        {
+          "key": "A",
+          "mean": 2.3333,
+          "name": "Agreeableness",
+          "pct": 1.8075,
+          "pomp": 33.3333,
+          "z": -2.0952
+        },
+        {
+          "key": "C",
+          "mean": 3.3333,
+          "name": "Conscientiousness",
+          "pct": 46.4585,
+          "pomp": 58.3333,
+          "z": -0.0889
+        },
+        {
+          "key": "ES",
+          "mean": 4.6667,
+          "name": "Emotional Stability",
+          "pct": 97.8288,
+          "pomp": 91.6667,
+          "z": 2.0196
+        },
+        {
+          "key": "O",
+          "mean": 3.8333,
+          "name": "Intellect & Imagination",
+          "pct": 48.892,
+          "pomp": 70.8333,
+          "z": -0.0278
+        },
+        {
+          "key": "H",
+          "mean": 2.8,
+          "name": "Honesty-Humility",
+          "pct": 23.7525,
+          "pomp": 45.0,
+          "z": -0.7143
+        },
+        {
+          "key": "B",
+          "mean": 3.8,
+          "name": "Bravery",
+          "pct": 66.5882,
+          "pomp": 70.0,
+          "z": 0.4286
+        },
+        {
+          "key": "M",
+          "mean": 3.0,
+          "name": "Machiavellianism",
+          "pct": 43.8866,
+          "pomp": 50.0,
+          "z": -0.1538
+        },
+        {
+          "key": "N",
+          "mean": 1.4444,
+          "name": "Narcissism",
+          "pct": 1.1934,
+          "pomp": 11.1111,
+          "z": -2.2593
+        },
+        {
+          "key": "P",
+          "mean": 2.4444,
+          "name": "Psychopathy",
+          "pct": 58.7929,
+          "pomp": 36.1111,
+          "z": 0.2222
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_12"
+  },
+  {
+    "answers": "1124111555334512231215554454122435154525",
+    "choice": 4,
+    "code": "AQTwR1m8rRsjLTxgzhkAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -3.4629,
+        "hufflepuff": -4.8105,
+        "ravenclaw": -3.2607,
+        "slytherin": 2.1314
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.0014,
+        "hufflepuff": 0.0001,
+        "ravenclaw": 0.0021,
+        "slytherin": 99.9964
+      },
+      "ranked": [
+        "slytherin",
+        "ravenclaw",
+        "gryffindor",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "A"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.0,
+          "name": "Extraversion",
+          "pct": 1.3134,
+          "pomp": 0.0,
+          "z": -2.2222
+        },
+        {
+          "key": "A",
+          "mean": 1.5,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 12.5,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 1.5,
+          "name": "Conscientiousness",
+          "pct": 0.5649,
+          "pomp": 12.5,
+          "z": -2.5333
+        },
+        {
+          "key": "ES",
+          "mean": 3.0,
+          "name": "Emotional Stability",
+          "pct": 52.3454,
+          "pomp": 50.0,
+          "z": 0.0588
+        },
+        {
+          "key": "O",
+          "mean": 1.8333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 20.8333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 1.4,
+          "name": "Honesty-Humility",
+          "pct": 0.3321,
+          "pomp": 10.0,
+          "z": -2.7143
+        },
+        {
+          "key": "B",
+          "mean": 1.2,
+          "name": "Bravery",
+          "pct": 0.135,
+          "pomp": 5.0,
+          "z": -3.0
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_13"
+  },
+  {
+    "answers": "2444313421415533425114334153345345343341223211223424443524341121331",
+    "choice": 1,
+    "code": "AgFbZQjwrXk-iyjdHwQAAAAA8meY_wjP9Qk",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.8395,
+        "hufflepuff": -1.8052,
+        "ravenclaw": 1.449,
+        "slytherin": 0.0352
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.1311,
+        "hufflepuff": 0.1404,
+        "ravenclaw": 94.159,
+        "slytherin": 5.5695
+      },
+      "ranked": [
+        "ravenclaw",
+        "slytherin",
+        "hufflepuff",
+        "gryffindor"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "ravenclaw",
+        "intensity": "faint",
+        "name": "Forbidden Knowledge",
+        "z_dt": -0.1083
+      },
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O",
+        "C"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.3333,
+          "name": "Extraversion",
+          "pct": 22.9425,
+          "pomp": 33.3333,
+          "z": -0.7407
+        },
+        {
+          "key": "A",
+          "mean": 3.5,
+          "name": "Agreeableness",
+          "pct": 33.4118,
+          "pomp": 62.5,
+          "z": -0.4286
+        },
+        {
+          "key": "C",
+          "mean": 4.0,
+          "name": "Conscientiousness",
+          "pct": 78.8145,
+          "pomp": 75.0,
+          "z": 0.8
+        },
+        {
+          "key": "ES",
+          "mean": 2.5,
+          "name": "Emotional Stability",
+          "pct": 29.826,
+          "pomp": 37.5,
+          "z": -0.5294
+        },
+        {
+          "key": "O",
+          "mean": 4.5,
+          "name": "Intellect & Imagination",
+          "pct": 86.067,
+          "pomp": 87.5,
+          "z": 1.0833
+        },
+        {
+          "key": "H",
+          "mean": 1.0,
+          "name": "Honesty-Humility",
+          "pct": 0.135,
+          "pomp": 0.0,
+          "z": -3.0
+        },
+        {
+          "key": "B",
+          "mean": 2.2,
+          "name": "Bravery",
+          "pct": 3.1645,
+          "pomp": 30.0,
+          "z": -1.8571
+        },
+        {
+          "key": "M",
+          "mean": 2.0,
+          "name": "Machiavellianism",
+          "pct": 4.5294,
+          "pomp": 25.0,
+          "z": -1.6923
+        },
+        {
+          "key": "N",
+          "mean": 4.0,
+          "name": "Narcissism",
+          "pct": 97.725,
+          "pomp": 75.0,
+          "z": 2.0
+        },
+        {
+          "key": "P",
+          "mean": 1.8889,
+          "name": "Psychopathy",
+          "pct": 26.3537,
+          "pomp": 22.2222,
+          "z": -0.6325
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_13"
+  },
+  {
+    "answers": "1551535512324225533354214221144334551252",
+    "choice": 2,
+    "code": "AQJB2MVywbf4avJq3AoAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.511,
+        "hufflepuff": 0.9726,
+        "ravenclaw": 0.4383,
+        "slytherin": 0.2261
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 20.2129,
+        "hufflepuff": 50.879,
+        "ravenclaw": 17.4759,
+        "slytherin": 11.4322
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "ravenclaw",
+        "slytherin"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "A",
+        "C",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.3333,
+          "name": "Extraversion",
+          "pct": 3.2023,
+          "pomp": 8.3333,
+          "z": -1.8519
+        },
+        {
+          "key": "A",
+          "mean": 4.6667,
+          "name": "Agreeableness",
+          "pct": 89.216,
+          "pomp": 91.6667,
+          "z": 1.2381
+        },
+        {
+          "key": "C",
+          "mean": 4.5,
+          "name": "Conscientiousness",
+          "pct": 92.8767,
+          "pomp": 87.5,
+          "z": 1.4667
+        },
+        {
+          "key": "ES",
+          "mean": 2.1667,
+          "name": "Emotional Stability",
+          "pct": 17.8377,
+          "pomp": 29.1667,
+          "z": -0.9216
+        },
+        {
+          "key": "O",
+          "mean": 3.8333,
+          "name": "Intellect & Imagination",
+          "pct": 48.892,
+          "pomp": 70.8333,
+          "z": -0.0278
+        },
+        {
+          "key": "H",
+          "mean": 2.8,
+          "name": "Honesty-Humility",
+          "pct": 23.7525,
+          "pomp": 45.0,
+          "z": -0.7143
+        },
+        {
+          "key": "B",
+          "mean": 4.8,
+          "name": "Bravery",
+          "pct": 96.8355,
+          "pomp": 95.0,
+          "z": 1.8571
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_14"
+  },
+  {
+    "answers": "5434454123221252133422442223431332412433555554545332125333251332421",
+    "choice": 2,
+    "code": "AgJ-8nRG_jScooxM3Q4AAAAAOPA57KkJ3QY",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.1691,
+        "hufflepuff": -0.6446,
+        "ravenclaw": -0.7083,
+        "slytherin": 0.3263
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 80.9502,
+        "hufflepuff": 2.152,
+        "ravenclaw": 1.8947,
+        "slytherin": 15.0032
+      },
+      "ranked": [
+        "gryffindor",
+        "slytherin",
+        "hufflepuff",
+        "ravenclaw"
+      ],
+      "shadow": {
+        "borrowed_courage": true,
+        "house": "gryffindor",
+        "intensity": "stirring",
+        "name": "The Borrowed Courage",
+        "z_dt": 0.3903
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "E",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 4.6667,
+          "name": "Extraversion",
+          "pct": 96.7977,
+          "pomp": 91.6667,
+          "z": 1.8519
+        },
+        {
+          "key": "A",
+          "mean": 3.1667,
+          "name": "Agreeableness",
+          "pct": 18.2796,
+          "pomp": 54.1667,
+          "z": -0.9048
+        },
+        {
+          "key": "C",
+          "mean": 2.0,
+          "name": "Conscientiousness",
+          "pct": 3.0974,
+          "pomp": 25.0,
+          "z": -1.8667
+        },
+        {
+          "key": "ES",
+          "mean": 3.5,
+          "name": "Emotional Stability",
+          "pct": 74.1203,
+          "pomp": 62.5,
+          "z": 0.6471
+        },
+        {
+          "key": "O",
+          "mean": 3.5,
+          "name": "Intellect & Imagination",
+          "pct": 27.9834,
+          "pomp": 62.5,
+          "z": -0.5833
+        },
+        {
+          "key": "H",
+          "mean": 4.4,
+          "name": "Honesty-Humility",
+          "pct": 94.1958,
+          "pomp": 85.0,
+          "z": 1.5714
+        },
+        {
+          "key": "B",
+          "mean": 3.4,
+          "name": "Bravery",
+          "pct": 44.3202,
+          "pomp": 60.0,
+          "z": -0.1429
+        },
+        {
+          "key": "M",
+          "mean": 4.7778,
+          "name": "Machiavellianism",
+          "pct": 99.5077,
+          "pomp": 94.4444,
+          "z": 2.5812
+        },
+        {
+          "key": "N",
+          "mean": 2.3333,
+          "name": "Narcissism",
+          "pct": 21.835,
+          "pomp": 33.3333,
+          "z": -0.7778
+        },
+        {
+          "key": "P",
+          "mean": 1.8889,
+          "name": "Psychopathy",
+          "pct": 26.3537,
+          "pomp": 22.2222,
+          "z": -0.6325
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_14"
+  },
+  {
+    "answers": "1522322514534314313445235222141442251541",
+    "choice": 3,
+    "code": "AQPtQBjIx6ijsFLMgQQAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -2.0044,
+        "hufflepuff": 0.0435,
+        "ravenclaw": -0.4878,
+        "slytherin": -0.9376
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 1.1076,
+        "hufflepuff": 66.545,
+        "ravenclaw": 22.9945,
+        "slytherin": 9.353
+      },
+      "ranked": [
+        "hufflepuff",
+        "ravenclaw",
+        "slytherin",
+        "gryffindor"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "A",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.0,
+          "name": "Extraversion",
+          "pct": 1.3134,
+          "pomp": 0.0,
+          "z": -2.2222
+        },
+        {
+          "key": "A",
+          "mean": 4.5,
+          "name": "Agreeableness",
+          "pct": 84.1345,
+          "pomp": 87.5,
+          "z": 1.0
+        },
+        {
+          "key": "C",
+          "mean": 2.0,
+          "name": "Conscientiousness",
+          "pct": 3.0974,
+          "pomp": 25.0,
+          "z": -1.8667
+        },
+        {
+          "key": "ES",
+          "mean": 1.5,
+          "name": "Emotional Stability",
+          "pct": 4.4015,
+          "pomp": 12.5,
+          "z": -1.7059
+        },
+        {
+          "key": "O",
+          "mean": 3.6667,
+          "name": "Intellect & Imagination",
+          "pct": 37.9972,
+          "pomp": 66.6667,
+          "z": -0.3056
+        },
+        {
+          "key": "H",
+          "mean": 3.2,
+          "name": "Honesty-Humility",
+          "pct": 44.3202,
+          "pomp": 55.0,
+          "z": -0.1429
+        },
+        {
+          "key": "B",
+          "mean": 3.0,
+          "name": "Bravery",
+          "pct": 23.7525,
+          "pomp": 50.0,
+          "z": -0.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_15"
+  },
+  {
+    "answers": "1553214511155125531155321451155114552125222112212415452514323534355",
+    "choice": 1,
+    "code": "AgGM7KCmpi_Y_MVXxxgAAAAAzCcjv88OgmU",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.0877,
+        "hufflepuff": -0.6593,
+        "ravenclaw": -2.3371,
+        "slytherin": 1.7907
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 19.5635,
+        "hufflepuff": 0.5944,
+        "ravenclaw": 0.0207,
+        "slytherin": 79.8214
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "hufflepuff",
+        "ravenclaw"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "strong",
+        "name": "Dominion",
+        "z_dt": 1.0551
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "H",
+        "P",
+        "N"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.1667,
+          "name": "Extraversion",
+          "pct": 2.0823,
+          "pomp": 4.1667,
+          "z": -2.037
+        },
+        {
+          "key": "A",
+          "mean": 4.5,
+          "name": "Agreeableness",
+          "pct": 84.1345,
+          "pomp": 87.5,
+          "z": 1.0
+        },
+        {
+          "key": "C",
+          "mean": 4.8333,
+          "name": "Conscientiousness",
+          "pct": 97.2005,
+          "pomp": 95.8333,
+          "z": 1.9111
+        },
+        {
+          "key": "ES",
+          "mean": 4.1667,
+          "name": "Emotional Stability",
+          "pct": 92.3838,
+          "pomp": 79.1667,
+          "z": 1.4314
+        },
+        {
+          "key": "O",
+          "mean": 1.3333,
+          "name": "Intellect & Imagination",
+          "pct": 0.135,
+          "pomp": 8.3333,
+          "z": -3.0
+        },
+        {
+          "key": "H",
+          "mean": 1.2,
+          "name": "Honesty-Humility",
+          "pct": 0.135,
+          "pomp": 5.0,
+          "z": -3.0
+        },
+        {
+          "key": "B",
+          "mean": 4.8,
+          "name": "Bravery",
+          "pct": 96.8355,
+          "pomp": 95.0,
+          "z": 1.8571
+        },
+        {
+          "key": "M",
+          "mean": 1.6667,
+          "name": "Machiavellianism",
+          "pct": 1.3723,
+          "pomp": 16.6667,
+          "z": -2.2051
+        },
+        {
+          "key": "N",
+          "mean": 4.5556,
+          "name": "Narcissism",
+          "pct": 99.8283,
+          "pomp": 88.8889,
+          "z": 2.9259
+        },
+        {
+          "key": "P",
+          "mean": 3.8889,
+          "name": "Psychopathy",
+          "pct": 99.2746,
+          "pomp": 72.2222,
+          "z": 2.4444
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_15"
+  },
+  {
+    "answers": "5341542122513452524411414245533444214152",
+    "choice": 4,
+    "code": "AQQE4U_9aI9RdbhKuQoAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.4507,
+        "hufflepuff": -0.8865,
+        "ravenclaw": 1.2119,
+        "slytherin": 0.4907
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.3875,
+        "hufflepuff": 1.1974,
+        "ravenclaw": 79.5996,
+        "slytherin": 18.8155
+      },
+      "ranked": [
+        "ravenclaw",
+        "slytherin",
+        "hufflepuff",
+        "gryffindor"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O",
+        "C"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 5.0,
+          "name": "Extraversion",
+          "pct": 98.6866,
+          "pomp": 100.0,
+          "z": 2.2222
+        },
+        {
+          "key": "A",
+          "mean": 2.6667,
+          "name": "Agreeableness",
+          "pct": 5.2719,
+          "pomp": 41.6667,
+          "z": -1.619
+        },
+        {
+          "key": "C",
+          "mean": 4.3333,
+          "name": "Conscientiousness",
+          "pct": 89.3332,
+          "pomp": 83.3333,
+          "z": 1.2444
+        },
+        {
+          "key": "ES",
+          "mean": 1.5,
+          "name": "Emotional Stability",
+          "pct": 4.4015,
+          "pomp": 12.5,
+          "z": -1.7059
+        },
+        {
+          "key": "O",
+          "mean": 4.3333,
+          "name": "Intellect & Imagination",
+          "pct": 78.9751,
+          "pomp": 83.3333,
+          "z": 0.8056
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 1.6,
+          "name": "Bravery",
+          "pct": 0.3321,
+          "pomp": 15.0,
+          "z": -2.7143
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_16"
+  },
+  {
+    "answers": "1345424531132412453424211232244234443112133223222413332533435435254",
+    "choice": 4,
+    "code": "AgTAw6WIaHgunyi1AQYAAAAA1zXAwzLCKVA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.4306,
+        "hufflepuff": -0.8225,
+        "ravenclaw": -0.0546,
+        "slytherin": 0.8615
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 5.9424,
+        "hufflepuff": 2.7136,
+        "ravenclaw": 12.6048,
+        "slytherin": 78.7392
+      },
+      "ranked": [
+        "slytherin",
+        "ravenclaw",
+        "gryffindor",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "stirring",
+        "name": "Dominion",
+        "z_dt": 0.9601
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "P",
+        "N",
+        "H"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.5,
+          "name": "Extraversion",
+          "pct": 4.779,
+          "pomp": 12.5,
+          "z": -1.6667
+        },
+        {
+          "key": "A",
+          "mean": 3.1667,
+          "name": "Agreeableness",
+          "pct": 18.2796,
+          "pomp": 54.1667,
+          "z": -0.9048
+        },
+        {
+          "key": "C",
+          "mean": 4.5,
+          "name": "Conscientiousness",
+          "pct": 92.8767,
+          "pomp": 87.5,
+          "z": 1.4667
+        },
+        {
+          "key": "ES",
+          "mean": 4.8333,
+          "name": "Emotional Stability",
+          "pct": 98.6644,
+          "pomp": 95.8333,
+          "z": 2.2157
+        },
+        {
+          "key": "O",
+          "mean": 3.5,
+          "name": "Intellect & Imagination",
+          "pct": 27.9834,
+          "pomp": 62.5,
+          "z": -0.5833
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.2,
+          "name": "Bravery",
+          "pct": 33.4118,
+          "pomp": 55.0,
+          "z": -0.4286
+        },
+        {
+          "key": "M",
+          "mean": 2.2222,
+          "name": "Machiavellianism",
+          "pct": 8.844,
+          "pomp": 30.5556,
+          "z": -1.3504
+        },
+        {
+          "key": "N",
+          "mean": 3.6667,
+          "name": "Narcissism",
+          "pct": 92.5693,
+          "pomp": 66.6667,
+          "z": 1.4444
+        },
+        {
+          "key": "P",
+          "mean": 4.1111,
+          "name": "Psychopathy",
+          "pct": 99.7334,
+          "pomp": 77.7778,
+          "z": 2.7863
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_16"
+  },
+  {
+    "answers": "1444432524231315335525332134153241342421",
+    "choice": 0,
+    "code": "AQBjDOoNYp1NPcDE9QEAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.94,
+        "hufflepuff": 0.5281,
+        "ravenclaw": 0.8196,
+        "slytherin": -2.2215
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 0.2562,
+        "hufflepuff": 35.678,
+        "ravenclaw": 63.9198,
+        "slytherin": 0.1459
+      },
+      "ranked": [
+        "ravenclaw",
+        "hufflepuff",
+        "gryffindor",
+        "slytherin"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.1667,
+          "name": "Extraversion",
+          "pct": 2.0823,
+          "pomp": 4.1667,
+          "z": -2.037
+        },
+        {
+          "key": "A",
+          "mean": 4.1667,
+          "name": "Agreeableness",
+          "pct": 69.9794,
+          "pomp": 79.1667,
+          "z": 0.5238
+        },
+        {
+          "key": "C",
+          "mean": 2.8333,
+          "name": "Conscientiousness",
+          "pct": 22.4958,
+          "pomp": 45.8333,
+          "z": -0.7556
+        },
+        {
+          "key": "ES",
+          "mean": 3.8333,
+          "name": "Emotional Stability",
+          "pct": 85.0648,
+          "pomp": 70.8333,
+          "z": 1.0392
+        },
+        {
+          "key": "O",
+          "mean": 4.3333,
+          "name": "Intellect & Imagination",
+          "pct": 78.9751,
+          "pomp": 83.3333,
+          "z": 0.8056
+        },
+        {
+          "key": "H",
+          "mean": 4.2,
+          "name": "Honesty-Humility",
+          "pct": 90.0729,
+          "pomp": 80.0,
+          "z": 1.2857
+        },
+        {
+          "key": "B",
+          "mean": 2.4,
+          "name": "Bravery",
+          "pct": 5.8042,
+          "pomp": 35.0,
+          "z": -1.5714
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_17"
+  },
+  {
+    "answers": "3411334524415114215354144351351553541532222223224234434444423345233",
+    "choice": 1,
+    "code": "AgHSiTeT9f3-0zepNAkAAAAAz78I3B1BPDM",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.8163,
+        "hufflepuff": -1.0128,
+        "ravenclaw": 0.2505,
+        "slytherin": 0.8825
+      },
+      "choice_used": true,
+      "hatstall": true,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 40.1635,
+        "hufflepuff": 1.0354,
+        "ravenclaw": 12.9537,
+        "slytherin": 45.8475
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "gryffindor",
+        "intensity": "stirring",
+        "name": "Glory & Recklessness",
+        "z_dt": 0.4805
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.0,
+          "name": "Extraversion",
+          "pct": 13.326,
+          "pomp": 25.0,
+          "z": -1.1111
+        },
+        {
+          "key": "A",
+          "mean": 4.5,
+          "name": "Agreeableness",
+          "pct": 84.1345,
+          "pomp": 87.5,
+          "z": 1.0
+        },
+        {
+          "key": "C",
+          "mean": 1.5,
+          "name": "Conscientiousness",
+          "pct": 0.5649,
+          "pomp": 12.5,
+          "z": -2.5333
+        },
+        {
+          "key": "ES",
+          "mean": 1.6667,
+          "name": "Emotional Stability",
+          "pct": 6.5547,
+          "pomp": 16.6667,
+          "z": -1.5098
+        },
+        {
+          "key": "O",
+          "mean": 4.1667,
+          "name": "Intellect & Imagination",
+          "pct": 70.1173,
+          "pomp": 79.1667,
+          "z": 0.5278
+        },
+        {
+          "key": "H",
+          "mean": 2.2,
+          "name": "Honesty-Humility",
+          "pct": 5.8042,
+          "pomp": 30.0,
+          "z": -1.5714
+        },
+        {
+          "key": "B",
+          "mean": 4.8,
+          "name": "Bravery",
+          "pct": 96.8355,
+          "pomp": 95.0,
+          "z": 1.8571
+        },
+        {
+          "key": "M",
+          "mean": 2.3333,
+          "name": "Machiavellianism",
+          "pct": 11.9102,
+          "pomp": 33.3333,
+          "z": -1.1795
+        },
+        {
+          "key": "N",
+          "mean": 3.1111,
+          "name": "Narcissism",
+          "pct": 69.7952,
+          "pomp": 52.7778,
+          "z": 0.5185
+        },
+        {
+          "key": "P",
+          "mean": 3.6667,
+          "name": "Psychopathy",
+          "pct": 98.2248,
+          "pomp": 66.6667,
+          "z": 2.1026
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_17"
+  },
+  {
+    "answers": "4343554253511431215543533112322352335242",
+    "choice": 2,
+    "code": "AQKYShRgfanv7a-02QkAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.0426,
+        "hufflepuff": -1.1526,
+        "ravenclaw": 1.6804,
+        "slytherin": -0.9339
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 3.0629,
+        "hufflepuff": 0.3327,
+        "ravenclaw": 96.0892,
+        "slytherin": 0.5152
+      },
+      "ranked": [
+        "ravenclaw",
+        "gryffindor",
+        "slytherin",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.3333,
+          "name": "Extraversion",
+          "pct": 64.4447,
+          "pomp": 58.3333,
+          "z": 0.3704
+        },
+        {
+          "key": "A",
+          "mean": 1.5,
+          "name": "Agreeableness",
+          "pct": 0.135,
+          "pomp": 12.5,
+          "z": -3.0
+        },
+        {
+          "key": "C",
+          "mean": 3.0,
+          "name": "Conscientiousness",
+          "pct": 29.6901,
+          "pomp": 50.0,
+          "z": -0.5333
+        },
+        {
+          "key": "ES",
+          "mean": 2.1667,
+          "name": "Emotional Stability",
+          "pct": 17.8377,
+          "pomp": 29.1667,
+          "z": -0.9216
+        },
+        {
+          "key": "O",
+          "mean": 4.8333,
+          "name": "Intellect & Imagination",
+          "pct": 94.9382,
+          "pomp": 95.8333,
+          "z": 1.6389
+        },
+        {
+          "key": "H",
+          "mean": 4.8,
+          "name": "Honesty-Humility",
+          "pct": 98.3938,
+          "pomp": 95.0,
+          "z": 2.1429
+        },
+        {
+          "key": "B",
+          "mean": 3.4,
+          "name": "Bravery",
+          "pct": 44.3202,
+          "pomp": 60.0,
+          "z": -0.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_18"
+  },
+  {
+    "answers": "3551425112344135433243125242345334331332121111222333224422525545145",
+    "choice": 1,
+    "code": "AgHpnf7VcjYsixf5uAgAAAAA-0WAc55F618",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.0381,
+        "hufflepuff": 0.3322,
+        "ravenclaw": -0.4141,
+        "slytherin": 0.2974
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 65.5375,
+        "hufflepuff": 15.9731,
+        "ravenclaw": 3.5905,
+        "slytherin": 14.8989
+      },
+      "ranked": [
+        "gryffindor",
+        "hufflepuff",
+        "slytherin",
+        "ravenclaw"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "gryffindor",
+        "intensity": "stirring",
+        "name": "Glory & Recklessness",
+        "z_dt": 0.1387
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B",
+        "E"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.3333,
+          "name": "Extraversion",
+          "pct": 64.4447,
+          "pomp": 58.3333,
+          "z": 0.3704
+        },
+        {
+          "key": "A",
+          "mean": 4.8333,
+          "name": "Agreeableness",
+          "pct": 93.0054,
+          "pomp": 95.8333,
+          "z": 1.4762
+        },
+        {
+          "key": "C",
+          "mean": 4.1667,
+          "name": "Conscientiousness",
+          "pct": 84.6662,
+          "pomp": 79.1667,
+          "z": 1.0222
+        },
+        {
+          "key": "ES",
+          "mean": 2.3333,
+          "name": "Emotional Stability",
+          "pct": 23.4076,
+          "pomp": 33.3333,
+          "z": -0.7255
+        },
+        {
+          "key": "O",
+          "mean": 3.3333,
+          "name": "Intellect & Imagination",
+          "pct": 19.4588,
+          "pomp": 58.3333,
+          "z": -0.8611
+        },
+        {
+          "key": "H",
+          "mean": 2.0,
+          "name": "Honesty-Humility",
+          "pct": 3.1645,
+          "pomp": 25.0,
+          "z": -1.8571
+        },
+        {
+          "key": "B",
+          "mean": 4.2,
+          "name": "Bravery",
+          "pct": 84.1345,
+          "pomp": 80.0,
+          "z": 1.0
+        },
+        {
+          "key": "M",
+          "mean": 1.4444,
+          "name": "Machiavellianism",
+          "pct": 0.5433,
+          "pomp": 11.1111,
+          "z": -2.547
+        },
+        {
+          "key": "N",
+          "mean": 2.7778,
+          "name": "Narcissism",
+          "pct": 48.5228,
+          "pomp": 44.4444,
+          "z": -0.037
+        },
+        {
+          "key": "P",
+          "mean": 4.6667,
+          "name": "Psychopathy",
+          "pct": 99.865,
+          "pomp": 91.6667,
+          "z": 3.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_18"
+  },
+  {
+    "answers": "3344544433123223355444222142332253233331",
+    "choice": 1,
+    "code": "AQF5hv74htaHNmne7wIAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": 0.3195,
+        "hufflepuff": -1.2194,
+        "ravenclaw": 1.7239,
+        "slytherin": 0.2531
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 5.4018,
+        "hufflepuff": 0.2488,
+        "ravenclaw": 89.6194,
+        "slytherin": 4.73
+      },
+      "ranked": [
+        "ravenclaw",
+        "gryffindor",
+        "slytherin",
+        "hufflepuff"
+      ],
+      "shadow": null,
+      "sorted": "ravenclaw",
+      "top_reasons": [
+        "O"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.5,
+          "name": "Extraversion",
+          "pct": 28.9257,
+          "pomp": 37.5,
+          "z": -0.5556
+        },
+        {
+          "key": "A",
+          "mean": 3.1667,
+          "name": "Agreeableness",
+          "pct": 18.2796,
+          "pomp": 54.1667,
+          "z": -0.9048
+        },
+        {
+          "key": "C",
+          "mean": 3.1667,
+          "name": "Conscientiousness",
+          "pct": 37.7858,
+          "pomp": 54.1667,
+          "z": -0.3111
+        },
+        {
+          "key": "ES",
+          "mean": 4.1667,
+          "name": "Emotional Stability",
+          "pct": 92.3838,
+          "pomp": 79.1667,
+          "z": 1.4314
+        },
+        {
+          "key": "O",
+          "mean": 4.8333,
+          "name": "Intellect & Imagination",
+          "pct": 94.9382,
+          "pomp": 95.8333,
+          "z": 1.6389
+        },
+        {
+          "key": "H",
+          "mean": 3.2,
+          "name": "Honesty-Humility",
+          "pct": 44.3202,
+          "pomp": 55.0,
+          "z": -0.1429
+        },
+        {
+          "key": "B",
+          "mean": 3.6,
+          "name": "Bravery",
+          "pct": 55.6798,
+          "pomp": 65.0,
+          "z": 0.1429
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_19"
+  },
+  {
+    "answers": "1525435525333314145344353232232243353323343343333234434342525454144",
+    "choice": 0,
+    "code": "AgA4JJOTVeQFbht8iQ0AAAAA2ZsKQ9u9GUs",
+    "expected": {
+      "affinity": {
+        "gryffindor": -0.1041,
+        "hufflepuff": -1.4986,
+        "ravenclaw": -0.2507,
+        "slytherin": 1.4296
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 4.2928,
+        "hufflepuff": 0.2639,
+        "ravenclaw": 3.2021,
+        "slytherin": 92.2412
+      },
+      "ranked": [
+        "slytherin",
+        "gryffindor",
+        "ravenclaw",
+        "hufflepuff"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "slytherin",
+        "intensity": "strong",
+        "name": "Dominion",
+        "z_dt": 1.0503
+      },
+      "sorted": "slytherin",
+      "top_reasons": [
+        "P",
+        "H",
+        "M"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 1.3333,
+          "name": "Extraversion",
+          "pct": 3.2023,
+          "pomp": 8.3333,
+          "z": -1.8519
+        },
+        {
+          "key": "A",
+          "mean": 3.6667,
+          "name": "Agreeableness",
+          "pct": 42.4468,
+          "pomp": 66.6667,
+          "z": -0.1905
+        },
+        {
+          "key": "C",
+          "mean": 1.6667,
+          "name": "Conscientiousness",
+          "pct": 1.0413,
+          "pomp": 16.6667,
+          "z": -2.3111
+        },
+        {
+          "key": "ES",
+          "mean": 3.8333,
+          "name": "Emotional Stability",
+          "pct": 85.0648,
+          "pomp": 70.8333,
+          "z": 1.0392
+        },
+        {
+          "key": "O",
+          "mean": 3.8333,
+          "name": "Intellect & Imagination",
+          "pct": 48.892,
+          "pomp": 70.8333,
+          "z": -0.0278
+        },
+        {
+          "key": "H",
+          "mean": 3.0,
+          "name": "Honesty-Humility",
+          "pct": 33.4118,
+          "pomp": 50.0,
+          "z": -0.4286
+        },
+        {
+          "key": "B",
+          "mean": 3.8,
+          "name": "Bravery",
+          "pct": 66.5882,
+          "pomp": 70.0,
+          "z": 0.4286
+        },
+        {
+          "key": "M",
+          "mean": 3.2222,
+          "name": "Machiavellianism",
+          "pct": 57.4575,
+          "pomp": 55.5556,
+          "z": 0.188
+        },
+        {
+          "key": "N",
+          "mean": 2.7778,
+          "name": "Narcissism",
+          "pct": 48.5228,
+          "pomp": 44.4444,
+          "z": -0.037
+        },
+        {
+          "key": "P",
+          "mean": 4.4444,
+          "name": "Psychopathy",
+          "pct": 99.865,
+          "pomp": 86.1111,
+          "z": 3.0
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_19"
+  },
+  {
+    "answers": "4535332215242544352413232435451131231515",
+    "choice": 4,
+    "code": "AQQ3AGv2t7mFJZ6beBgAAAAA",
+    "expected": {
+      "affinity": {
+        "gryffindor": -1.498,
+        "hufflepuff": 0.1721,
+        "ravenclaw": -2.9393,
+        "slytherin": -1.8581
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 3.359,
+        "hufflepuff": 94.8182,
+        "ravenclaw": 0.1881,
+        "slytherin": 1.6347
+      },
+      "ranked": [
+        "hufflepuff",
+        "gryffindor",
+        "slytherin",
+        "ravenclaw"
+      ],
+      "shadow": null,
+      "sorted": "hufflepuff",
+      "top_reasons": [
+        "A",
+        "H"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 3.6667,
+          "name": "Extraversion",
+          "pct": 77.0575,
+          "pomp": 66.6667,
+          "z": 0.7407
+        },
+        {
+          "key": "A",
+          "mean": 4.6667,
+          "name": "Agreeableness",
+          "pct": 89.216,
+          "pomp": 91.6667,
+          "z": 1.2381
+        },
+        {
+          "key": "C",
+          "mean": 2.0,
+          "name": "Conscientiousness",
+          "pct": 3.0974,
+          "pomp": 25.0,
+          "z": -1.8667
+        },
+        {
+          "key": "ES",
+          "mean": 4.6667,
+          "name": "Emotional Stability",
+          "pct": 97.8288,
+          "pomp": 91.6667,
+          "z": 2.0196
+        },
+        {
+          "key": "O",
+          "mean": 2.1667,
+          "name": "Intellect & Imagination",
+          "pct": 0.2512,
+          "pomp": 29.1667,
+          "z": -2.8056
+        },
+        {
+          "key": "H",
+          "mean": 3.8,
+          "name": "Honesty-Humility",
+          "pct": 76.2475,
+          "pomp": 70.0,
+          "z": 0.7143
+        },
+        {
+          "key": "B",
+          "mean": 1.4,
+          "name": "Bravery",
+          "pct": 0.135,
+          "pomp": 10.0,
+          "z": -3.0
+        }
+      ]
+    },
+    "mode": "s",
+    "name": "RANDOM_20"
+  },
+  {
+    "answers": "2334235412345135343353213232153233542232322223323342125252152132512",
+    "choice": 0,
+    "code": "AgAbgI7IbvRlpvIXjAgAAAAAe4kU4WflOBg",
+    "expected": {
+      "affinity": {
+        "gryffindor": 1.4459,
+        "hufflepuff": -0.1259,
+        "ravenclaw": -1.0896,
+        "slytherin": -1.5977
+      },
+      "choice_used": false,
+      "hatstall": false,
+      "low_effort": false,
+      "match_pct": {
+        "gryffindor": 95.0866,
+        "hufflepuff": 4.1006,
+        "ravenclaw": 0.5967,
+        "slytherin": 0.216
+      },
+      "ranked": [
+        "gryffindor",
+        "hufflepuff",
+        "ravenclaw",
+        "slytherin"
+      ],
+      "shadow": {
+        "borrowed_courage": false,
+        "house": "gryffindor",
+        "intensity": "faint",
+        "name": "Glory & Recklessness",
+        "z_dt": -1.2858
+      },
+      "sorted": "gryffindor",
+      "top_reasons": [
+        "B",
+        "ES"
+      ],
+      "traits": [
+        {
+          "key": "E",
+          "mean": 2.1667,
+          "name": "Extraversion",
+          "pct": 17.7242,
+          "pomp": 29.1667,
+          "z": -0.9259
+        },
+        {
+          "key": "A",
+          "mean": 4.3333,
+          "name": "Agreeableness",
+          "pct": 77.6942,
+          "pomp": 83.3333,
+          "z": 0.7619
+        },
+        {
+          "key": "C",
+          "mean": 3.6667,
+          "name": "Conscientiousness",
+          "pct": 63.8913,
+          "pomp": 66.6667,
+          "z": 0.3556
+        },
+        {
+          "key": "ES",
+          "mean": 3.5,
+          "name": "Emotional Stability",
+          "pct": 74.1203,
+          "pomp": 62.5,
+          "z": 0.6471
+        },
+        {
+          "key": "O",
+          "mean": 3.0,
+          "name": "Intellect & Imagination",
+          "pct": 7.829,
+          "pomp": 50.0,
+          "z": -1.4167
+        },
+        {
+          "key": "H",
+          "mean": 2.6,
+          "name": "Honesty-Humility",
+          "pct": 15.8655,
+          "pomp": 40.0,
+          "z": -1.0
+        },
+        {
+          "key": "B",
+          "mean": 4.8,
+          "name": "Bravery",
+          "pct": 96.8355,
+          "pomp": 95.0,
+          "z": 1.8571
+        },
+        {
+          "key": "M",
+          "mean": 2.4444,
+          "name": "Machiavellianism",
+          "pct": 15.6596,
+          "pomp": 36.1111,
+          "z": -1.0085
+        },
+        {
+          "key": "N",
+          "mean": 1.7778,
+          "name": "Narcissism",
+          "pct": 4.4218,
+          "pomp": 19.4444,
+          "z": -1.7037
+        },
+        {
+          "key": "P",
+          "mean": 1.5556,
+          "name": "Psychopathy",
+          "pct": 12.6043,
+          "pomp": 13.8889,
+          "z": -1.1453
+        }
+      ]
+    },
+    "mode": "x",
+    "name": "X_RANDOM_20"
+  }
+]

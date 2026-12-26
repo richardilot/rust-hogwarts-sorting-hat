@@ -9,11 +9,11 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 2 · Finished app |
-| Branch | `stage/2-finished-app`, in the worktree `.claude/worktrees/stage-2` |
-| Current checkpoint | Stage 2 complete; next is 3.1 Hardening |
-| State | Stage 2 finished; its pull request is waiting for the owner |
-| **Next action** | After the owner merges the Stage 2 pull request: record the sign-off in `STATUS.md`, branch `stage/3-release` from `main`, start checkpoint 3.1 |
+| Stage | 3 · Release |
+| Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
+| Current checkpoint | 3.6 Owner measurements, release |
+| State | Stage 3 complete. Pull request #4 is ready for the owner to merge |
+| **Next action** | After the owner merges PR #4: record the sign-off in `STATUS.md`, tag the merge commit on `main` as `v1.0.0` and push the tag, delete the merged branch, then start Stage 4 at 4.1 on a new branch from `main` |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -42,12 +42,12 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 2.7 Responsive, accessibility, screenshots, stage close
 
 **Stage 3 · Release**
-- [ ] 3.1 Hardening
-- [ ] 3.2 Docker
-- [ ] 3.3 Conformance suite
-- [ ] 3.4 Benchmark script & performance report
-- [ ] 3.5 Verification & defect fixing
-- [ ] 3.6 Owner measurements, release
+- [x] 3.1 Hardening
+- [x] 3.2 Docker
+- [x] 3.3 Conformance suite
+- [x] 3.4 Benchmark script & performance report
+- [x] 3.5 Verification & defect fixing
+- [x] 3.6 Owner measurements, release
 
 **Stage 4 · Documentation**
 - [ ] 4.1 README
@@ -90,6 +90,18 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 2.6 | The reveal is one CSS timeline of 8.6 s; `app.js` only ends it early. Without JavaScript or with reduced motion the result shows at once | 04 §4.3 asks for it, and a script error can't leave anyone stuck |
 | 2.6 | Hover effects apply only to devices that hover | On a phone the button under the last tap stayed lit on the next question, which hinted at the previous answer |
 | 2.6 | The SD3 source label is "Short Dark Triad (Jones & Paulhus, 2014)" | The wording in 04 §4.2, and it carries the attribution |
+| 3.1 | `clippy` refuses `unwrap`, `expect` and `panic!` outside tests in the whole library, instead of a one-time audit | The audit then repeats itself in CI. It was clean from the start |
+| 3.1 | The 10 s limit covers a request from its headers on. Clients that never finish their headers are not cut off by the app | `axum::serve` has no such setting. A reverse proxy does this in a public deployment; mention it in `docs/deploy.md` (4.4) |
+| 3.1 | FR-19 (preview images, priority "could") is not built | Previews work only on a public site, which RB-1 to RB-3 block, and the pictures would use the crests that RB-3 says must be replaced |
+| 3.2 | The runtime image is `distroless/cc-debian12`, as 03 §8 says. A static musl build would be about 35 MB smaller unpacked | glibc's memory allocator is much faster than musl's, and this app is about speed |
+| 3.3 | The HTTP contract is a Python script that uses only the standard library, instead of `hurl` | `hurl` isn't installed, 05 allows an equivalent, and every Mac and CI machine with Python can run it. It also plays the quiz, which `hurl` files can hardly do |
+| 3.3 | The fixtures are written by a Cargo *example*, not a program in `src/bin` | Its JSON library stays out of the app's dependencies. A test fails when the committed fixtures are out of date |
+| 3.3 | 40 pseudo-random answer sets on top of the golden vectors, and CI runs the suite too | A port could get 10 vectors right by luck |
+| 3.4 | Pages use the fastest brotli level, and zstd is off | The default level took 57 MiB under load, against a limit of 57 (60 MB). Now 29 MiB and nearly twice the throughput, for about 7 KB more on a first visit. The table is in `docs/perf-report.md` |
+| 3.4 | The benchmark uses the default settings, with request logging and compression on | That is what visitors get |
+| 3.6 | "Save as PDF" opens the browser's print window. No PDF library, and nothing is made on the server | It keeps the stack and the statelessness, and every phone and computer can do it |
+| 3.6 | The PDF page has no margin of its own; the content has padding instead | Browsers print the page's address in the margin, and the address contains every answer |
+| 3.6 | "Copy link" copies a selected text field first and uses the clipboard API only if that fails | The API doesn't exist over plain http, so the button was hidden or broke on a phone in the home network |
 
 ## Questions for the owner
 
@@ -100,7 +112,7 @@ Collected here and asked together at the end of the stage. Real blockers are the
 |---|---|---|
 | 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
 | 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
-| 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly |
+| 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly. **Owner, 2026-12-26: yes, keep them out** |
 
 ## Resume log
 
@@ -111,3 +123,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-24 | Opus 5.6 | 1.1 → 1.8 | First session, whole stage. Owner's uncommitted plan edits committed on this branch at their request. |
 | 2026-12-25 | Opus 5.6 | between stages | Mock-up and CR-003 on `docs/cr-003-mockup-look`. No checkpoint started. |
 | 2026-12-25 | Opus 5.6 | 2.1 → 2.7 | Whole stage in one session, in the worktree `.claude/worktrees/stage-2`. |
+| 2026-12-26 | Opus 5.6 | 3.1 → 3.6 | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |

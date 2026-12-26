@@ -1,20 +1,24 @@
 //! Bootstrap: tracing, configuration, bind, serve, graceful shutdown.
 #![forbid(unsafe_code)]
 
-use std::error::Error;
+use std::{env, error::Error};
 
-use rust_sorting_hat::{config::Config, domain::Domain, web};
+use rust_sorting_hat::{config::Config, domain::Domain, healthcheck, web};
 use tokio::net::TcpListener;
 use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn Error>> {
+    let config = Config::from_env()?;
+    if env::args().any(|argument| argument == "--healthcheck") {
+        return Ok(healthcheck::run(&config)?);
+    }
+
     let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
     tracing_subscriber::fmt().with_env_filter(filter).init();
 
     // Bad data must stop the app before it binds a port. The data then lives as long as the process.
     let domain: &'static Domain = Box::leak(Box::new(Domain::load()?));
-    let config = Config::from_env()?;
     let listener = TcpListener::bind(config.address()).await?;
     tracing::info!(address = %listener.local_addr()?, "the Hat is listening");
 

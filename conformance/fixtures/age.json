@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "birth_month": 5,
+      "birth_year": 2008,
+      "outcome": "adult"
+    },
+    {
+      "birth_month": 6,
+      "birth_year": 2008,
+      "outcome": "minor"
+    },
+    {
+      "birth_month": 7,
+      "birth_year": 2008,
+      "outcome": "minor"
+    },
+    {
+      "birth_month": 12,
+      "birth_year": 2007,
+      "outcome": "adult"
+    },
+    {
+      "birth_month": 1,
+      "birth_year": 2009,
+      "outcome": "minor"
+    },
+    {
+      "birth_month": 6,
+      "birth_year": 2026,
+      "outcome": "minor"
+    },
+    {
+      "birth_month": 7,
+      "birth_year": 2026,
+      "outcome": "refused"
+    },
+    {
+      "birth_month": 1,
+      "birth_year": 2027,
+      "outcome": "refused"
+    },
+    {
+      "birth_month": 1,
+      "birth_year": 1906,
+      "outcome": "adult"
+    },
+    {
+      "birth_month": 12,
+      "birth_year": 1905,
+      "outcome": "refused"
+    },
+    {
+      "birth_month": 0,
+      "birth_year": 1990,
+      "outcome": "refused"
+    },
+    {
+      "birth_month": 13,
+      "birth_year": 1990,
+      "outcome": "refused"
+    }
+  ],
+  "today": {
+    "month": 6,
+    "year": 2026
+  }
+}

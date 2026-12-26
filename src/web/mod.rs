@@ -9,17 +9,22 @@ pub mod security;
 pub mod svg;
 pub mod templates;
 
+use std::time::Duration;
+
 use axum::{
     Router,
     extract::{DefaultBodyLimit, MatchedPath, Request},
+    http::StatusCode,
     middleware,
     routing::{get, post},
 };
 use tower_http::{
+    CompressionLevel,
     compression::{
         CompressionLayer, Predicate,
         predicate::{DefaultPredicate, NotForContentType},
     },
+    timeout::TimeoutLayer,
     trace::{DefaultOnResponse, TraceLayer},
 };
 use tracing::Level;
@@ -29,6 +34,9 @@ use handlers::{pages, quiz, result, start};
 
 /// NFR-S3: no form in this app comes close to 4 KB.
 const MAX_BODY_BYTES: usize = 4096;
+
+/// Pages take well under a millisecond, so only a client that stalls while sending gets here.
+const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 
 /// The complete application. Layers added last run first (03 §5).
 pub fn router(domain: &'static Domain) -> Router {
@@ -47,14 +55,25 @@ pub fn router(domain: &'static Domain) -> Router {
         .fallback(pages::not_found)
         .method_not_allowed_fallback(pages::method_not_allowed)
         .with_state(domain)
-        .layer(middleware::map_response(error::theme_server_errors))
+        .layer(TimeoutLayer::with_status_code(
+            StatusCode::REQUEST_TIMEOUT,
+            REQUEST_TIMEOUT,
+        ))
+        .layer(middleware::map_response(error::theme_bare_errors))
         .layer(middleware::from_fn(security::reject_cross_site_posts))
         .layer(DefaultBodyLimit::max(MAX_BODY_BYTES));
 
     // Pictures are left alone by default; fonts are compressed already, too.
     let compressible = DefaultPredicate::new().and(NotForContentType::const_new("font/"));
     security::with_headers(router)
-        .layer(CompressionLayer::new().compress_when(compressible))
+        .layer(
+            // The default level needs twice the memory under load and halves the throughput, to save
+            // about 7 KB on a first visit. zstd takes as much memory (docs/perf-report.md).
+            CompressionLayer::new()
+                .no_zstd()
+                .quality(CompressionLevel::Fastest)
+                .compress_when(compressible),
+        )
         .layer(
             TraceLayer::new_for_http()
                 .make_span_with(request_span)

@@ -7,6 +7,7 @@ use axum::{
     http::{Request, StatusCode, header},
 };
 use common::*;
+use futures_util::StreamExt;
 use rust_sorting_hat::domain::{
     model::{Answers, STANDARD_ITEMS, Trait},
     testdata,
@@ -40,7 +41,8 @@ async fn pages_carry_the_security_headers_and_no_cookies() {
         assert!(csp.contains("frame-ancestors 'none'"));
         assert!(!csp.contains("unsafe"));
         assert_eq!(header_of(&response, "x-content-type-options"), "nosniff");
-        assert_eq!(header_of(&response, "referrer-policy"), "no-referrer");
+        // CR-004: with "no-referrer", a phone on the home network could not pass the age gate.
+        assert_eq!(header_of(&response, "referrer-policy"), "same-origin");
         assert!(response.headers().contains_key("permissions-policy"));
         assert_eq!(
             header_of(&response, "cross-origin-opener-policy"),
@@ -465,6 +467,17 @@ async fn invalid_quiz_state_is_a_bad_request() {
     }
 }
 
+// NFR-P5: browsers offer zstd too, but its encoders need twice the memory of brotli's.
+#[tokio::test]
+async fn browsers_get_brotli() {
+    let request = Request::get("/about")
+        .header(header::ACCEPT_ENCODING, "gzip, deflate, br, zstd")
+        .body(Body::empty())
+        .unwrap();
+    let response = send(request).await;
+    assert_eq!(header_of(&response, header::CONTENT_ENCODING), "br");
+}
+
 // NFR-S3
 #[tokio::test]
 async fn a_body_over_4_kb_is_refused() {
@@ -473,6 +486,21 @@ async fn a_body_over_4_kb_is_refused() {
         let response = post(path, &body).await;
         assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
     }
+}
+
+// 03 §5: a client that stops halfway through its form does not hold the request open for ever.
+#[tokio::test(start_paused = true)]
+async fn a_stalled_body_times_out_after_ten_seconds() {
+    let mut request = form_request("/quiz/answer", "");
+    let start = futures_util::stream::iter([Ok::<_, std::io::Error>("m=s&a=")]);
+    let never = futures_util::stream::pending();
+    *request.body_mut() = Body::from_stream(start.chain(never));
+
+    let started = tokio::time::Instant::now();
+    let response = send(request).await;
+    assert_eq!(started.elapsed().as_secs(), 10);
+    assert_eq!(response.status(), StatusCode::REQUEST_TIMEOUT);
+    assert!(text(response).await.contains("The Hat dozed off waiting"));
 }
 
 // NFR-S4
@@ -558,7 +586,9 @@ async fn golden_codes_show_the_expected_house() {
         let rows = between(&html, "<details", "</details>");
         assert_eq!(rows.matches("<tr><th scope=\"row\">").count(), items);
         // FR-16
-        assert!(html.contains("data-copy") && html.contains("href=\"/start\""));
+        assert!(html.contains("data-print hidden") && html.contains("data-copy hidden"));
+        assert!(html.contains("id=\"with-answers\""));
+        assert!(html.contains("href=\"/start\""));
         assert!(html.contains("This sorting is for fun."));
         assert_disclaimer(&html, answers.dark().is_some());
         assert_eq!(text(get(&path).await).await, html, "a reload is identical");

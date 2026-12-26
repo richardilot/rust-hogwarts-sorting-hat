@@ -1,0 +1,62 @@
+[
+  {
+    "code": "A",
+    "why": "one character"
+  },
+  {
+    "code": "AQAAAAAAAAAAAAAAAAAAAAA",
+    "why": "one character short"
+  },
+  {
+    "code": "AQAAAAAAAAAAAAAAAAAAAAAAA",
+    "why": "one character long"
+  },
+  {
+    "code": "AQAAAAAAAAAAAAAAAAAAAAA!",
+    "why": "not base64url"
+  },
+  {
+    "code": "AQAAAAAAAAAAAAAAAAAAAAA=",
+    "why": "padding instead of a character"
+  },
+  {
+    "code": "AAAAAAAAAAAAAAAAAAAAAAAA",
+    "why": "version 0"
+  },
+  {
+    "code": "AwAAAAAAAAAAAAAAAAAAAAAA",
+    "why": "version 3"
+  },
+  {
+    "code": "AgAAAAAAAAAAAAAAAAAAAAAA",
+    "why": "version 2 in a short code"
+  },
+  {
+    "code": "AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "why": "version 1 in a long code"
+  },
+  {
+    "code": "AQUAAAAAAAAAAAAAAAAAAAAA",
+    "why": "choice 5"
+  },
+  {
+    "code": "AgUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "why": "choice 5, Extended"
+  },
+  {
+    "code": "AQBh9bmrv6Rcw_EpYx0AAAAA",
+    "why": "answers = 5^40"
+  },
+  {
+    "code": "AQD_____________________",
+    "why": "answers = 2^128 - 1"
+  },
+  {
+    "code": "AgAAAAAAAAAAAAAAAAAAAAAAnQcQ-pPHZWc",
+    "why": "dark answers = 5^27"
+  },
+  {
+    "code": "AgAAAAAAAAAAAAAAAAAAAAAA__________8",
+    "why": "dark answers = 2^64 - 1"
+  }
+]
