@@ -118,6 +118,7 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 3.2 | Container image (arm64) | 12 MB to download, 44 MB unpacked, of which 5.4 MB is the app | < 30 MB (03 §8, which doesn't say which of the two) |
 | 3.2 | Memory of the idle container | 4 MB | |
 | 3.4 | Full benchmark, trial run | every limit of NFR-P1 to P6 and P9 is met; see `docs/perf-report.md` | |
+| 3.5 | Page weight, heaviest page (Extended result, 1440 px, scrolled to the end) | 919 KB | ≤ 1000 KB (NFR-P7) |
 
 ## Defects
 
@@ -137,3 +138,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-24 | Opus 5.6 | Plan change | CR-001 / ADR-004: living Hat and hall added to documents 01–06, `PROGRESS.md` and `CLAUDE.md`. No code changed. |
 | 2026-12-25 | Opus 5.6 | Mock-up and plan change | Clickable mock-up of the hall, one question, the Hat's states and all four reveals, with its art sources. CR-003 / ADR-005 added to documents 00, 01, 03, 04, 05, `PROGRESS.md` and `CLAUDE.md`. Defect D-01 found and logged. No app code changed. |
 | 2026-12-26 | Opus 5.6 | Stage 2 | Checkpoints 2.1–2.7. Written content with a lint test, full result pages, about and error pages, and the mock-up's look on every page. D-01 fixed. The missing SD3 review citation is completed. No deviations from the requirements; one content question for the owner is in `PROGRESS.md`. |
+| 2026-12-26 | Opus 5.6 | Stage 3 | Checkpoints 3.1–3.5. Request timeout, `--healthcheck`, container image, conformance suite, benchmark script with a trial run, traceability matrix filled in. No defects found against a **M** requirement; compression was changed because memory under load came too close to its limit. FR-19 (priority C) is deferred. Open: 3.6, with the owner. |

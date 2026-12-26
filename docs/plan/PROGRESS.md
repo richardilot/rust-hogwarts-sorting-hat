@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 3 · Release |
 | Branch | `stage/3-release`, in the worktree `.claude/worktrees/stage-3` |
-| Current checkpoint | 3.5 Verification & defect fixing |
-| State | 3.1 to 3.4 done |
-| **Next action** | Go through `06-test-plan.md` §3 row by row, fill in the matrix, check the app in headless Edge, fix defects |
+| Current checkpoint | 3.6 Owner measurements, release |
+| State | 3.1 to 3.5 done. A draft pull request is open |
+| **Next action** | When the owner says the Mac is idle and on mains power: run `just perf`, replace the tables in `docs/perf-report.md`, add the owner's Lighthouse, phone and VoiceOver results, mark NFR-P1 to P9, tick 3.6 and mark the pull request ready |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | After the stage PR is merged | Owner request: delete the merged `stage/*` branch, locally and on GitHub. Never delete `learn`. |
@@ -46,7 +46,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 3.2 Docker
 - [x] 3.3 Conformance suite
 - [x] 3.4 Benchmark script & performance report
-- [ ] 3.5 Verification & defect fixing
+- [x] 3.5 Verification & defect fixing
 - [ ] 3.6 Owner measurements, release
 
 **Stage 4 · Documentation**
