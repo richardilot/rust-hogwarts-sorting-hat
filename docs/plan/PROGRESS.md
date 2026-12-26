@@ -10,13 +10,13 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Field | Value |
 |---|---|
 | Stage | CR-006 · Languages, between Stage 3 and Stage 4 (owner's request, 2026-12-27) |
-| Branch | `stage/cr-006-languages`, in the worktree `.claude/worktrees/cr-006`. It is built on `stage/3-release`, because PR #4 was still open when this started |
+| Branch | `stage/cr-006-languages`, in the worktree `.claude/worktrees/cr-006`. Its pull request is #5 |
 | Current checkpoint | CR-006 complete; next is 4.1 README |
-| State | Finished; its pull request is waiting for the owner. Merge PR #4 first |
-| **Next action** | After the owner merges PR #4 and then the CR-006 pull request: do the row "Still waiting for the merge of PR #4" below, delete `stage/cr-006-languages`, branch `stage/4-docs` from `main`, start 4.1 |
+| State | Finished; its pull request is waiting for the owner. PR #4 is merged and tagged `v1.0.0` |
+| **Next action** | After the owner merges PR #5 (CR-006): delete `stage/cr-006-languages`, branch `stage/4-docs` from `main`, start 4.1 |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
-| Still waiting for the merge of PR #4 | Record the Stage 3 sign-off in `STATUS.md`, tag the merge commit on `main` as `v1.0.0` and push the tag, delete `stage/3-release` locally and on GitHub. Never delete `learn`. |
+| Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
 
 ## Checkpoints
 

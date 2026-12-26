@@ -10,7 +10,7 @@ where work stopped, see `PROGRESS.md`.
 | Requirements & Design | Opus 5.5 | High | ✅ signed off | owner, 2026-12-24 | Signed off by starting Stage 1 |
 | 1 · Playable quiz | Opus 5.6 | Low | ✅ signed off | owner, 2026-12-25 (PR #1 merged, Stage 2 started) | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
 | 2 · Finished app | Opus 5.6 | Medium | ✅ signed off | owner, 2026-12-26 (PR #3 merged, Stage 3 started) | Finished 2026-12-26. Checkpoints 2.1–2.7. Screenshots in `docs/screenshots/stage-2`. |
-| 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | 🟡 awaiting sign-off | | Finished 2026-12-27. Checkpoints 3.1–3.6 |
+| 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ✅ signed off | owner, 2026-12-27 (PR #4 merged) | Finished 2026-12-27. Checkpoints 3.1–3.6. Tagged `v1.0.0` |
 | 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
 
 Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · ✅ signed off · ⛔ blocked
@@ -156,4 +156,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-26 | Opus 5.6 | Stage 2 | Checkpoints 2.1–2.7. Written content with a lint test, full result pages, about and error pages, and the mock-up's look on every page. D-01 fixed. The missing SD3 review citation is completed. No deviations from the requirements; one content question for the owner is in `PROGRESS.md`. |
 | 2026-12-26 | Opus 5.6 | Stage 3 | Checkpoints 3.1–3.5. Request timeout, `--healthcheck`, container image, conformance suite, benchmark script with a trial run, traceability matrix filled in. One defect (D-02) found and fixed; compression was changed because memory under load came too close to its limit. FR-19 (priority C) is deferred. |
 | 2026-12-27 | Opus 5.6 + owner | Stage 3 | Checkpoint 3.6. The owner's final benchmark passes every limit; Lighthouse is recorded in `docs/perf-report.md`. The owner reports that the phone test and the VoiceOver pass are good. CR-004 (fixes D-03) and CR-005 (Save as PDF, answers optional) are done. |
-| 2026-12-27 | Opus 5.6 | CR-006 | English, Indonesian and Dutch on every page, with a switcher. Published translations for 30 Indonesian and 20 Dutch items; the rest is our own and labelled. Scoring, result codes and English addresses unchanged. Built on `stage/3-release`, because PR #4 was still open. |
+| 2026-12-27 | Opus 5.6 | CR-006 | English, Indonesian and Dutch on every page, with a switcher. Published translations for 30 Indonesian and 20 Dutch items; the rest is our own and labelled. Scoring, result codes and English addresses unchanged. Built on `stage/3-release`, because PR #4 was merged only during the session. |
