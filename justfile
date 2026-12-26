@@ -17,8 +17,13 @@ lint:
     cargo fmt --check
     cargo clippy --all-targets -- -D warnings
 
+# Benchmark only the scoring
 bench:
     cargo bench
+
+# Measure everything in NFR-P1 to P6 and P9 (about 7 minutes; `--quick` for a trial of 1 minute)
+perf *ARGS:
+    scripts/bench.sh {{ARGS}}
 
 # Regenerate the house offsets, e.g. `just calibrate --mode extended`
 calibrate *ARGS:

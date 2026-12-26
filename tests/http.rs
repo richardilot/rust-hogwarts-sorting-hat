@@ -466,6 +466,17 @@ async fn invalid_quiz_state_is_a_bad_request() {
     }
 }
 
+// NFR-P5: browsers offer zstd too, but its encoders need twice the memory of brotli's.
+#[tokio::test]
+async fn browsers_get_brotli() {
+    let request = Request::get("/about")
+        .header(header::ACCEPT_ENCODING, "gzip, deflate, br, zstd")
+        .body(Body::empty())
+        .unwrap();
+    let response = send(request).await;
+    assert_eq!(header_of(&response, header::CONTENT_ENCODING), "br");
+}
+
 // NFR-S3
 #[tokio::test]
 async fn a_body_over_4_kb_is_refused() {

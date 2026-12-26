@@ -19,6 +19,7 @@ use axum::{
     routing::{get, post},
 };
 use tower_http::{
+    CompressionLevel,
     compression::{
         CompressionLayer, Predicate,
         predicate::{DefaultPredicate, NotForContentType},
@@ -65,7 +66,14 @@ pub fn router(domain: &'static Domain) -> Router {
     // Pictures are left alone by default; fonts are compressed already, too.
     let compressible = DefaultPredicate::new().and(NotForContentType::const_new("font/"));
     security::with_headers(router)
-        .layer(CompressionLayer::new().compress_when(compressible))
+        .layer(
+            // The default level needs twice the memory under load and halves the throughput, to save
+            // about 7 KB on a first visit. zstd takes as much memory (docs/perf-report.md).
+            CompressionLayer::new()
+                .no_zstd()
+                .quality(CompressionLevel::Fastest)
+                .compress_when(compressible),
+        )
         .layer(
             TraceLayer::new_for_http()
                 .make_span_with(request_span)
