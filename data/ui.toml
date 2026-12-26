@@ -112,6 +112,22 @@ copy = "Copy link"
 copied = "Copied. Send it by owl, or any way you like."
 again = "Take it again"
 
+[card]
+# The picture to share (CR-007). `notice` is the last line on the picture itself.
+title = "Show your friends"
+text = "Make a picture for a story or a chat. It shows your house, your match with each house, what you bring and a few words from the Hat. Your answers, your scores and this page's address stay out of it."
+make = "Make a picture"
+shape = "Shape"
+story = "Story"
+post = "Post"
+preview = "Preview of your picture"
+share = "Share"
+save = "Save picture"
+ready = "Your picture is ready."
+saved = "Saved. Now you can add it to a chat or a story."
+failed = "That didn't work. Please try again."
+notice = "An unofficial fan project. For fun, not a diagnosis."
+
 [errors]
 home = "Back to the entrance"
 bad_request = ["The Hat can't read that", "Something in that request got scrambled on the way here."]

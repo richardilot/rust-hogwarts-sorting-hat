@@ -181,6 +181,10 @@ restarts them, and answer fragments stay small (NFR-P3).
 - "Still the hall" is a checkbox read by a CSS `:has()` rule that sets `animation-play-state: paused`. It needs
   no JavaScript and stores nothing, so a full page load resets it.
 
+**The wizard card (CR-007, FR-31).** `src/web/share_card.rs` renders its own template, which holds only what may be on the
+picture, in an inert `<template>` element. `share-card-button.js` (0.4 KB) loads `share-card.js` (≤ 4 KB) on request, which
+draws that text on a canvas. There is no route for it and the CSP is unchanged. This canvas is not part of the living scene.
+
 ## 5. Middleware stack (outer → inner)
 
 1. `TraceLayer` (tracing, method/path/status/latency; **never log form bodies**)

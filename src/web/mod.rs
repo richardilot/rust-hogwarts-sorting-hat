@@ -7,6 +7,7 @@ pub mod form;
 pub mod handlers;
 pub mod result_page;
 pub mod security;
+pub mod share_card;
 pub mod svg;
 pub mod templates;
 pub mod ui;

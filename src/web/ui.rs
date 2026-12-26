@@ -17,6 +17,7 @@ pub struct Ui {
     pub result: ResultText,
     pub extended: Extended,
     pub share: Share,
+    pub card: Card,
     pub errors: Errors,
 }
 
@@ -154,6 +155,25 @@ pub struct Share {
     pub copy: String,
     pub copied: String,
     pub again: String,
+}
+
+/// The wizard card: its section on the result page, and the last line of the picture (CR-007).
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Card {
+    pub title: String,
+    pub text: String,
+    pub make: String,
+    pub shape: String,
+    pub story: String,
+    pub post: String,
+    pub preview: String,
+    pub share: String,
+    pub save: String,
+    pub ready: String,
+    pub saved: String,
+    pub failed: String,
+    pub notice: String,
 }
 
 /// Title and message of each error page.

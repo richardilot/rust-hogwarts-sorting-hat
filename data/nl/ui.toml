@@ -109,6 +109,21 @@ copy = "Kopieer link"
 copied = "Gekopieerd. Verstuur hem per uil, of zoals je maar wilt."
 again = "Doe het nog eens"
 
+[card]
+title = "Laat het je vrienden zien"
+text = "Maak een afbeelding voor een story of een chat. Daarop staan je afdeling, hoe goed elke afdeling bij je past, wat je meebrengt en een paar woorden van de Hoed. Je antwoorden, je scores en het adres van deze pagina staan er niet op."
+make = "Maak een afbeelding"
+shape = "Vorm"
+story = "Story"
+post = "Post"
+preview = "Voorbeeld van je afbeelding"
+share = "Delen"
+save = "Bewaar afbeelding"
+ready = "Je afbeelding is klaar."
+saved = "Bewaard. Nu kun je hem aan een chat of een story toevoegen."
+failed = "Dat lukte niet. Probeer het nog eens."
+notice = "Een onofficieel fanproject. Voor de lol, geen diagnose."
+
 [errors]
 home = "Terug naar de ingang"
 bad_request = ["De Hoed kan dit niet lezen", "Er is onderweg iets door elkaar geraakt."]

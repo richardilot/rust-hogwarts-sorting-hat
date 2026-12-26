@@ -109,6 +109,21 @@ copy = "Salin tautan"
 copied = "Tersalin. Kirim lewat burung hantu, atau dengan cara apa pun yang kamu suka."
 again = "Ulangi"
 
+[card]
+title = "Tunjukkan ke teman-temanmu"
+text = "Buat gambar untuk story atau obrolan. Isinya asramamu, kecocokanmu dengan setiap asrama, yang kamu bawa, dan beberapa kata dari Sang Topi. Jawabanmu, skormu, dan alamat halaman ini tidak ikut."
+make = "Buat gambar"
+shape = "Bentuk"
+story = "Story"
+post = "Postingan"
+preview = "Pratinjau gambarmu"
+share = "Bagikan"
+save = "Simpan gambar"
+ready = "Gambarmu sudah siap."
+saved = "Tersimpan. Sekarang kamu bisa menambahkannya ke obrolan atau story."
+failed = "Itu tidak berhasil. Silakan coba lagi."
+notice = "Proyek penggemar tidak resmi. Untuk hiburan, bukan diagnosis."
+
 [errors]
 home = "Kembali ke pintu masuk"
 bad_request = ["Sang Topi tidak bisa membacanya", "Ada yang teracak dalam perjalanan ke sini."]

@@ -181,6 +181,8 @@ card. The PDF leaves it out.
      badge sits top-right. Reduced-motion: no smoke drift.
    - *Answer breakdown* → `<details>` with a table (FR-11). In Extended mode it adds the 27 SD3
      rows.
+   - *Show your friends* → the wizard card (CR-007): choose story or post, see a preview, then share or save the picture. In a
+     story, the top and bottom 250 px hold no text. Text is never smaller than 30 px. Samples: `docs/screenshots/cr-007/`.
    - *Share* → "Save as PDF" (the browser's print window with our print styles, CR-005) with
      an "Include my answers in the PDF" tick box, off by default, "Copy link"
      (the URL is the code) and "Take it again".

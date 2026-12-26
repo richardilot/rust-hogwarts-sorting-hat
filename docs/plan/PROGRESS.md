@@ -12,8 +12,8 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 | Stage | CR-006 · Languages, between Stage 3 and Stage 4 (owner's request, 2026-12-27) |
 | Branch | `stage/cr-006-languages`, in the worktree `.claude/worktrees/cr-006`. Its pull request is #5 |
 | Current checkpoint | CR-006 complete; next is 4.1 README |
-| State | Finished; its pull request is waiting for the owner. PR #4 is merged and tagged `v1.0.0` |
-| **Next action** | After the owner merges PR #5 (CR-006): delete `stage/cr-006-languages`, branch `stage/4-docs` from `main`, start 4.1 |
+| State | Finished and merged. CR-007 is finished; PR #6 is waiting for the owner. PR #4 is merged and tagged `v1.0.0` |
+| **Next action** | PR #5 is merged. After the owner merges PR #6 (CR-007, the wizard card; its save file is `cr-007-share-card.md`): delete `stage/cr-006-languages` and `stage/cr-007-share-card`, branch `stage/4-docs` from `main`, start 4.1 |
 | Failing or unfinished | nothing |
 | Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
 | Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
@@ -139,3 +139,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-25 | Opus 5.6 | 2.1 → 2.7 | Whole stage in one session, in the worktree `.claude/worktrees/stage-2`. |
 | 2026-12-26 | Opus 5.6 | 3.1 → 3.6 | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |
 | 2026-12-27 | Opus 5.6 | L.1 → L.4 | CR-006 in one session, in the worktree `.claude/worktrees/cr-006`. PR #4 was still open, so this is built on `stage/3-release`. |
+| 2026-12-27 | Opus 5.6 | W.1 → W.4 | CR-007, in the worktree `.claude/worktrees/cr-007`. Decisions are in `cr-007-share-card.md`. |

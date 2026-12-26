@@ -1,0 +1,39 @@
+<section class="share card-maker" hidden>
+  <link rel="stylesheet" href="{{ crate::web::assets::asset_url("css/share-card.css") }}">
+  <h2>{{ ed.ui.card.title }}</h2>
+  <p>{{ ed.ui.card.text }}</p>
+  <p class="actions"><button class="ghost" type="button" data-make-card="{{ crate::web::assets::asset_url("js/share-card.js") }}">{{ ed.ui.card.make }}</button></p>
+  <div class="card-panel" hidden>
+    <fieldset>
+      <legend>{{ ed.ui.card.shape }}</legend>
+      <label class="option"><input type="radio" name="card-shape" value="story" autocomplete="off" checked>{{ ed.ui.card.story }}</label>
+      <label class="option"><input type="radio" name="card-shape" value="post" autocomplete="off">{{ ed.ui.card.post }}</label>
+    </fieldset>
+    <canvas role="img" aria-label="{{ ed.ui.card.preview }}"></canvas>
+    <p class="actions">
+      <button class="ghost" type="button" data-share-card hidden>{{ ed.ui.card.share }}</button>
+      <button class="ghost" type="button" data-save-card>{{ ed.ui.card.save }}</button>
+    </p>
+  </div>
+  <p role="status" data-ready="{{ ed.ui.card.ready }}" data-saved="{{ ed.ui.card.saved }}" data-failed="{{ ed.ui.card.failed }}"></p>
+  <template>
+    <img src="{{ crate::web::assets::house_asset_url("crest", house, "") }}" alt="" referrerpolicy="no-referrer">
+    <h1>{{ ed.domain.house_name(house) }}</h1>
+    <h2>{{ ed.ui.result.matches }}</h2>
+    <ul>
+      {% for row in matches %}<li data-house="{{ row.house.slug() }}"><span>{{ ed.domain.house_name(row.house) }}</span> <b>{{ row.percent }} %</b></li>{% endfor %}
+    </ul>
+    <h2>{{ ed.ui.result.strengths }}</h2>
+    <ol>
+      {% for strength in strengths %}<li>{{ strength }}</li>{% endfor %}
+    </ol>
+    <h2>{{ ed.ui.result.why(ed.domain.house_name(house)) }}</h2>
+    <ol>
+      {% for reason in reasons %}<li>{{ reason }}</li>{% endfor %}
+    </ol>
+    <h2>{{ ed.ui.result.welcome(ed.domain.house_name(house)) }}</h2>
+    <p><span>{{ welcome.0 }}</span>{{ welcome.1 }}</p>
+    <footer>{{ ed.ui.card.notice }}</footer>
+  </template>
+  <script src="{{ crate::web::assets::asset_url("js/share-card-button.js") }}" defer></script>
+</section>
