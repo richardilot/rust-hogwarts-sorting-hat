@@ -72,7 +72,7 @@ load_test() {
   done
 }
 
-# load <name> <jq path> <factor>: the median over the runs.
+# load <name> <jq path> <factor>: the median over the runs. No name may start with another one and a dash.
 load() { jq "$2 * $3" "$out/$1"-*.json | median; }
 
 echo "── build"
@@ -114,7 +114,7 @@ peak=$(sort -n "$out/rss.txt" | tail -1)
 
 load_test answer -m POST -H "HX-Request: true" -T application/x-www-form-urlencoded \
   -d "m=s&a=34152341523415234152&v=4" "$base/quiz/answer"
-load_test result-extended "$base/r/$long_code"
+load_test extended-result "$base/r/$long_code"
 load_test landing "$base/"
 stop_server
 
@@ -163,7 +163,7 @@ power=$(pmset -g batt 2>/dev/null | head -1 | sed "s/Now drawing from //; s/'//g
   echo
   echo "| Load test | Requests/s | p50 | p95 | p99 | Body |"
   echo "|---|---|---|---|---|---|"
-  for name in result result-extended answer landing; do
+  for name in result extended-result answer landing; do
     echo "| \`$name\` | $(round "$(load $name .summary.requestsPerSec 1)" 0)" \
       "| $(round "$(load $name .latencyPercentiles.p50 1000)" 2) ms" \
       "| $(round "$(load $name .latencyPercentiles.p95 1000)" 2) ms" \
