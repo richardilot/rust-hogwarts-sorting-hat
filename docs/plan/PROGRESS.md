@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 4 · Documentation (Haiku 5.5, Medium). Stages 1–3 are signed off; CR-006 and CR-007 are merged |
 | Branch | `stage/4-docs`, from `main` at `6098781`. Commits are local only so far (see the Stage 4 decisions) |
-| Current checkpoint | 4.2 architecture and HTTP API done; next is 4.3 |
+| Current checkpoint | 4.3 scoring and science done; next is 4.4 |
 | State | Stage 4 has started. `main` is the base. Checkpoint 4.1 is committed locally and not yet pushed |
-| **Next action** | Checkpoint 4.3: write `docs/technical/scoring.md` (formulas from `src/domain/scoring.rs`, `explain.rs`, `code.rs`; the worked example is the LION golden vector from `conformance/fixtures/results.json`, values as recomputed; calibration how-to with `just calibrate`; how to change items and bump the code version) and `docs/science.md` (reader-facing, from `docs/plan/02-psychometrics.md` §§1, 4.1, 8, 9, 10). Then tick 4.3 |
+| **Next action** | Checkpoint 4.4: write `CONTRIBUTING.md` (rules from `CLAUDE.md`, the change-request route, the checks), `CHANGELOG.md` (v1.0.0, from the tag and the stage and CR log) and `docs/deploy.md` (Docker, `HOST`, `PORT`, `RUST_LOG`, healthcheck, reverse proxy and the Host-header rule, release blockers). Then add the technical links to `README.md`, tick 4.4, and close the stage in `STATUS.md` |
 | Failing or unfinished | The Rust checks (`cargo fmt`, `clippy`, `test`) have not run in this session: no Rust toolchain here (see the Stage 4 decisions) |
 | Save target | Local commits on `stage/4-docs` in the owner's clone. Push and open the pull request on the Mac: this session has no GitHub credentials |
 | Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
@@ -58,7 +58,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 **Stage 4 · Documentation**
 - [x] 4.1 README
 - [x] 4.2 Architecture & HTTP API
-- [ ] 4.3 Scoring & science
+- [x] 4.3 Scoring & science
 - [ ] 4.4 Contributing, changelog, deploy, stage close
 
 ## Decisions made without asking
@@ -88,6 +88,8 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 4.1 | The Rust checks were not run for Stage 4: this session has no Rust toolchain, and the Rust installer is not reachable. The CI workflow runs them on the pull request | Stage 4 changes no code. The documents were checked by reading the code. The worked example was recomputed in Python from the raw answers and matches `results.json` |
 | 4.1 | The worked example in `scoring.md` is the LION golden vector from `conformance/fixtures/results.json` | It is recomputed from the answers, and matches the fixture to four decimals |
 | 4.2 | Mermaid diagrams were not rendered: this session has no browser or Mermaid tool. The syntax was checked by hand, with labels quoted | The owner should view `architecture.md` on GitHub before the pull request is merged |
+| 4.3 | Every number in `scoring.md` comes from the fixtures or the code. The LION worked example was recomputed from the raw answers, with intermediate values printed. The `X_SERPENT` figures are copied from the fixture | Stated in the document. The fixtures are the test output the plan asks for |
+| 4.3 | `science.md` says the app has no reliability or validity study of its own, and gives the published short-form evidence only | The plan states "inspired by research, not a validated instrument"; the About page says the same |
 | 2.1 | Trait texts have a high, a middle and a low version, split at the outer thirds | "High" or "low" would be wrong for someone near the average |
 | 2.1 | The Hat's two thoughts at the reveal belong to the house–trait links; a third line is the house's closing thought | They then always match the reasons shown below them |
 | 2.2 | Match percentages are whole numbers that add up to 100; percentiles stay between 1 and 99 | Decimals suggest a precision the provisional norms don't have |
@@ -148,3 +150,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-27 | Opus 5.6 | W.1 → W.4 | CR-007, in the worktree `.claude/worktrees/cr-007`. Decisions are in `cr-007-share-card.md`. |
 | 2026-12-27 | Haiku 5.5 | 4.1 → 4.1 | Stage 4 on `stage/4-docs`, from `main`, in the owner's clone. README rewritten. Nothing pushed: this session has no GitHub credentials. |
 | 2026-12-27 | Haiku 5.5 | 4.2 → 4.2 | `architecture.md` and `http-api.md`, from `src/web` and the templates. Every route, form field and status code was read from the code. Links to `scoring.md` and `CONTRIBUTING.md` resolve in 4.3 and 4.4. |
+| 2026-12-27 | Haiku 5.5 | 4.3 → 4.3 | `scoring.md` (formulas, the code layout, the LION example, calibration, changing the science) and `science.md` (reader-facing). Claims checked against the plan, the code and the fixtures. Several overstated sentences were corrected before the commit. |
