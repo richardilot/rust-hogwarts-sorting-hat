@@ -11,9 +11,9 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 |---|---|
 | Stage | 4 · Documentation (Haiku 5.5, Medium). Stages 1–3 are signed off; CR-006 and CR-007 are merged |
 | Branch | `stage/4-docs`, from `main` at `6098781`. Commits are local only so far (see the Stage 4 decisions) |
-| Current checkpoint | 4.3 scoring and science done; next is 4.4 |
-| State | Stage 4 has started. `main` is the base. Checkpoint 4.1 is committed locally and not yet pushed |
-| **Next action** | Checkpoint 4.4: write `CONTRIBUTING.md` (rules from `CLAUDE.md`, the change-request route, the checks), `CHANGELOG.md` (v1.0.0, from the tag and the stage and CR log) and `docs/deploy.md` (Docker, `HOST`, `PORT`, `RUST_LOG`, healthcheck, reverse proxy and the Host-header rule, release blockers). Then add the technical links to `README.md`, tick 4.4, and close the stage in `STATUS.md` |
+| Current checkpoint | 4.4 done. Stage 4 is complete and awaits the owner's sign-off |
+| State | Checkpoints 4.1–4.4 are committed locally on `stage/4-docs`. Nothing is pushed: this session has no GitHub credentials |
+| **Next action** | Owner, on the Mac: `git push -u origin stage/4-docs`, then open the pull request into `main` (commands in `STATUS.md`). Run the Rust checks or let CI run them. Review and merge. Nothing is left in this stage |
 | Failing or unfinished | The Rust checks (`cargo fmt`, `clippy`, `test`) have not run in this session: no Rust toolchain here (see the Stage 4 decisions) |
 | Save target | Local commits on `stage/4-docs` in the owner's clone. Push and open the pull request on the Mac: this session has no GitHub credentials |
 | Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
@@ -59,7 +59,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] 4.1 README
 - [x] 4.2 Architecture & HTTP API
 - [x] 4.3 Scoring & science
-- [ ] 4.4 Contributing, changelog, deploy, stage close
+- [x] 4.4 Contributing, changelog, deploy, stage close
 
 ## Decisions made without asking
 
@@ -89,7 +89,9 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 4.1 | The worked example in `scoring.md` is the LION golden vector from `conformance/fixtures/results.json` | It is recomputed from the answers, and matches the fixture to four decimals |
 | 4.2 | Mermaid diagrams were not rendered: this session has no browser or Mermaid tool. The syntax was checked by hand, with labels quoted | The owner should view `architecture.md` on GitHub before the pull request is merged |
 | 4.3 | Every number in `scoring.md` comes from the fixtures or the code. The LION worked example was recomputed from the raw answers, with intermediate values printed. The `X_SERPENT` figures are copied from the fixture | Stated in the document. The fixtures are the test output the plan asks for |
+| 4.4 | The changelog's `1.0.0` date is the tag's date, 2026-12-27. The changelog lists the three languages, the share card and the rename as unreleased, because they come after the tag. Deploy notes state the release blockers and do not say the app is ready for public use | The tag `v1.0.0` is the release record. The owner's merge is the sign-off |
 | 4.3 | `science.md` says the app has no reliability or validity study of its own, and gives the published short-form evidence only | The plan states "inspired by research, not a validated instrument"; the About page says the same |
+| 4.4 | The changelog's `1.0.0` date is the tag's date, 2026-12-27. The changelog lists the three languages, the share card and the rename as unreleased, because they come after the tag. Deploy notes state the release blockers and do not say the app is ready for public use | The tag `v1.0.0` is the release record. The owner's merge is the sign-off |
 | 2.1 | Trait texts have a high, a middle and a low version, split at the outer thirds | "High" or "low" would be wrong for someone near the average |
 | 2.1 | The Hat's two thoughts at the reveal belong to the house–trait links; a third line is the house's closing thought | They then always match the reasons shown below them |
 | 2.2 | Match percentages are whole numbers that add up to 100; percentiles stay between 1 and 99 | Decimals suggest a precision the provisional norms don't have |
@@ -151,3 +153,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-27 | Haiku 5.5 | 4.1 → 4.1 | Stage 4 on `stage/4-docs`, from `main`, in the owner's clone. README rewritten. Nothing pushed: this session has no GitHub credentials. |
 | 2026-12-27 | Haiku 5.5 | 4.2 → 4.2 | `architecture.md` and `http-api.md`, from `src/web` and the templates. Every route, form field and status code was read from the code. Links to `scoring.md` and `CONTRIBUTING.md` resolve in 4.3 and 4.4. |
 | 2026-12-27 | Haiku 5.5 | 4.3 → 4.3 | `scoring.md` (formulas, the code layout, the LION example, calibration, changing the science) and `science.md` (reader-facing). Claims checked against the plan, the code and the fixtures. Several overstated sentences were corrected before the commit. |
+| 2026-12-27 | Haiku 5.5 | 4.4 → 4.4 | `CONTRIBUTING.md`, `CHANGELOG.md` and `docs/deploy.md`. Every command, recipe name, anchor, path, the health body, the log span and the perf figures were checked against the repo. Four claims were corrected: the defect log (D-02 and D-03), the test locations, the fixtures check and the start-up error. README links added. All relative links resolve. Stage closed. |

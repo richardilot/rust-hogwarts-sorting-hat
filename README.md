@@ -118,6 +118,12 @@ tool.*
   plus the stage plan, the decision log and the change requests (`STATUS.md`, `PROGRESS.md`).
 - [`docs/perf-report.md`](docs/perf-report.md): the performance measurements and their method.
 - [`conformance/README.md`](conformance/README.md): the contract for any port to another language.
+- [`docs/technical/architecture.md`](docs/technical/architecture.md) and
+  [`docs/technical/http-api.md`](docs/technical/http-api.md): how the app is built, and every route.
+- [`docs/technical/scoring.md`](docs/technical/scoring.md): the scoring, step by step, with a worked example.
+- [`docs/science.md`](docs/science.md): the research behind the houses, its limits, and the references.
+- [`docs/deploy.md`](docs/deploy.md): running the app, the settings, and the checklist before a public release.
+- [`CHANGELOG.md`](CHANGELOG.md): what changed in each release.
 
 ## Release blockers
 
@@ -145,6 +151,7 @@ The app must not be put on the public internet until these are cleared (see
 
 ## Contributing
 
-Read the project rules in [`CLAUDE.md`](CLAUDE.md) first. Changes to requirements or scoring go through a change
+Read the project rules in [`CLAUDE.md`](CLAUDE.md) first, then [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+checks and the pull request process. Changes to requirements or scoring go through a change
 request in [`docs/plan/STATUS.md`](docs/plan/STATUS.md). Changing the order of items, or adding or removing them,
 breaks existing result codes, so it needs a new code version. Item wording is never changed: it is verbatim IPIP.
