@@ -9,13 +9,13 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | 4 · Documentation (Haiku 5.5, Medium). Stages 1–3 are signed off; CR-006 and CR-007 are merged |
-| Branch | `stage/4-docs`, from `main` at `6098781`. Commits are local only so far (see the Stage 4 decisions) |
-| Current checkpoint | 4.4 done. Stage 4 is complete and awaits the owner's sign-off |
-| State | Checkpoints 4.1–4.4 are committed locally on `stage/4-docs`. Nothing is pushed: this session has no GitHub credentials |
-| **Next action** | Owner, on the Mac: `git push -u origin stage/4-docs`, then open the pull request into `main` (commands in `STATUS.md`). Run the Rust checks or let CI run them. Review and merge. Nothing is left in this stage |
-| Failing or unfinished | The Rust checks (`cargo fmt`, `clippy`, `test`) have not run in this session: no Rust toolchain here (see the Stage 4 decisions) |
-| Save target | Local commits on `stage/4-docs` in the owner's clone. Push and open the pull request on the Mac: this session has no GitHub credentials |
+| Stage | CR-008, short explanations (FR-32). Stages 1–4, CR-006 and CR-007 are merged |
+| Branch | `stage/cr-008-explain`, from `main` at `a86a9e1` |
+| Current checkpoint | complete |
+| State | Built, tested and documented in three languages |
+| **Next action** | Owner: review and merge the pull request. Then ask about five people from the audience "What does this result tell you?", and reword any card they misread |
+| Failing or unfinished | Nothing fails. The Indonesian and Dutch texts are our own translations and need a native reader |
+| Save target | `stage/cr-008-explain` |
 | Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
 
 ## Checkpoints

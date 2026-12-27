@@ -15,6 +15,7 @@ pub struct Ui {
     pub version: Version,
     pub quiz: Quiz,
     pub result: ResultText,
+    pub explain: Explain,
     pub extended: Extended,
     pub share: Share,
     pub card: Card,
@@ -47,6 +48,9 @@ pub struct Landing {
     pub sub: String,
     pub sub_small: String,
     pub chips: [String; 3],
+    /// FR-32: opens on a tap, so the page itself stays short.
+    pub kind: String,
+    pub kind_points: [String; 3],
 }
 
 #[derive(Deserialize)]
@@ -88,6 +92,8 @@ pub struct Quiz {
     question: String,
     pub back: String,
     pub earlier: [String; 2],
+    /// FR-13: the plain note. A tap shows the name of the inventory.
+    pub origin: String,
     pub source: String,
     pub translation: String,
 }
@@ -125,6 +131,17 @@ pub struct ResultText {
     pub columns: [String; 5],
     pub reversed: String,
     pub direct: String,
+}
+
+/// FR-32: "How did the Hat know?" on the result page. Each card has a heading and a text.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Explain {
+    pub title: String,
+    pub statements: [String; 2],
+    scores: [String; 2],
+    pub house: [String; 2],
+    pub more: String,
 }
 
 #[derive(Deserialize)]
@@ -207,7 +224,7 @@ impl Ui {
     /// A forgotten `{n}` would silently drop a number from a page.
     fn check_placeholders(&self, lang: Lang) -> Result<(), DataError> {
         let (quiz, result) = (&self.quiz, &self.result);
-        let phrases: [(&str, &[&str]); 11] = [
+        let phrases: [(&str, &[&str]); 12] = [
             (&quiz.position, &["{n}", "{total}"]),
             (&quiz.question, &["{n}", "{total}"]),
             (&result.hatstall_wish, &["{first}", "{second}"]),
@@ -219,6 +236,7 @@ impl Ui {
             (&result.out_of_100, &["{n}"]),
             (&result.second, &["{house}"]),
             (&result.breakdown, &["{n}"]),
+            (&self.explain.scores[1], &["{n}"]),
         ];
         for (phrase, names) in phrases {
             if let Some(name) = names.iter().find(|name| !phrase.contains(**name)) {
@@ -251,6 +269,17 @@ impl Quiz {
     }
 }
 
+impl Explain {
+    pub fn scores_title(&self) -> &str {
+        &self.scores[0]
+    }
+
+    /// `n` is the number of traits: 7, or 10 in Extended mode.
+    pub fn scores_text(&self, n: &usize) -> String {
+        fill(&self.scores[1], &[("{n}", n)])
+    }
+}
+
 impl ResultText {
     pub fn hatstall_text(&self, first: &str, second: &str, wish_granted: &bool) -> String {
         let phrase = if *wish_granted {
@@ -261,7 +290,7 @@ impl ResultText {
         fill(phrase, &[("{first}", &first), ("{second}", &second)])
     }
 
-    /// "Higher than about 78 % of people", without the full stop.
+    /// "Higher than about 78 out of 100 people", without the full stop.
     pub fn share(&self, percentile: &u8) -> String {
         if *percentile >= 50 {
             fill(&self.higher, &[("{n}", percentile)])

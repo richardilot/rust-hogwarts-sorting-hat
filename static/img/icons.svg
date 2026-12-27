@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Original line icons for the short explanations (FR-32). They take the colour of the text. -->
+  <symbol id="scroll" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M13 8h24a4 4 0 0 1 4 4v4H33M13 8a4 4 0 0 1 4 4v24a4 4 0 0 0 4 4M13 8a4 4 0 0 0-4 4v4h8M33 16v20a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4h10M22 20h6M22 26h6M22 32h4"/></symbol>
+  <symbol id="bars" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" d="M9 12h30M9 24h14M9 36h22"/></symbol>
+  <symbol id="hat" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M6 38c10 4 26 4 36 0M12 36 25 7l11 29M15 29c6 3 13 3 18 0"/></symbol>
+  <symbol id="box" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M7 16 24 8l17 8v17l-17 8-17-8zM7 16l17 8 17-8M24 24v17"/></symbol>
+  <symbol id="clipboard" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M17 10h-6v32h26V10h-6M17 6h14v8H17zM24 21v14M17 28h14"/></symbol>
+  <symbol id="pencil" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M8 40l3-10L32 9l7 7-21 21zM28 13l7 7M26 41h14"/></symbol>
+</svg>

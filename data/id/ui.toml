@@ -18,6 +18,8 @@ title_end = "Sebenarnya"
 sub = "Empat puluh pertanyaan dari ilmu kepribadian sungguhan. Satu topi yang sangat tua."
 sub_small = "Jawablah dengan jujur, dan ia akan menemukan asrama yang paling cocok untukmu."
 chips = ["6–8 menit", "Tanpa akun, tanpa penyimpanan data", "Berdasarkan penelitian terpublikasi"]
+kind = "Ini tes macam apa?"
+kind_points = ["Pernyataannya berasal dari penelitian kepribadian sungguhan.", "Asramanya hanya untuk hiburan.", "Tes ini tidak bisa menentukan apakah kamu punya penyakit."]
 
 [gate]
 page_title = "Sebelum kita mulai"
@@ -50,6 +52,7 @@ position = "{n} dari {total}"
 question = "Pertanyaan {n} dari {total}."
 back = "Kembali"
 earlier = ["tadi", " kamu pilih"]
+origin = "Dari kuesioner penelitian sungguhan"
 source = "Sumber:"
 translation = "Terjemahan:"
 
@@ -66,8 +69,8 @@ your_house = "(asramamu)"
 strengths = "Yang kamu bawa"
 watch_out = "Satu hal yang perlu kamu jaga"
 why = "Mengapa Sang Topi memilih {house}"
-higher = "Lebih tinggi daripada sekitar {n} % orang"
-lower = "Lebih rendah daripada sekitar {n} % orang"
+higher = "Lebih tinggi daripada sekitar {n} dari 100 orang"
+lower = "Lebih rendah daripada sekitar {n} dari 100 orang"
 everyday = "Sifat sehari-hari (subklinis), bukan diagnosis."
 research = "Penelitian:"
 hypothesis = "Hipotesis rancangan: gagasan kami sendiri, bukan temuan penelitian."
@@ -84,6 +87,13 @@ breakdown_text = "Setuju dengan pernyataan ‘terbalik’ menurunkan sifatnya, j
 columns = ["Pernyataan", "Sifat", "Arah", "Jawabanmu", "Skor"]
 reversed = "Terbalik"
 direct = "Langsung"
+
+[explain]
+title = "Dari mana Sang Topi tahu?"
+statements = ["Pernyataannya", "Disusun oleh para peneliti. Bukan karangan kami."]
+scores = ["Skormu", "Jawabanmu menjadi {n} skor sifat. Semua orang punya semua sifat itu, ada yang lebih, ada yang kurang."]
+house = ["Asramamu", "Skornya adalah perkiraan. Asrama adalah bagian serunya. Keduanya bukan diagnosis."]
+more = "Pelajari dalam 1 menit"
 
 [extended]
 title = "Sifat-sifat gelapmu"

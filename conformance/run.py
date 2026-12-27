@@ -173,6 +173,18 @@ def about_page_cites_its_sources(server):
         expect(part in page, f"{part!r} is missing")
 
 
+@check("FR-32")
+def short_explanations_are_in_plain_view(server):
+    expect("What kind of test is this?" in server.get("/").html, "the landing page lacks its short explanation")
+    summary = section(server.get("/about").html, "minute")
+    for part in ["Big Five", "MBTI", "DSM-5"]:
+        expect(part in (summary or ""), f"{part!r} is missing in the summary of /about")
+    for case in load("results.json")[:10]:
+        explain = section(server.get(f"/r/{case['code']}").html, "explain")
+        traits = 10 if case["mode"] == "x" else 7
+        expect(f"{traits} trait scores" in (explain or ""), f"{case['name']}: the result does not explain itself")
+
+
 @check("FR-21")
 def age_gate_is_neutral(server):
     page = server.get("/start").html
@@ -427,7 +439,7 @@ def compare_panels(page, wanted, traits):
             expect(word not in page.lower(), f"{word!r} is on a Standard result")
         return
     expect("not a diagnosis" in triad, "the Dark Triad panel lacks its label")
-    figures = re.findall(r"<h3>([^<]+)</h3>\s*<p class=\"pct\">(Higher|Lower) than about (\d+) %", triad)
+    figures = re.findall(r"<h3>([^<]+)</h3>\s*<p class=\"pct\">(Higher|Lower) than about (\d+) out of 100", triad)
     equal([name for name, _, _ in figures], [t["name"] for t in traits[7:]], "dark traits")
     for (_, side, share), trait in zip(figures, traits[7:]):
         percentile(int(share) if side == "Higher" else 100 - int(share), trait)

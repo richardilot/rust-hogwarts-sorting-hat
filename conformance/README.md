@@ -46,5 +46,6 @@ Beyond that, the runner relies on these hooks in the HTML:
 | `<ul class="bars">` with `<li data-house="…">` and `class="pct"` | Match percentages, the sorted house first |
 | `<ul class="reasons">` with an `<h3>` each | The three reasons |
 | `<table class="traits">` with `class="pct"`, and one `<circle>` per trait | The trait profile |
-| `<details>` | The answer breakdown, with the score in the last cell |
+| `<section id="explain">`, `<section id="minute">` | The short explanations on a result and on `/about` (FR-32) |
+| `<details>` on a result | The answer breakdown, with the score in the last cell |
 | `<section id="dark-traits">`, `<section id="shadow">` | Extended results only |

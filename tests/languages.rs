@@ -341,6 +341,61 @@ async fn errors_are_in_the_language_of_the_address() {
     assert_eq!(get("/nl/").await.status(), StatusCode::OK);
 }
 
+// FR-32: the short explanations exist in every language, where people need them.
+#[tokio::test]
+async fn every_page_explains_the_test_in_plain_words() {
+    let d = &*DOMAIN;
+    for edition in editions() {
+        let ui = &edition.ui;
+        let landing = page(&edition.path("/")).await;
+        assert!(landing.contains(&format!("<summary>{}</summary>", ui.landing.kind)));
+        for point in &ui.landing.kind_points {
+            assert!(landing.contains(point), "{point}");
+        }
+
+        for (answers, traits) in [(testdata::lion(d), 7), (testdata::x_serpent(d), 10)] {
+            let html = page(&edition.path(&result_path(&answers))).await;
+            let explain = html.find("id=\"explain\"").unwrap();
+            // After the match with each house, before the long texts.
+            assert!(html.find("class=\"bars\"").unwrap() < explain);
+            assert!(explain < html.find("class=\"traits\"").unwrap());
+            assert!(html.contains(&ui.explain.scores_text(&traits)));
+            assert!(html.contains(&ui.explain.house[1]));
+            let link = format!("href=\"{}#minute\"", edition.path("/about"));
+            assert!(html.contains(&link));
+        }
+
+        let about = page(&edition.path("/about")).await;
+        let (_, rest) = about.split_once("<section id=\"minute\">").unwrap();
+        let (summary, folded) = rest.split_once("</section>").unwrap();
+        for word in ["Big Five", "MBTI", "DSM-5"] {
+            assert!(summary.contains(word), "{word}");
+        }
+        assert!(!summary.contains("<details"), "the summary is always open");
+        assert!(folded.matches("<details class=\"fold\"").count() >= 10);
+    }
+}
+
+// FR-13, FR-30: the inventory is one tap away, the translator is always in view.
+#[tokio::test]
+async fn the_note_under_a_question_is_plain() {
+    for edition in editions() {
+        let html = page_of_first_question(edition).await;
+        let (_, note) = html.split_once("<div class=\"source\">").unwrap();
+        let (folded, open) = note.split_once("</details>").unwrap();
+        let quiz = &edition.ui.quiz;
+        assert!(folded.contains(&format!("<summary>{}</summary>", quiz.origin)));
+        assert!(folded.contains(&edition.domain.items[0].source_label));
+        let open = open.split("</div>").next().unwrap();
+        let translated = edition.lang != Lang::English;
+        assert_eq!(open.contains(&quiz.translation), translated);
+    }
+}
+
+async fn page_of_first_question(edition: &Edition) -> String {
+    plain(&text(post(&edition.path("/start/version"), "v=s").await).await)
+}
+
 // The owner's choice of 2026-12-27: Dutch pages use the names of the Dutch books, everywhere.
 #[tokio::test]
 async fn houses_have_their_own_names_in_dutch() {

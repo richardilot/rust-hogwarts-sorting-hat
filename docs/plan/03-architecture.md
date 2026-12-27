@@ -139,7 +139,7 @@ the port.
 | POST | `/quiz/answer` | form `m` (`s`/`x`), `a` (digits, 0–40 for `s`, 0–67 for `x`), `v` (1–5) **or** `c` (0–4) when `a` is complete. In Extended mode, after answer 40 the response is `_interlude.html`, then item 41. | HX request (`HX-Request: true`): `_question.html` fragment for the next item. Plain POST: full `quiz.html`. After item 41: `303 See Other` → `/r/{code}` (HTMX: `HX-Redirect` header). |
 | POST | `/quiz/back` | form `a` | Previous item with the old answer pre-selected (`a` with its last char removed; selected = that char) |
 | GET | `/r/{code}` | 24-char (v1, Standard) or 35-char (v2, Extended) code | `result.html`, `Cache-Control: public, max-age=86400` (deterministic) |
-| GET | `/about` | — | `about.html` |
+| GET | `/about` | — | `about.html`. `#minute` is the summary (FR-32) |
 | GET | `/healthz` | — | `200 ok` text |
 | GET | `/static/{*path}` | — | embedded asset, `ETag`, `Cache-Control: public, max-age=31536000, immutable` (URLs carry `?v=<hash>`) |
 | * | fallback | — | themed 404 |
