@@ -11,7 +11,7 @@ where work stopped, see `PROGRESS.md`.
 | 1 · Playable quiz | Opus 5.6 | Low | ✅ signed off | owner, 2026-12-25 (PR #1 merged, Stage 2 started) | Finished 2026-12-24, run at Medium effort. Checkpoints 1.1–1.8. Also creates the `learn` branch. |
 | 2 · Finished app | Opus 5.6 | Medium | ✅ signed off | owner, 2026-12-26 (PR #3 merged, Stage 3 started) | Finished 2026-12-26. Checkpoints 2.1–2.7. Screenshots in `docs/screenshots/stage-2`. |
 | 3 · Release | Opus 5.6 + owner (Mac measurements) | Medium | ✅ signed off | owner, 2026-12-27 (PR #4 merged) | Finished 2026-12-27. Checkpoints 3.1–3.6. Tagged `v1.0.0` |
-| 4 · Documentation | Haiku 5.5 | Medium | ⏳ not started | | Checkpoints 4.1–4.4 |
+| 4 · Documentation | Haiku 5.5 | Medium | 🔨 in progress | | Checkpoints 4.1–4.4. Started 2026-12-27 on `stage/4-docs`. Not pushed yet |
 
 Status values: ⏳ not started · 🔨 in progress · 🟡 awaiting sign-off · ✅ signed off · ⛔ blocked
 
@@ -159,3 +159,4 @@ Machine: MacBook Pro, Apple M5 Pro, macOS 27.3, rustc 1.100.1.
 | 2026-12-27 | Opus 5.6 + owner | Stage 3 | Checkpoint 3.6. The owner's final benchmark passes every limit; Lighthouse is recorded in `docs/perf-report.md`. The owner reports that the phone test and the VoiceOver pass are good. CR-004 (fixes D-03) and CR-005 (Save as PDF, answers optional) are done. |
 | 2026-12-27 | Opus 5.6 | CR-006 | English, Indonesian and Dutch on every page, with a switcher. Published translations for 30 Indonesian and 20 Dutch items; the rest is our own and labelled. Scoring, result codes and English addresses unchanged. Built on `stage/3-release`, because PR #4 was merged only during the session. |
 | 2026-12-27 | Opus 5.6 | CR-007 | The wizard card in three languages, checkpoints W.1–W.4. Built beside CR-006 and joined with it after PR #5 was merged. The heaviest page is now 923 KB, or 928 KB with a picture (limit 1000). |
+| 2026-12-27 | Haiku 5.5 | Stage 4 | Checkpoint 4.1: README rewritten from the code, with the release blockers, licenses and screenshots. Worked-example numbers recomputed from the LION golden vector and matched. Cargo checks not run here (no Rust toolchain). `Cargo.toml` version still 0.1.0, against tag v1.0.0. |

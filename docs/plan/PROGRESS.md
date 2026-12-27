@@ -9,13 +9,13 @@ saved commit, is all a new session needs to carry on. The rules are in `05-stage
 
 | Field | Value |
 |---|---|
-| Stage | CR-006 · Languages, between Stage 3 and Stage 4 (owner's request, 2026-12-27) |
-| Branch | `stage/cr-006-languages`, in the worktree `.claude/worktrees/cr-006`. Its pull request is #5 |
-| Current checkpoint | CR-006 complete; next is 4.1 README |
-| State | Finished and merged. CR-007 is finished; PR #6 is waiting for the owner. PR #4 is merged and tagged `v1.0.0` |
-| **Next action** | PR #5 is merged. After the owner merges PR #6 (CR-007, the wizard card; its save file is `cr-007-share-card.md`): delete `stage/cr-006-languages` and `stage/cr-007-share-card`, branch `stage/4-docs` from `main`, start 4.1 |
-| Failing or unfinished | nothing |
-| Save target | GitHub (`origin`), pushed at every save; local commits on the Mac |
+| Stage | 4 · Documentation (Haiku 5.5, Medium). Stages 1–3 are signed off; CR-006 and CR-007 are merged |
+| Branch | `stage/4-docs`, from `main` at `6098781`. Commits are local only so far (see the Stage 4 decisions) |
+| Current checkpoint | 4.1 README done; next is 4.2 |
+| State | Stage 4 has started. `main` is the base. Checkpoint 4.1 is committed locally and not yet pushed |
+| **Next action** | Checkpoint 4.2: write `docs/technical/architecture.md` (Mermaid module map and two request sequences, from `src/web/mod.rs`, `edition.rs`, `handlers/*`, `security.rs`, `error.rs`, `assets.rs`) and `docs/technical/http-api.md` (every route in every language, params, status codes, headers). Keep each file under 400 lines. Then tick 4.2 |
+| Failing or unfinished | The Rust checks (`cargo fmt`, `clippy`, `test`) have not run in this session: no Rust toolchain here (see the Stage 4 decisions) |
+| Save target | Local commits on `stage/4-docs` in the owner's clone. Push and open the pull request on the Mac: this session has no GitHub credentials |
 | Merged branches | Owner request: delete a merged `stage/*` branch, locally and on GitHub. The local `stage/3-release` is still checked out in `.claude/worktrees/stage-3`. Never delete `learn`. |
 
 ## Checkpoints
@@ -56,7 +56,7 @@ Tick a box only in the same commit that makes its "Done when" line true.
 - [x] L.4 Conformance, browser check, documents, close
 
 **Stage 4 · Documentation**
-- [ ] 4.1 README
+- [x] 4.1 README
 - [ ] 4.2 Architecture & HTTP API
 - [ ] 4.3 Scoring & science
 - [ ] 4.4 Contributing, changelog, deploy, stage close
@@ -83,6 +83,10 @@ Small choices the plan did not settle. The owner reviews them at the end of the 
 | 1.7 | The Extended flow, `app.js`, landing copy and plain result page were written together with 1.7 | They share the same handlers and templates; 1.8 verifies them |
 | 1.7 | A minimal `/about` page exists already | The landing page must link to it (FR-01); the real text comes in 2.4 |
 | 1.8 | Card transitions have no animation for now | Browsers ignore clicks on content captured by a running view transition, so fast clicks were lost. **For 2.5:** keep the card out of the captured content, or animate it with plain CSS |
+| 4.1 | Stage 4 runs on `stage/4-docs` from `main`, as the owner asked. The clone was on `docs/cr-003-mockup-look`; switching back to `main` left 50 files with old content, because the sandbox refused the deletes git needs. Each was restored in place from `main` after checking it matched the old branch | Nothing was committed on the old branch, whose tip `466d29e` is unchanged |
+| 4.1 | Commits use the identity `Claude <noreply@anthropic.com>`, passed on the command line, not written to the clone's config | The clone has no git identity set |
+| 4.1 | The Rust checks were not run for Stage 4: this session has no Rust toolchain, and the Rust installer is not reachable. The CI workflow runs them on the pull request | Stage 4 changes no code. The documents were checked by reading the code. The worked example was recomputed in Python from the raw answers and matches `results.json` |
+| 4.1 | The worked example in `scoring.md` is the LION golden vector from `conformance/fixtures/results.json` | It is recomputed from the answers, and matches the fixture to four decimals |
 | 2.1 | Trait texts have a high, a middle and a low version, split at the outer thirds | "High" or "low" would be wrong for someone near the average |
 | 2.1 | The Hat's two thoughts at the reveal belong to the house–trait links; a third line is the house's closing thought | They then always match the reasons shown below them |
 | 2.2 | Match percentages are whole numbers that add up to 100; percentiles stay between 1 and 99 | Decimals suggest a precision the provisional norms don't have |
@@ -124,6 +128,7 @@ Collected here and asked together at the end of the stage. Real blockers are the
 |---|---|---|
 | 1.2 | SD3 items M7 and M8 follow the 2014 paper ("…to preserve your reputation", "…benefit yourself, not others"). PsyToolkit prints other wording. Is the paper's version right for you? | Used the paper, as the primary source. **Owner, 2026-12-24: yes** |
 | 1.8 | The mandatory disclaimer (02 §8.3) says "real public-domain personality items", but the SD3 is not public domain. Should Extended pages say "published" instead? | Used the mandatory text everywhere. **Owner, 2026-12-24: yes.** Changed (CR-002) |
+| 4.1 | `Cargo.toml` says `version = "0.1.0"`, but the release tag is `v1.0.0`. Bump the version to `1.0.0` in its own change? | Not changed. `CHANGELOG.md` follows the tag |
 | 2.4 | `/about` is open to all ages. 05 asks for an Extended section there, but the content rules allow the words Dark Triad, Machiavellianism and so on only on Extended result pages. Is it right to avoid them? | The section says "a published research scale of everyday 'dark' personality traits". The words appear only inside the titles in the reference list, which must be quoted exactly. **Owner, 2026-12-26: yes, keep them out** |
 | CR-006 | ~~Should the Dutch pages use the Dutch book names of the houses?~~ | **Yes** (owner, 2026-12-27): Griffoendor, Huffelpuf, Ravenklauw, Zwadderich, set in `data/nl/items.toml`. In page code use `Domain::house_name`, not `House::name`, which is always English. CR-007 needs this too |
 | CR-006 | Could a native speaker read both translations, above all the 47 Dutch and 37 Indonesian statements we translated ourselves? | They are labelled as our own and untested |
@@ -140,3 +145,4 @@ One line per session, so a gap or a repeated failure is visible.
 | 2026-12-26 | Opus 5.6 | 3.1 → 3.6 | In the worktree `.claude/worktrees/stage-3`. Merged branch `stage/2-finished-app` deleted, as the owner asked. |
 | 2026-12-27 | Opus 5.6 | L.1 → L.4 | CR-006 in one session, in the worktree `.claude/worktrees/cr-006`. PR #4 was still open, so this is built on `stage/3-release`. |
 | 2026-12-27 | Opus 5.6 | W.1 → W.4 | CR-007, in the worktree `.claude/worktrees/cr-007`. Decisions are in `cr-007-share-card.md`. |
+| 2026-12-27 | Haiku 5.5 | 4.1 → 4.1 | Stage 4 on `stage/4-docs`, from `main`, in the owner's clone. README rewritten. Nothing pushed: this session has no GitHub credentials. |
