@@ -18,7 +18,13 @@
     </form>
     <div class="cardfoot">
       {% include "_back.html" %}
-      <p class="source">{{ progress.ed.ui.quiz.source }} {{ source }}{% if let Some(translator) = translator %} · {{ progress.ed.ui.quiz.translation }} {{ translator }}{% endif %}</p>
+      <div class="source">
+        <details>
+          <summary>{{ progress.ed.ui.quiz.origin }}</summary>
+          <p>{{ progress.ed.ui.quiz.source }} {{ source }}</p>
+        </details>
+        {% if let Some(translator) = translator %}<p>{{ progress.ed.ui.quiz.translation }} {{ translator }}</p>{% endif %}
+      </div>
     </div>
   </div>
 </section>

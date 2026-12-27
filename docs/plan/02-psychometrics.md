@@ -255,7 +255,7 @@ contrib_t = W[sorted][t] * z_t
 ```
 
 Show the 3 traits with the **largest positive** `contrib_t`. For each, show the trait name,
-the approximate percentile ("higher than ~78 % of people"), and a one-sentence house link
+the approximate percentile ("higher than about 78 out of 100 people"), and a one-sentence house link
 from `data/content.toml` (written in checkpoint 2.1). If fewer than 3 contributions are positive, fill
 the rest with the house's "you might also recognise…" line instead of negative statements.
 

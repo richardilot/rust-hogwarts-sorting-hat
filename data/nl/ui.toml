@@ -18,6 +18,8 @@ title_end = "echt"
 sub = "Veertig vragen uit de echte persoonlijkheidswetenschap. Eén stokoude hoed."
 sub_small = "Antwoord eerlijk, dan vindt hij de afdeling die het best bij je past."
 chips = ["6–8 minuten", "Geen account, niets bewaard", "Gebaseerd op gepubliceerd onderzoek"]
+kind = "Wat voor test is dit?"
+kind_points = ["De stellingen komen uit echt persoonlijkheidsonderzoek.", "De afdelingen zijn gewoon voor de lol.", "De test kan niet zeggen of je een ziekte hebt."]
 
 [gate]
 page_title = "Voordat we beginnen"
@@ -50,6 +52,7 @@ position = "{n} van {total}"
 question = "Vraag {n} van {total}."
 back = "Terug"
 earlier = ["eerder", " antwoord"]
+origin = "Uit een echte onderzoeksvragenlijst"
 source = "Bron:"
 translation = "Vertaling:"
 
@@ -66,8 +69,8 @@ your_house = "(jouw afdeling)"
 strengths = "Wat jij meebrengt"
 watch_out = "Eén ding om op te letten"
 why = "Waarom de Hoed {house} koos"
-higher = "Hoger dan bij ongeveer {n} % van de mensen"
-lower = "Lager dan bij ongeveer {n} % van de mensen"
+higher = "Hoger dan bij ongeveer {n} van de 100 mensen"
+lower = "Lager dan bij ongeveer {n} van de 100 mensen"
 everyday = "Een alledaagse (subklinische) eigenschap, geen diagnose."
 research = "Onderzoek:"
 hypothesis = "Ontwerphypothese: ons eigen idee, geen onderzoeksresultaat."
@@ -84,6 +87,13 @@ breakdown_text = "Wie het eens is met een ‘omgekeerde’ stelling, scoort lage
 columns = ["Stelling", "Eigenschap", "Richting", "Jouw antwoord", "Score"]
 reversed = "Omgekeerd"
 direct = "Direct"
+
+[explain]
+title = "Hoe wist de Hoed dat?"
+statements = ["De stellingen", "Onderzoekers hebben ze geschreven. Wij hebben ze niet verzonnen."]
+scores = ["Je scores", "Uit je antwoorden kwamen {n} scores. Iedereen heeft elke eigenschap, de een wat meer en de ander wat minder."]
+house = ["Je afdeling", "De scores zijn een schatting. De afdeling is voor de lol. Geen van beide is een diagnose."]
+more = "Meer weten in 1 minuut"
 
 [extended]
 title = "Je duistere trekjes"

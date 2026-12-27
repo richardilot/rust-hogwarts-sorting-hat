@@ -20,6 +20,9 @@ title_end = "Really"
 sub = "Forty questions from real personality science. One very old hat."
 sub_small = "Answer honestly, and it will find the house that fits you best."
 chips = ["6–8 minutes", "No sign-up, nothing stored", "Based on published research"]
+# FR-32: the short explanations. One idea per line, in plain words.
+kind = "What kind of test is this?"
+kind_points = ["The statements come from real personality research.", "The houses are just for fun.", "It can't tell you if you have an illness."]
 
 [gate]
 page_title = "Before we begin"
@@ -53,6 +56,7 @@ question = "Question {n} of {total}."
 back = "Back"
 # The mark on an answer given earlier. The round buttons have room for the first word only.
 earlier = ["earlier", " answer"]
+origin = "From a real research questionnaire"
 source = "Source:"
 translation = "Translation:"
 
@@ -69,8 +73,8 @@ your_house = "(your house)"
 strengths = "What you bring"
 watch_out = "One thing to watch"
 why = "Why the Hat chose {house}"
-higher = "Higher than about {n} % of people"
-lower = "Lower than about {n} % of people"
+higher = "Higher than about {n} out of 100 people"
+lower = "Lower than about {n} out of 100 people"
 everyday = "An everyday (subclinical) trait, not a diagnosis."
 research = "Research:"
 hypothesis = "Design hypothesis: our own idea, not a research finding."
@@ -87,6 +91,13 @@ breakdown_text = "Agreeing with a “reversed” statement lowers the trait, so 
 columns = ["Statement", "Trait", "Direction", "Your answer", "Score"]
 reversed = "Reversed"
 direct = "Direct"
+
+[explain]
+title = "How did the Hat know?"
+statements = ["The statements", "Researchers wrote them. We didn't make them up."]
+scores = ["Your scores", "Your answers became {n} trait scores. Everyone has every trait, some more, some less."]
+house = ["Your house", "The scores are an estimate. The house is the fun part. Neither is a diagnosis."]
+more = "Learn more in 1 minute"
 
 [extended]
 title = "Your darker traits"

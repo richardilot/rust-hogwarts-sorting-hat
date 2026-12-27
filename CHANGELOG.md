@@ -14,10 +14,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Req
 - The wizard card (CR-007): a result picture as a story and as a post, drawn in the browser from text that
   shares nothing private. It is shown in all three languages, with share and save buttons. It is for private use
   until RB-3 replaces the crest art.
+- Short explanations in plain words (CR-008, FR-32): "What kind of test is this?" on the landing page, "How did the
+  Hat know?" on the result page, and a one-minute summary with four types of test at the top of `/about`.
 
 ### Changed
 - The app is named **The Witch and Wizard Sorting Hat**. The repository and the program keep the working title
   **Rust Sorting Hat** (`fbe1516`).
+- The note under a question says "From a real research questionnaire"; a tap shows the name of the inventory. The
+  sections of `/about` fold. The reasons say "78 out of 100 people" instead of "78 % of people" (CR-008).
 
 ## [1.0.0] - 2026-12-27
 

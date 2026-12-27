@@ -1,0 +1,10 @@
+{# FR-32: right after the reveal, when people wonder how it worked. #}
+<section class="parchment wide" id="explain">
+  <h2>{{ ed.ui.explain.title }}</h2>
+  <ol class="cards">
+    <li><svg class="icon" aria-hidden="true"><use href="{{ crate::web::assets::asset_url("img/icons.svg") }}#scroll"/></svg><h3>{{ ed.ui.explain.statements[0] }}</h3><p>{{ ed.ui.explain.statements[1] }}</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="{{ crate::web::assets::asset_url("img/icons.svg") }}#bars"/></svg><h3>{{ ed.ui.explain.scores_title() }}</h3><p>{{ ed.ui.explain.scores_text(scores) }}</p></li>
+    <li><svg class="icon" aria-hidden="true"><use href="{{ crate::web::assets::asset_url("img/icons.svg") }}#hat"/></svg><h3>{{ ed.ui.explain.house[0] }}</h3><p>{{ ed.ui.explain.house[1] }}</p></li>
+  </ol>
+  <p class="more-link"><a href="{{ ed.path("/about") }}#minute">{{ ed.ui.explain.more }}</a></p>
+</section>

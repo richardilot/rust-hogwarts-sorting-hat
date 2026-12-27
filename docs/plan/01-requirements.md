@@ -25,7 +25,7 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 
 | ID | Pri | Requirement |
 |---|---|---|
-| FR-01 | M | Landing page (`/`) explains the quiz in ≤ 3 sentences, shows the time estimate (6–8 min) and has a "Begin" call-to-action that leads to the age gate (`/start`). It also has a link to `/about`. The landing page does **not** mention Extended mode. |
+| FR-01 | M | Landing page (`/`) explains the quiz in ≤ 3 sentences, shows the time estimate (6–8 min) and has a "Begin" call-to-action that leads to the age gate (`/start`). It also has a link to `/about`. The landing page does **not** mention Extended mode. "What kind of test is this?" opens three more short sentences (FR-32) and does not count towards the limit. |
 | FR-02 | M | The quiz shows **one item per screen**: the stem "Generally or typically, I…" plus the IPIP statement, with a 5-point scale: *Very inaccurate · Moderately inaccurate · Neither · Moderately accurate · Very accurate*. |
 | FR-03 | M | The 40 scored items are shown in the fixed interleaved order from `data/items.toml` (scales mixed, keying alternated, as in IPIP practice). |
 | FR-04 | M | A progress indicator shows `n / 41`. |
@@ -36,8 +36,8 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 | FR-09 | M | The result URL encodes all answers compactly (02 §6), so a result can be **shared or reloaded without server storage**. |
 | FR-10 | M | A "Hatstall" message is shown when the top two houses are within the margin from `scoring.toml`. |
 | FR-11 | S | The result page has an "Answer breakdown" section (collapsed by default) that lists each item, its trait, keying and the user's scored value. |
-| FR-12 | M | `/about` explains the science (Big Five, HEXACO, VIA, IPIP), why DSM-5 is not used, the limitations, and the citations (00 §3), plus the IP disclaimer. |
-| FR-13 | S | Each question shows a small footnote with the source inventory (e.g. "IPIP · Big-Five Factor Markers"). It does **not** show the trait name or keying, to avoid biasing answers. |
+| FR-12 | M | `/about` explains the science (Big Five, HEXACO, VIA, IPIP), why DSM-5 is not used, the limitations, and the citations (00 §3), plus the IP disclaimer. It opens with a one-minute summary (FR-32); the longer sections fold. |
+| FR-13 | S | Each question shows a small footnote in plain words, "From a real research questionnaire". A tap shows the source inventory (e.g. "IPIP · Big-Five Factor Markers"); the translator stays in view (FR-30). It does **not** show the trait name or keying, to avoid biasing answers. |
 | FR-14 | M | Without JavaScript the full quiz still works through plain HTML form posts (progressive enhancement). With JS, HTMX swaps only the question card. |
 | FR-15 | S | Keyboard shortcuts: keys `1`–`5` answer, `Backspace` goes back. |
 | FR-16 | S | A "Copy share link" button, a "Save as PDF" button and a "Take it again" link on the result page. The PDF never shows the address, which contains the answers. It shows the answer breakdown only if the visitor ticks "Include my answers in the PDF", which is off by default (CR-005). |
@@ -56,6 +56,7 @@ an admin panel, multiplayer or house leaderboards, a native mobile app, sound or
 | FR-29 | M | **The hall:** every page is set in an original candlelit hall with tall windows, long tables and rows of robed students seen from behind. At the reveal the crowd rises and cheers in the sorted house's colours. The celebration is the same size for every house. |
 | FR-30 | M | **Languages (CR-006):** every page exists in English, Indonesian and Dutch, with a switcher on each page. English addresses have no prefix; the others start with `/id` and `/nl`. A result code gives the same result in every language. Switching during the quiz keeps all answers. The note under a question names the translator, and says so when the translation is our own. No cookie, and no automatic choice by browser language. Dutch pages use the house names of the Dutch books. |
 | FR-31 | S | **The wizard card (CR-007):** the result page makes a picture to share, as a story (1080 × 1920) or a post (1080 × 1350). It shows the crest and house, the four matches, "What you bring", "Why the Hat chose …", "Welcome to …" and a short disclaimer, in the language of the page. It never shows answers, the result code, the address, trait names, scores, dark traits, the Shadow Side, the mode or the age. The browser draws it; nothing is sent. The full rules are SC-1 to SC-8 in `cr-007-share-card.md`. |
+| FR-32 | S | **Short explanations (CR-008)** for visitors who don't read long texts, in every language, without JavaScript: (a) "What kind of test is this?" on the landing page; (b) "How did the Hat know?" on the result page, three cards with an icon each, right after the house matches; (c) "In one minute" at the top of `/about`, with four types of test (trait test, type test, manual for diagnosis, made-up quiz) and which of them this app uses. One idea per card and plain words. They never appear during the quiz, because knowing what is measured can change the answers. They say that the quiz as a whole is untested and is not a diagnosis. |
 
 ## 4. Non-functional requirements
 

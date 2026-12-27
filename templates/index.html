@@ -10,6 +10,10 @@
     <img src="{{ crate::web::assets::asset_url("img/stool.webp") }}" alt="" width="400" height="309">
   </div>
   <a class="seal" href="{{ ed.path("/start") }}">{% include "_seal.html" %}<span>{{ ed.ui.common.begin }}</span></a>
+  <details class="kind">
+    <summary>{{ ed.ui.landing.kind }}</summary>
+    <ul>{% for point in ed.ui.landing.kind_points %}<li>{{ point }}</li>{% endfor %}</ul>
+  </details>
   <ul class="chips">{% for chip in ed.ui.landing.chips %}<li>{{ chip }}</li>{% endfor %}</ul>
   <p><a class="link" href="{{ ed.path("/about") }}">{{ ed.ui.common.how }}</a></p>
 </div>

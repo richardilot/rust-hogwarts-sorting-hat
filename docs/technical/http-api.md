@@ -54,7 +54,7 @@ The routes marked "all languages" exist at the English address and at `/id` and 
 | Method | Path | Response | Notes |
 |---|---|---|---|
 | GET | `/` (all languages) | 200, HTML | The landing page, with the disclaimer and a link to the age gate |
-| GET | `/about` (all languages) | 200, HTML | The science, the limitations and the references |
+| GET | `/about` (all languages) | 200, HTML | A one-minute summary, then the science, the limitations and the references |
 | GET | `/healthz` | 200, `ok` | Liveness. Used by `--healthcheck`, the container and CI |
 
 ### The age gate and the version choice

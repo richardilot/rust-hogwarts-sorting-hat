@@ -104,6 +104,7 @@ card. The PDF leaves it out.
   old hat."
 - Three small "chips": `≈ 7 minutes` · `No sign-up, nothing stored` · `Based on published research`
 - Wax-seal CTA **Begin the Sorting**, plus a link "How does this work?" → `/about`.
+- Directly under the seal, "What kind of test is this?" opens three short lines (FR-32).
 - Footer: the short disclaimer and the IP disclaimer, in small type.
 
 ### 4.1a Age gate `/start` (FR-21)
@@ -136,7 +137,7 @@ card. The PDF leaves it out.
     template, keep the data verbatim).
   - The rune scale (5 buttons).
   - Footer row: a "← Back" ghost button (hidden on item 1), and the source footnote
-    "Source: IPIP · Big-Five Factor Markers" (FR-13).
+    "From a real research questionnaire", which opens "Source: IPIP · Big-Five Factor Markers" (FR-13).
 - Card transition: the new card rises in with a short plain-CSS animation (≤ 200 ms) and accepts clicks at once.
   No View Transitions (03 §4). Reduced-motion: instant.
 - **Extended only, the SD3 interlude (after item 40):** the parchment card darkens to a
@@ -166,6 +167,8 @@ card. The PDF leaves it out.
    - *Why the Hat chose {House}* → 3 reason cards, each with: trait name, percentile meter,
      and a 1–2 sentence explanation linking the trait to the house virtue, plus a tiny
      "research: Baran et al. 2025" tag or "design hypothesis".
+   - *How did the Hat know?* (FR-32) → three cards with an icon each: the statements, your scores, your house. They use the
+     line icons in `static/img/icons.svg`, which are our own drawings.
    - *Your trait profile* → the radar chart plus 7 rows (name, plain-language meaning,
      percentile bar).
    - *Your second house* → a small card in the secondary house's colours.
@@ -189,7 +192,8 @@ card. The PDF leaves it out.
    - The disclaimer box and a link to `/about`.
 
 ### 4.4 About `/about`
-- An editorial long-read layout on parchment. Sections: What this is · Why not the DSM-5 ·
+- "In one minute" (FR-32) is always open: three steps, one warning, and four types of test as cards.
+- Below it, an editorial long-read on parchment. Every section folds, and all of them print. Sections: What this is · Why not the DSM-5 ·
   The traits we measure · How the Hat decides (plain-language version of 02 §§3–5) ·
   What the research found (00 §3) · Limitations (02 §9) · Privacy (nothing stored) ·
   References · Not affiliated (IP).

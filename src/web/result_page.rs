@@ -32,6 +32,8 @@ pub struct ResultPage<'a> {
     reasons: Vec<Reason<'a>>,
     radar: Radar,
     traits: Vec<TraitRow<'a>>,
+    /// FR-32: how many trait scores this result has.
+    scores: usize,
     second: House,
     second_copy: &'a HouseCopy,
     dark_traits: Option<Vec<TraitRow<'a>>>,
@@ -124,6 +126,7 @@ impl<'a> ResultPage<'a> {
             reasons: reasons(domain, profile),
             radar: Radar::new(percentiles),
             traits: trait_rows(domain, standard, &profile.traits),
+            scores: standard.len() + profile.dark.map_or(0, |dark| dark.len()),
             second,
             second_copy: content.house(second),
             dark_traits: profile.dark.map(|scores| trait_rows(domain, dark, &scores)),
